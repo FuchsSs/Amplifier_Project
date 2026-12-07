@@ -1,0 +1,71 @@
+* Mach khuech dai am thanh Class-AB OTL 12V - Tai 8 Ohm (Phuong an 2 Toi uu)
+* Nang cap tu Chat1.pdf: Bootstrap Cboot 100uF, ha tro lai Rc/Rb, giu J_CE 2 che do + tron Stereo->Mono (RmixL/R)
+
+.param RVR1=2
+.param VAMP=0.2
+
+* --- 1. KHOI NGUON 12V ---
+V1 VCC_RAW 0 DC 12
+VITOT VCC_RAW VCC DC 0
+C_pwr VCC 0 2200u
+C_dec VCC 0 100n
+
+* --- 2. KHOI NGO VAO TU MAY TINH (Stereo L+R -> Mono) & VOLUME B10K ---
+VGEN_L IN_L 0 DC 0 SIN(0 {VAMP} 1k) AC 1
+VGEN_R IN_R 0 DC 0 SIN(0 {VAMP} 1k) AC 1
+RmixL IN_L IN_MIX 1k
+RmixR IN_R IN_MIX 1k
+Rvol IN_MIX 0 10k
+Cin IN_MIX BASE1 10u
+
+* --- 3. TANG TIEN KHUẾCH DAI CLASS-A (2N2222A) ---
+R1 VCC BASE1 15k
+R2 BASE1 0 3.3k
+Q1 COL1 BASE1 E1 Q2N2222
+Rc VCC COL1 470
+* Mach Emitter chia 3 doan + Jumper J_CE:
+* Mode A (J_CE 1-2): Ce noi vao E1B -> Gain ~ 2.7x (THD < 1.5% @ 73mW, do kiem chuan)
+* Mode B (J_CE 2-3): Ce noi vao E1A -> Gain ~ 7.0x (122mW @ THD 3.5%, 365mW max ra loa)
+Re_min E1 E1A 15
+Re1 E1A E1B 33
+Re2 E1B 0 68
+Ce E1B 0 470u
+
+* --- TUY CHON HOI TIEP AM (DNI - Chua san chan han tren PCB, khong lap mac dinh) ---
+* Rf SPK FB 22k
+* Cf FB BASE1 100u
+
+* --- TU LIEN LAC TANG ---
+C_c COL1 NX 47u
+
+* --- 4. PHAN CUC BU NHIET + BOOTSTRAP + CONG SUAT CLASS-AB ---
+Rb1a VCC BBOOT 330
+Rb1b BBOOT BN 330
+Cboot MID BBOOT 100u
+D1 BN NX D1N4148
+RVR1 NX NY {RVR1}
+* Tro bao ve 10 Ohm song song VR1: gioi han R_eff <= 10 Ohm, chong chay TIP41C/42C khi van qua tay hoac ho choi than
+R_vr_lim NX NY 10
+D2 NY BP D1N4148
+Rb2 BP 0 680
+
+VIQ VCC COL2 DC 0
+Q2 COL2 BN EN TIP41C
+Re3 EN MID 0.47
+Re4 MID EP 0.47
+Q3 0 BP EP TIP42C
+
+* --- 5. XUAT AM OTL, MACH ZOBEL CHONG DAO DONG & LOA 8 OHM ---
+* Chu y cuc tinh Cin: (+) noi BASE1 (+2.0V DC), (-) noi IN_MIX (0V DC)
+Cout MID SPK 1000u
+R_zob SPK ZOB 10
+C_zob ZOB 0 100n
+RL SPK 0 8
+
+* --- MO HINH LINH KIEN ---
+.model Q2N2222 NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model TIP41C NPN(Is=460.2f Xti=3 Eg=1.11 Vaf=100 Bf=76.83 Ne=2.0 Ise=46.88p Ikf=3.666 Xtb=1.5 Br=16.56 Nc=2 Rc=91.53m Cjc=189.4p Mjc=.3333 Vjc=.75 Fc=.5 Cje=310p Mje=.3333 Vje=.75 Tr=123.2n Tf=29.93n Rb=.1)
+.model TIP42C PNP(Is=66.19f Xti=3 Eg=1.11 Vaf=100 Bf=137.6 Ne=1.467 Ise=846.1f Ikf=1.207 Xtb=1.5 Br=4.333 Nc=2 Rc=88.33m Cjc=310p Mjc=.3333 Vjc=.75 Fc=.5 Cje=310p Mje=.3333 Vje=.75 Tr=1.074u Tf=36.49n Rb=.1)
+.model D1N4148 D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n)
+
+.end

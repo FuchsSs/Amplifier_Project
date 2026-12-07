@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "amp_custom")(type "KiCad")(uri "${KIPRJMOD}/libs/amp_custom.pretty")(options "")(descr "Custom THT footprints for Class-AB OTL 12V Audio Amplifier"))
+)

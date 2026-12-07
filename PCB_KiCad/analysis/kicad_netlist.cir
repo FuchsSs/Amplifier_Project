@@ -1,0 +1,47 @@
+.title KiCad schematic
+C_c /COL1 /NX 47uF 50V
+Q1 __Q1
+Ce /CE_POS GND 470uF 25V
+J_CE __J_CE
+JP_PWR __JP_PWR
+D_prot __D_prot
+J1 __J1
+R_LED +12V Net-_LED_PWR-A_ 1.2k 1/4W
+C_dec +12V GND 100n
+LED_PWR GND Net-_LED_PWR-A_ RED 3mm
+C_pwr +12V GND 2200uF 50V
+R_mixR /IN_R /IN_MIX 1k
+R_mixL /IN_L /IN_MIX 1k
+VR_vol __VR_vol
+R1 +12V /BASE1 15k
+Rc +12V /COL1 470
+J2 __J2
+Cin /BASE1 /VIN_AC 10uF 50V
+Re_min /E1 /E1A 15
+R2 /BASE1 GND 3.3k
+Re1 /E1A /E1B 33
+Re2 /E1B GND 68
+TB1 __TB1
+Cout /MID /SPK_OUT 1000uF 50V
+R_zob /SPK_OUT /ZOB 10
+C_zob /ZOB GND 100n
+TP1 __TP1
+TP6 __TP6
+TP7 __TP7
+TP3 __TP3
+TP4 __TP4
+TP5 __TP5
+TP2 __TP2
+Rb2 /BP GND 680
+R_vr_lim /NX /NY 10
+Rb1a +12V /BBOOT 330
+Cboot /BBOOT /MID 100uF 50V
+Re4 /MID /EP 0.47 5W
+Q3 __Q3
+D2 __D2
+Re3 /EN /MID 0.47 5W
+Q2 __Q2
+Rb1b /BBOOT /BN 330
+VR1 __VR1
+D1 __D1
+.end

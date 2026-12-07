@@ -1,0 +1,989 @@
+{
+  "analyzer_type": "gerber",
+  "schema_version": "1.4.0",
+  "directory": "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/",
+  "generator": "Pcbnew 10.0.8-10.0.8~ubuntu24.04.1",
+  "layer_count": 2,
+  "board_dimensions": {
+    "width_mm": 110.15,
+    "height_mm": 75.15,
+    "area_mm2": 8277.8,
+    "source": "gbrjob"
+  },
+  "statistics": {
+    "gerber_files": 7,
+    "drill_files": 2,
+    "total_holes": 126,
+    "total_flashes": 652,
+    "total_draws": 11131
+  },
+  "completeness": {
+    "found_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.SilkS"
+    ],
+    "expected_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.SilkS"
+    ],
+    "missing": [],
+    "extra": [],
+    "has_pth_drill": true,
+    "has_npth_drill": true,
+    "complete": true,
+    "source": "gbrjob"
+  },
+  "alignment": {
+    "aligned": false,
+    "issues": [
+      "Width varies by 6.5mm across copper/edge layers",
+      "Height varies by 8.5mm across copper/edge layers"
+    ],
+    "layer_extents": {
+      "B.Cu": {
+        "width": 108.8,
+        "height": 73.8
+      },
+      "B.Mask": {
+        "width": 105.98,
+        "height": 67.5
+      },
+      "B.SilkS": {
+        "width": 105.98,
+        "height": 67.5
+      },
+      "Edge.Cuts": {
+        "width": 110.0,
+        "height": 75.0
+      },
+      "F.Cu": {
+        "width": 103.48,
+        "height": 66.5
+      },
+      "F.Mask": {
+        "width": 105.98,
+        "height": 67.5
+      },
+      "F.SilkS": {
+        "width": 107.48,
+        "height": 73.448
+      },
+      "drill_NPTH": {
+        "width": 104.5,
+        "height": 67.0
+      },
+      "drill_PTH": {
+        "width": 103.48,
+        "height": 66.0
+      }
+    }
+  },
+  "drill_classification": {
+    "vias": {
+      "count": 23,
+      "tools": [
+        {
+          "diameter_mm": 0.4,
+          "count": 2
+        },
+        {
+          "diameter_mm": 0.5,
+          "count": 21
+        }
+      ]
+    },
+    "component_holes": {
+      "count": 99,
+      "tools": [
+        {
+          "diameter_mm": 0.8,
+          "count": 43
+        },
+        {
+          "diameter_mm": 0.9,
+          "count": 6
+        },
+        {
+          "diameter_mm": 1.0,
+          "count": 14
+        },
+        {
+          "diameter_mm": 1.1,
+          "count": 10
+        },
+        {
+          "diameter_mm": 1.2,
+          "count": 11
+        },
+        {
+          "diameter_mm": 1.3,
+          "count": 5,
+          "type": "NPTH"
+        },
+        {
+          "diameter_mm": 1.3,
+          "count": 2
+        },
+        {
+          "diameter_mm": 1.75,
+          "count": 5
+        },
+        {
+          "diameter_mm": 3.3,
+          "count": 3
+        }
+      ]
+    },
+    "mounting_holes": {
+      "count": 4,
+      "tools": [
+        {
+          "diameter_mm": 3.2,
+          "count": 4,
+          "type": "NPTH"
+        }
+      ]
+    },
+    "classification_method": "x2_attributes"
+  },
+  "pad_summary": {
+    "smd_apertures": 2,
+    "via_apertures": 46,
+    "heatsink_apertures": 0,
+    "tht_holes": 99,
+    "smd_source": "x2_aperture_function",
+    "smd_ratio": 0.02
+  },
+  "trace_widths": {
+    "unique_widths_mm": [
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      1.5,
+      1.8
+    ],
+    "min_trace_mm": 0.4,
+    "max_trace_mm": 1.8,
+    "width_count": 7,
+    "min_feature_mm": 0.4
+  },
+  "component_analysis": {
+    "total_unique": 49,
+    "front_side": 49,
+    "back_side": 0,
+    "component_refs": [
+      "C_c",
+      "C_dec",
+      "C_pwr",
+      "C_zob",
+      "Cboot",
+      "Ce",
+      "Cin",
+      "Cout",
+      "D1",
+      "D2",
+      "D_prot",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J1",
+      "J2",
+      "JP_PWR",
+      "J_CE",
+      "LED_PWR",
+      "Q1",
+      "Q2",
+      "Q3",
+      "R1",
+      "R2",
+      "R_LED",
+      "R_mixL",
+      "R_mixR",
+      "R_vr_lim",
+      "R_zob",
+      "Rb1a",
+      "Rb1b",
+      "Rb2",
+      "Rc",
+      "Re1",
+      "Re2",
+      "Re3",
+      "Re4",
+      "Re_min",
+      "TB1",
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "VR1",
+      "VR_vol"
+    ],
+    "has_x2_data": true,
+    "pads_per_component": {
+      "C_c": 2,
+      "C_dec": 2,
+      "C_pwr": 2,
+      "C_zob": 2,
+      "Cboot": 3,
+      "Ce": 3,
+      "Cin": 2,
+      "Cout": 2,
+      "D1": 2,
+      "D2": 2,
+      "D_prot": 2,
+      "H1": 1,
+      "H2": 1,
+      "H3": 1,
+      "H4": 1,
+      "J1": 3,
+      "J2": 10,
+      "JP_PWR": 2,
+      "J_CE": 3,
+      "LED_PWR": 2,
+      "Q1": 3,
+      "Q2": 3,
+      "Q3": 3,
+      "R1": 2,
+      "R2": 2,
+      "R_LED": 2,
+      "R_mixL": 2,
+      "R_mixR": 2,
+      "R_vr_lim": 2,
+      "R_zob": 2,
+      "Rb1a": 2,
+      "Rb1b": 2,
+      "Rb2": 2,
+      "Rc": 2,
+      "Re1": 2,
+      "Re2": 2,
+      "Re3": 2,
+      "Re4": 2,
+      "Re_min": 2,
+      "TB1": 2,
+      "TP1": 1,
+      "TP2": 1,
+      "TP3": 1,
+      "TP4": 1,
+      "TP5": 1,
+      "TP6": 1,
+      "TP7": 1,
+      "VR1": 4,
+      "VR_vol": 3
+    },
+    "total_pads": 105
+  },
+  "net_analysis": {
+    "total_unique": 26,
+    "named_nets": 23,
+    "unnamed_nets": 3,
+    "power_nets": [
+      "+12V",
+      "GND"
+    ],
+    "signal_nets": [
+      "/+12V_RAW",
+      "/BASE1",
+      "/BBOOT",
+      "/BN",
+      "/BP",
+      "/CE_POS",
+      "/COL1",
+      "/E1",
+      "/E1A",
+      "/E1B",
+      "/EN",
+      "/EP",
+      "/IN_L",
+      "/IN_MIX",
+      "/IN_R",
+      "/MID",
+      "/NX",
+      "/NY",
+      "/SPK_OUT",
+      "/VIN_AC",
+      "/ZOB"
+    ],
+    "total_pins": 93
+  },
+  "gerbers": [
+    {
+      "filename": "amp_classab_otl-B_Cu.gbl",
+      "layer_type": "B.Cu",
+      "units": "mm",
+      "aperture_count": 33,
+      "flash_count": 117,
+      "draw_count": 6966,
+      "region_count": 1,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Copper,L2,Bot",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "by_function": {
+          "ComponentPad": 29,
+          "ViaPad": 2,
+          "Conductor": 2
+        },
+        "by_function_flashes": {
+          "ComponentPad": 94,
+          "ViaPad": 23,
+          "Conductor": 0
+        },
+        "conductor_widths_mm": [
+          0.5,
+          1.5
+        ],
+        "min_feature_mm": 0.5
+      },
+      "x2_component_count": 0,
+      "x2_net_count": 26,
+      "x2_pin_count": 91
+    },
+    {
+      "filename": "amp_classab_otl-B_Mask.gbs",
+      "layer_type": "B.Mask",
+      "units": "mm",
+      "aperture_count": 31,
+      "flash_count": 103,
+      "draw_count": 0,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Soldermask,Bot",
+        "FilePolarity": "Negative"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.5
+      },
+      "x2_component_count": 48,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "amp_classab_otl-B_Silkscreen.gbo",
+      "layer_type": "B.SilkS",
+      "units": "mm",
+      "aperture_count": 31,
+      "flash_count": 103,
+      "draw_count": 0,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Legend,Bot",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.5
+      },
+      "x2_component_count": 48,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "amp_classab_otl-Edge_Cuts.gm1",
+      "layer_type": "Edge.Cuts",
+      "units": "mm",
+      "aperture_count": 1,
+      "flash_count": 0,
+      "draw_count": 8,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Profile,NP"
+      },
+      "aperture_analysis": {
+        "by_function": {
+          "Profile": 1
+        },
+        "by_function_flashes": {
+          "Profile": 0
+        },
+        "min_feature_mm": 0.15
+      }
+    },
+    {
+      "filename": "amp_classab_otl-F_Cu.gtl",
+      "layer_type": "F.Cu",
+      "units": "mm",
+      "aperture_count": 39,
+      "flash_count": 119,
+      "draw_count": 147,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Copper,L1,Top",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "by_function": {
+          "ComponentPad": 29,
+          "SMDPad": 1,
+          "ViaPad": 2,
+          "Conductor": 7
+        },
+        "by_function_flashes": {
+          "ComponentPad": 94,
+          "SMDPad": 2,
+          "ViaPad": 23,
+          "Conductor": 0
+        },
+        "conductor_widths_mm": [
+          0.4,
+          0.5,
+          0.6,
+          0.8,
+          1.0,
+          1.5,
+          1.8
+        ],
+        "min_feature_mm": 0.4
+      },
+      "x2_component_count": 0,
+      "x2_net_count": 26,
+      "x2_pin_count": 93
+    },
+    {
+      "filename": "amp_classab_otl-F_Mask.gts",
+      "layer_type": "F.Mask",
+      "units": "mm",
+      "aperture_count": 32,
+      "flash_count": 105,
+      "draw_count": 4,
+      "region_count": 1,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Soldermask,Top",
+        "FilePolarity": "Negative"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.5
+      },
+      "x2_component_count": 49,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "amp_classab_otl-F_Silkscreen.gto",
+      "layer_type": "F.SilkS",
+      "units": "mm",
+      "aperture_count": 35,
+      "flash_count": 105,
+      "draw_count": 4006,
+      "region_count": 2,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "CreationDate": "2026-12-07T20:48:31+07:00",
+        "ProjectId": "amp_classab_otl,616d705f-636c-4617-9373-61625f6f746c,2.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Legend,Top",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.12
+      },
+      "x2_component_count": 49,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    }
+  ],
+  "drills": [
+    {
+      "filename": "amp_classab_otl-NPTH.drl",
+      "type": "NPTH",
+      "units": "mm",
+      "hole_count": 9,
+      "tools": {
+        "T1": {
+          "diameter_mm": 1.3,
+          "hole_count": 5,
+          "aper_function": "NonPlated,NPTH,ComponentDrill"
+        },
+        "T2": {
+          "diameter_mm": 3.2,
+          "hole_count": 4,
+          "aper_function": "NonPlated,NPTH,ComponentDrill"
+        }
+      },
+      "layer_span": [
+        1,
+        2
+      ],
+      "x2_attributes": {
+        "CreationDate": "2026-12-07T20:48:32+07:00",
+        "GenerationSoftware": "Kicad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "FileFunction": "NonPlated,1,2,NPTH"
+      }
+    },
+    {
+      "filename": "amp_classab_otl-PTH.drl",
+      "type": "PTH",
+      "units": "mm",
+      "hole_count": 117,
+      "tools": {
+        "T1": {
+          "diameter_mm": 0.4,
+          "hole_count": 2,
+          "aper_function": "Plated,PTH,ViaDrill"
+        },
+        "T2": {
+          "diameter_mm": 0.5,
+          "hole_count": 21,
+          "aper_function": "Plated,PTH,ViaDrill"
+        },
+        "T3": {
+          "diameter_mm": 0.8,
+          "hole_count": 43,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T4": {
+          "diameter_mm": 0.9,
+          "hole_count": 6,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T5": {
+          "diameter_mm": 1.0,
+          "hole_count": 14,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T6": {
+          "diameter_mm": 1.1,
+          "hole_count": 10,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T7": {
+          "diameter_mm": 1.2,
+          "hole_count": 11,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T8": {
+          "diameter_mm": 1.3,
+          "hole_count": 2,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T9": {
+          "diameter_mm": 1.75,
+          "hole_count": 5,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T10": {
+          "diameter_mm": 3.3,
+          "hole_count": 3,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        }
+      },
+      "layer_span": [
+        1,
+        2
+      ],
+      "x2_attributes": {
+        "CreationDate": "2026-12-07T20:48:32+07:00",
+        "GenerationSoftware": "Kicad,Pcbnew,10.0.8-10.0.8~ubuntu24.04.1",
+        "FileFunction": "Plated,1,2,PTH"
+      }
+    }
+  ],
+  "drill_tools": {
+    "1.3mm": {
+      "diameter_mm": 1.3,
+      "count": 7,
+      "type": "NPTH"
+    },
+    "3.2mm": {
+      "diameter_mm": 3.2,
+      "count": 4,
+      "type": "NPTH"
+    },
+    "0.4mm": {
+      "diameter_mm": 0.4,
+      "count": 2,
+      "type": "PTH"
+    },
+    "0.5mm": {
+      "diameter_mm": 0.5,
+      "count": 21,
+      "type": "PTH"
+    },
+    "0.8mm": {
+      "diameter_mm": 0.8,
+      "count": 43,
+      "type": "PTH"
+    },
+    "0.9mm": {
+      "diameter_mm": 0.9,
+      "count": 6,
+      "type": "PTH"
+    },
+    "1.0mm": {
+      "diameter_mm": 1.0,
+      "count": 14,
+      "type": "PTH"
+    },
+    "1.1mm": {
+      "diameter_mm": 1.1,
+      "count": 10,
+      "type": "PTH"
+    },
+    "1.2mm": {
+      "diameter_mm": 1.2,
+      "count": 11,
+      "type": "PTH"
+    },
+    "1.75mm": {
+      "diameter_mm": 1.75,
+      "count": 5,
+      "type": "PTH"
+    },
+    "3.3mm": {
+      "diameter_mm": 3.3,
+      "count": 3,
+      "type": "PTH"
+    }
+  },
+  "job_file": {
+    "generator": "Pcbnew 10.0.8-10.0.8~ubuntu24.04.1",
+    "vendor": "KiCad",
+    "creation_date": "2026-12-07T20:48:31+07:00",
+    "board_width_mm": 110.15,
+    "board_height_mm": 75.15,
+    "layer_count": 2,
+    "board_thickness_mm": 1.6,
+    "finish": "None",
+    "project_name": "amp_classab_otl",
+    "design_rules": [
+      {
+        "layers": "Outer",
+        "PadToPad": 0.25,
+        "PadToTrack": 0.25,
+        "TrackToTrack": 0.25,
+        "MinLineWidth": 0.4,
+        "TrackToRegion": 0.35,
+        "RegionToRegion": 0.35
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "amp_classab_otl-F_Cu.gtl",
+        "function": "Copper,L1,Top",
+        "polarity": "Positive"
+      },
+      {
+        "path": "amp_classab_otl-B_Cu.gbl",
+        "function": "Copper,L2,Bot",
+        "polarity": "Positive"
+      },
+      {
+        "path": "amp_classab_otl-F_Silkscreen.gto",
+        "function": "Legend,Top",
+        "polarity": "Positive"
+      },
+      {
+        "path": "amp_classab_otl-B_Silkscreen.gbo",
+        "function": "Legend,Bot",
+        "polarity": "Positive"
+      },
+      {
+        "path": "amp_classab_otl-F_Mask.gts",
+        "function": "SolderMask,Top",
+        "polarity": "Negative"
+      },
+      {
+        "path": "amp_classab_otl-B_Mask.gbs",
+        "function": "SolderMask,Bot",
+        "polarity": "Negative"
+      },
+      {
+        "path": "amp_classab_otl-Edge_Cuts.gm1",
+        "function": "Profile",
+        "polarity": "Positive"
+      }
+    ],
+    "stackup": [
+      {
+        "type": "Legend",
+        "name": "Top Silk Screen"
+      },
+      {
+        "type": "SolderPaste",
+        "name": "Top Solder Paste"
+      },
+      {
+        "type": "SolderMask",
+        "name": "Top Solder Mask",
+        "thickness_mm": 0.01
+      },
+      {
+        "type": "Copper",
+        "name": "F.Cu",
+        "thickness_mm": 0.035
+      },
+      {
+        "type": "Dielectric",
+        "name": "F.Cu/B.Cu",
+        "thickness_mm": 1.51,
+        "material": "FR4"
+      },
+      {
+        "type": "Copper",
+        "name": "B.Cu",
+        "thickness_mm": 0.035
+      },
+      {
+        "type": "SolderMask",
+        "name": "Bottom Solder Mask",
+        "thickness_mm": 0.01
+      },
+      {
+        "type": "SolderPaste",
+        "name": "Bottom Solder Paste"
+      },
+      {
+        "type": "Legend",
+        "name": "Bottom Silk Screen"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "detector": "analyze_gerbers",
+      "rule_id": "GR-002",
+      "category": "gerber_alignment",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Alignment: Width varies by 6.5mm across copper/edge layers",
+      "description": "Layer alignment issue: Width varies by 6.5mm across copper/edge layers",
+      "components": [],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Re-export gerbers to ensure consistent layer alignment.",
+      "report_context": {
+        "section": "Gerber Alignment",
+        "impact": "Layer misregistration",
+        "standard_ref": ""
+      },
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "gerber:GR-002:27e1dcd5f63e"
+    },
+    {
+      "detector": "analyze_gerbers",
+      "rule_id": "GR-002",
+      "category": "gerber_alignment",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Alignment: Height varies by 8.5mm across copper/edge layers",
+      "description": "Layer alignment issue: Height varies by 8.5mm across copper/edge layers",
+      "components": [],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Re-export gerbers to ensure consistent layer alignment.",
+      "report_context": {
+        "section": "Gerber Alignment",
+        "impact": "Layer misregistration",
+        "standard_ref": ""
+      },
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "gerber:GR-002:b4d3897aeed8"
+    }
+  ],
+  "assessments": [],
+  "summary": {
+    "total_findings": 2,
+    "by_severity": {
+      "error": 0,
+      "warning": 2,
+      "info": 0
+    }
+  },
+  "trust_summary": {
+    "total_findings": 2,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 2,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 2,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "inputs": {
+    "source_files": [
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-B_Cu.gbl",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-B_Mask.gbs",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-B_Silkscreen.gbo",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-Edge_Cuts.gm1",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-F_Cu.gtl",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-F_Mask.gts",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-F_Silkscreen.gto",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-NPTH.drl",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-PTH.drl",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-job.gbrjob"
+    ],
+    "source_hashes": {
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-B_Cu.gbl": "2a19c5586cb9e83a3ba9c037d1fbe395097a4beef44d37b402ca8bc401efece0",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-B_Mask.gbs": "754f8bfa5fad4c14bc62ddaf8527d69a33d5cd3418c2b58f6d0182fbb640ccaa",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-B_Silkscreen.gbo": "1d7739d37325d06c244130aed879212ca018d5df6ce72915cb8dd8c4115ea5b8",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-Edge_Cuts.gm1": "246474ec699337fe67df5a5422f3ab55b29ccd95583e047122009f6559d33696",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-F_Cu.gtl": "eaa10ed1b97c4bbf150747bfe8ccd2527d06eb9510ec1768d6964f5dc74ee797",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-F_Mask.gts": "c189f2ff47492a699e2f0b11238f495822df318be8c462cde677ca6dc88ec250",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-F_Silkscreen.gto": "656e345c29024164f7bc7306aa127ea4ca45b6a6bb813044416a70a35798e9e8",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-NPTH.drl": "fb0991a9a5c99c8c46c8adaf99414e3244b44c832eaf96f40aa7d4ea05c20211",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-PTH.drl": "b14cc196599217d13836f15d2735dee2a0995323615620833ba7f465b68adf0b",
+      "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/fab/gerbers/amp_classab_otl-job.gbrjob": "6d5fd3e127b46478c6505f0cbb188c4e52dd3c5d952a6a8db2900d923cabb84d"
+    },
+    "run_id": "20261207T104539Z-141110",
+    "config_hash": null,
+    "upstream_artifacts": {}
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 2,
+      "by_severity": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "by_category": {
+        "gerber_alignment": 2
+      },
+      "top_issues": [
+        {
+          "detector": "analyze_gerbers",
+          "rule_id": "GR-002",
+          "category": "gerber_alignment",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "Alignment: Width varies by 6.5mm across copper/edge layers",
+          "description": "Layer alignment issue: Width varies by 6.5mm across copper/edge layers",
+          "components": [],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Re-export gerbers to ensure consistent layer alignment.",
+          "report_context": {
+            "section": "Gerber Alignment",
+            "impact": "Layer misregistration",
+            "standard_ref": ""
+          },
+          "stages": [
+            "pre_fab"
+          ],
+          "finding_id": "gerber:GR-002:27e1dcd5f63e"
+        },
+        {
+          "detector": "analyze_gerbers",
+          "rule_id": "GR-002",
+          "category": "gerber_alignment",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "Alignment: Height varies by 8.5mm across copper/edge layers",
+          "description": "Layer alignment issue: Height varies by 8.5mm across copper/edge layers",
+          "components": [],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Re-export gerbers to ensure consistent layer alignment.",
+          "report_context": {
+            "section": "Gerber Alignment",
+            "impact": "Layer misregistration",
+            "standard_ref": ""
+          },
+          "stages": [
+            "pre_fab"
+          ],
+          "finding_id": "gerber:GR-002:b4d3897aeed8"
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 2,
+      "by_category": {
+        "gerber_alignment": 2
+      },
+      "top_issues": [
+        {
+          "rule_id": "GR-002",
+          "severity": "warning",
+          "summary": "Alignment: Width varies by 6.5mm across copper/edge layers",
+          "recommendation": "Re-export gerbers to ensure consistent layer alignment.",
+          "category": "gerber_alignment"
+        },
+        {
+          "rule_id": "GR-002",
+          "severity": "warning",
+          "summary": "Alignment: Height varies by 8.5mm across copper/edge layers",
+          "recommendation": "Re-export gerbers to ensure consistent layer alignment.",
+          "category": "gerber_alignment"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 2,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "pass",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "2 warnings across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261207T104539Z-141110"
+  }
+}

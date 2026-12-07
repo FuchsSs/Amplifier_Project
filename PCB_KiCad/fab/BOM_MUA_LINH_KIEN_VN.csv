@@ -1,0 +1,47 @@
+﻿STT,Designator,Value,Qty,Footprint,Mô tả mua tại VN,LCSC Part #,MPN tham khảo,Trạng thái,Ghi chú lắp ráp
+1,Cboot,100uF 50V,1,CP_Radial_D10_DualPitch_P3.5_P5.0,Tụ hóa 100µF 50V Ø8–10mm chân 3.5 hoặc 5.0mm (tụ Bootstrap),C112510,ERS1HM101F12OT,MUA MỚI (Phương án 2),"Cực (+) về BBOOT (+9.4V), cực (−) về MID (+6.1V)"
+2,Ce,470uF 25V,1,CP_Radial_D10_DualPitch_P3.5_P5.0,"Tụ hóa 470µF 25V Ø8–10mm chân 3.5 hoặc 5.0mm (tụ thoát Emitter, giữ bass)",C106651,ERS1EM471F16OT,MUA MỚI (Phương án 2),"Cực (+) về J_CE chân 2 (CE_POS), cực (−) về GND"
+3,D_prot,1N5819 / 1N4007,1,D_DO-41_SOD81_P10.16mm_Horizontal,"Diode chống cắm ngược nguồn 1N5819 (Schottky, sụt ~0.4V) hoặc 1N4007 (sụt ~0.7V)",C402218,1N5819,MUA MỚI (Phương án 2),"Vạch K quay sang PHẢI (xa jack J1, phía +12V). Lắp D_prot thì ĐỂ HỞ JP_PWR"
+4,J_CE,J_CE Mode A/B,1,PinHeader_1x03_P2.54mm_Vertical,Hàng rào đực 1×3 2.54mm + 1 nắp jumper 2.54mm,C54876675,PM2.54-1x3PZZ-H8.5,MUA MỚI (Phương án 2),Lần đầu cắm jumper chân 1-2 (Mode A: đo sạch)
+5,LED_PWR,RED 3mm,1,LED_D3.0mm,LED đỏ 3mm báo nguồn (chân dài = A/+),C779429,TZ-L2-03YYBR2RDJ30-003,MUA MỚI (Phương án 2),Chân ngắn/mặt vát (K) vào lỗ vuông
+6,R1,15k,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 15kΩ 1/4W (nâu-xanh lá-cam),,MFR-25FBF52-15K,MUA MỚI (Phương án 2),
+7,R2,3.3k,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 3.3kΩ 1/4W (cam-cam-đỏ),,MFR-25FBF52-3K3,MUA MỚI (Phương án 2),
+8,R_LED,1.2k 1/4W,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 1.2kΩ 1/4W (nâu-đỏ-đỏ) hạn dòng LED,,MFR-25FBF52-1K2,MUA MỚI (Phương án 2),
+9,"R_zob,R_vr_lim",10,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 10Ω 1/4W (nâu-đen-đen) – R_vr_lim bảo vệ VR1 + R_zob mạch Zobel,,MFR-25FBF52-10R,MUA MỚI (Phương án 2),Cần 2 cái (R_vr_lim + R_zob)
+10,"Rb1a,Rb1b",330,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 330Ω 1/4W (cam-cam-nâu),,MFR-25FBF52-330R,MUA MỚI (Phương án 2),
+11,Rc,470,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 470Ω 1/4W (vàng-tím-nâu),,MFR-25FBF52-470R,MUA MỚI (Phương án 2),
+12,Re1,33,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 33Ω 1/4W (cam-cam-đen),,MFR-25FBF52-33R,MUA MỚI (Phương án 2),
+13,Re2,68,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 68Ω 1/4W (xanh dương-xám-đen),,MFR-25FBF52-68R,MUA MỚI (Phương án 2),
+14,Re_min,15,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 15Ω 1/4W (nâu-xanh lá-đen),,MFR-25FBF52-15R,MUA MỚI (Phương án 2),
+15,C_c,47uF 50V,1,CP_Radial_D6.3mm_P2.50mm,Tụ hóa 47µF 50V Ø6.3mm chân 2.5mm (tụ liên lạc tầng),C106665,ERS1HM470E110T,ĐÃ CÓ,Cực (+) về Q1 Collector (COL1). Rev2 dùng 47µF (mạch gốc Chat1.pdf 10µF) – kiểm tra đúng giá trị
+16,"C_dec,C_zob",100nF,2,C_Disc_D5.0mm_W2.5mm_P5.00mm,Tụ gốm/tụ dán 100nF (104) 50V chân 5mm – C_dec lọc nguồn + C_zob Zobel,C5632426,178MU0002,ĐÃ CÓ,Cần 2 cái (C_dec + C_zob) – kiểm tra hộp linh kiện đủ số lượng
+17,C_pwr,2200uF 50V,1,CP_Radial_D16.0mm_P7.50mm,Tụ hóa 2200µF 50V Ø16mm chân 7.5mm (lọc nguồn),C383050,ERE1HM222L30OT,ĐÃ CÓ,Cực (+) về +12V; vạch trắng (−) về GND
+18,Cin,10uF 50V,1,CP_Radial_D6.3mm_P2.50mm,Tụ hóa 10µF 50V Ø5–6.3mm chân 2.5mm (tụ vào),C106654,ERS1HM100D11OT,ĐÃ CÓ,"CỰC (+) QUAY VỀ PHÍA Q1 (BASE1 +2.0V), cực (−) về chiết áp VR_vol"
+19,Cout,1000uF 50V,1,CP_Radial_D13.0mm_P5.00mm,Tụ hóa 1000µF 50V Ø13mm chân 5.0mm (tụ xuất loa OTL),C88721,50PX1000MEFC12.5X25,ĐÃ CÓ,"Cực (+) về MID (+6.1V), cực (−) về loa SPK+"
+20,"D1,D2",1N4148,2,D_DO-35_SOD27_P7.62mm_Horizontal,"Diode tín hiệu 1N4148 (thủy tinh, vạch đen = K)",C402212,1N4148,ĐÃ CÓ,Vạch K quay sang phải (phía VR1/Rb2); kê sát tản nhiệt Q2/Q3 để bù nhiệt
+21,J1,DC5525 5.5x2.5mm,1,BarrelJack_DC005_5.5x2.1mm,Jack nguồn DC-005 / DC5525 5.5×2.5mm hàn xuyên lỗ,C7507454,DC005-2.5,ĐÃ CÓ,
+22,J2,3F07 / PJ-307,1,AudioJack_3.5mm_3F07_THT,Jack audio 3.5mm 5 chân PJ-307 / 3F07 hàn xuyên lỗ,C2939173,PJ-307,ĐÃ CÓ,Có 5 chốt nhựa định vị cắm vào 5 lỗ không mạ
+23,Q1,PN2222A,1,TO-92_Inline_Wide,Transistor NPN 2N2222A / PN2222A TO-92 (chân E-B-C),C896866,PN2222ABU,ĐÃ CÓ,Kiểm tra: PN2222A = E-B-C. Nếu mua phải P2N2222A (C-B-E) thì xoay 180°!
+24,Q2,TIP41C,1,TO-220-3_Vertical,Sò công suất NPN TIP41C TO-220 (chân B-C-E),C963394,TIP41C,ĐÃ CÓ,"Lưng kim loại = C = +12V. Tản nhiệt RIÊNG, KHÔNG chạm tản Q3"
+25,Q3,TIP42C,1,TO-220-3_Vertical,Sò công suất PNP TIP42C TO-220 (chân B-C-E),C2900601,TIP42C,ĐÃ CÓ,"Lưng kim loại = C = GND. Tản nhiệt RIÊNG, KHÔNG chạm tản Q2"
+26,"R_mixL,R_mixR",1k,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 1kΩ 1/4W (nâu-đen-đỏ) trộn Stereo→Mono,,MFR-25FBF52-1K,ĐÃ CÓ,Cần 2 cái – kiểm tra hộp linh kiện đủ số lượng
+27,Rb2,680,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 680Ω 1/4W (xanh dương-xám-nâu),,MFR-25FBF52-680R,ĐÃ CÓ,Rev2 dùng 680Ω (mạch gốc Chat1.pdf 1kΩ) – kiểm tra đúng giá trị
+28,"Re3,Re4",0.47 5W,2,R_Cement_5W_Horizontal_P30.48mm,Trở sứ trắng 0.47Ω 5W 2 chân nằm ngang (R47 5W),,SQP5W-0R47J,ĐÃ CÓ,
+29,TB1,KF301-2P,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Domino/cầu đấu KF301-2P bước 5.0–5.08mm (dây loa),C474881,KF301-5.0-2P,ĐÃ CÓ,
+30,VR1,1k 3296W/Y,1,Potentiometer_3296W_3296Y_Universal,Biến trở tinh chỉnh 3296W hoặc 3296Y 1kΩ (mã 102) đa vòng,C118949,3296W-1-102,ĐÃ CÓ,VẶN NGƯỢC KIM ĐỒNG HỒ (CCW) HẾT CỠ = 0Ω TRƯỚC KHI CẮM ĐIỆN
+31,VR_vol,B10K WH148,1,Potentiometer_WH148_Horizontal,"Chiết áp âm lượng WH148 B10K 3 chân, trục 15mm",,WH148-B10K-15MM,ĐÃ CÓ,
+32,"H1,H2,H3,H4",MountingHole M3,4,MountingHole_3.2mm_M3,"Không cần mua linh kiện – lỗ bắt vít M3 (cần 4 cột đồng + ốc M3, xem phụ kiện)",,,KHÔNG CẦN MUA,Lỗ không mạ Ø3.2mm
+33,JP_PWR,SolderJumper_2_Open,1,SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,Không cần mua – cầu hàn thiếc (chỉ nối tắt khi KHÔNG lắp D_prot),,,KHÔNG CẦN MUA,Chọn 1 trong 2: lắp D_prot (JP_PWR để hở) HOẶC bỏ D_prot và nối tắt JP_PWR
+34,TP1,TP_VCC,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+35,TP2,TP_GND,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+36,TP3,TP_IN,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+37,TP4,TP_C1,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+38,TP5,TP_BIAS,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+39,TP6,TP_MID,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+40,TP7,TP_OUT,1,TestPoint_THTPad_D2.0mm_Drill1.0mm,Không cần mua – lỗ đo kiểm (có thể hàn chân rào đực/khoen dây để kẹp que đo),,,KHÔNG CẦN MUA,
+41,--,,2,,"Tản nhiệt nhôm TO-220 (~25×15mm, cao 15–25mm)",,,ĐÃ CÓ / kiểm tra,"2 miếng RIÊNG cho Q2 và Q3, đặt trong khung in trên mạch, không chạm nhau"
+42,--,,2,,Ốc + đai ốc M3×8 bắt sò vào tản nhiệt + keo tản nhiệt,,,PHỤ KIỆN,Nếu tản có thể chạm nhau/vỏ kim loại: thêm miếng mica + ống cách điện TO-220
+43,--,,4,,Cột đồng M3 cao 10mm + ốc M3,,,PHỤ KIỆN,Kê 4 góc H1..H4
+44,--,,1,,Adapter 12V DC ≥1A jack DC5525 (tâm dương),,,PHỤ KIỆN,Dòng tĩnh chỉ ~56mA; adapter 1–2A là đủ
+45,--,,1,,Dây AUX 3.5mm 2 đầu đực,,,PHỤ KIỆN,Máy tính → J2
+46,--,,1,,Loa 8Ω ≥1W,,,PHỤ KIỆN,Không dùng loa dưới 4Ω
