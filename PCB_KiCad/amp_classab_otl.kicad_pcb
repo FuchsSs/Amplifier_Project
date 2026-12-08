@@ -8,11 +8,11 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "Class-AB OTL 12V Audio Amplifier (Option 2 Rev 2)")
-		(date "2026-12-07")
-		(rev "2.0")
-		(company "Amplifier Project")
-		(comment 1 "5-Block OTL 12V/8R Audio Amp (Option 2 Rev 2)")
+		(title "Class-AB OTL Audio Amplifier (1W / 8 Ohm, 19V DC)")
+		(date "2026-12-08")
+		(rev "Rev 3.1")
+		(company "Topic 1 - Analog Electronics 1 (PA1 + Q2_buf + Global NFB)")
+		(comment 1 "Vin = 5 mVrms @ 1 kHz | Av = 616 | Pout = 1.17W @ 19V / 1.01W @ 14.65V")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -101,8 +101,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Re2_unb"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at -2.9 -0 0)
+			(layer "F.SilkS")
 			(uuid "cce27fcb-a4a4-42de-b57c-a4a5db8a5f8d")
 			(effects
 				(font
@@ -270,7 +270,7 @@
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q2_drv"
 			(at 2.54 -3.56 90)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "e00e69d1-b8b1-4596-acac-ddf13e6579f4")
 			(effects
 				(font
@@ -666,7 +666,7 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Rb1a"
 			(at 5.08 0 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "09f27bea-254e-4fcc-8617-63edcaaf487f")
 			(effects
 				(font
@@ -1010,8 +1010,8 @@
 		(descr "CP, Radial series, Radial, pin pitch=5.00mm, diameter=13mm, height=20mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 5.00mm diameter 13mm height 20mm Electrolytic Capacitor")
 		(property "Reference" "Cout"
-			(at 2.5 -6 0)
-			(layer "F.Fab")
+			(at 2.5 8.5 0)
+			(layer "F.SilkS")
 			(uuid "f2c31ba8-22ce-4fee-abe7-74611c6e0e88")
 			(effects
 				(font
@@ -3911,7 +3911,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
-			(at 10.08 -4.87 270)
+			(at -2.5 -0.2 0)
 			(layer "F.SilkS")
 			(uuid "51c5fffc-c5e2-4ec2-b57a-435e74d1fb64")
 			(effects
@@ -4760,8 +4760,8 @@
 		(descr "CP, Radial series, Radial, pin pitch=2.50mm, diameter=6.3mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.50mm diameter 6.3mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C_fb"
-			(at 1.25 -4 0)
-			(layer "F.Fab")
+			(at 7.5 2.5 0)
+			(layer "F.SilkS")
 			(uuid "685589cf-d137-4137-a5f7-12e45d916eb3")
 			(effects
 				(font
@@ -6269,8 +6269,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_zob"
-			(at 5.08 0 270)
-			(layer "F.Fab")
+			(at 12.7 3 0)
+			(layer "F.SilkS")
 			(uuid "b60cb1d1-c683-4cfd-b64b-cbba28c1da7c")
 			(effects
 				(font
@@ -6438,7 +6438,7 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_fb"
 			(at 5.08 0 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "7dbb8acc-890e-40c1-913a-142784061329")
 			(effects
 				(font
@@ -6606,7 +6606,7 @@
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C_m"
 			(at 2.5 -2.5 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "f06ee04a-8518-49e0-bc55-0c85f2e78aa3")
 			(effects
 				(font
@@ -8785,8 +8785,8 @@
 		(descr "TO-220-3, Vertical, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf, generated with kicad-footprint-generator TO_SOT_THT_generate.py")
 		(tags "TO-220-3 Vertical RM 2.54mm")
 		(property "Reference" "Q3_out"
-			(at 2.54 -1.5 0)
-			(layer "F.Fab")
+			(at 2.54 -5 0)
+			(layer "F.SilkS")
 			(uuid "c6da41da-9a27-4d82-a290-c39a91917f79")
 			(effects
 				(font
@@ -9011,8 +9011,8 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q1_pre"
-			(at 2.54 -3.56 90)
-			(layer "F.Fab")
+			(at -4.1 0 0)
+			(layer "F.SilkS")
 			(uuid "8411ebd5-ac23-4c1f-b947-a1303f12b276")
 			(effects
 				(font
@@ -9245,8 +9245,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Re1_unb"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at 5.08 3.25 270)
+			(layer "F.SilkS")
 			(uuid "3f5deb6a-f7e1-4838-9264-b2226d4b6457")
 			(effects
 				(font
@@ -9413,7 +9413,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_mixL"
-			(at 5.08 -7.37 0)
+			(at 7 -6.5 0)
 			(layer "F.SilkS")
 			(uuid "4017f8e9-9d2e-4fda-ad28-aa54ba6b54e9")
 			(effects
@@ -9582,7 +9582,7 @@
 		(tags "CP Radial series Radial pin pitch 7.50mm diameter 16mm height 25mm Electrolytic Capacitor")
 		(property "Reference" "C_pwr"
 			(at 3.75 -9.25 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "6c0b8cdd-a3b0-41f9-b02c-a08bf0825189")
 			(effects
 				(font
@@ -12500,7 +12500,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R11"
-			(at 10.08 -6.87 270)
+			(at -2.5 0.4 0)
 			(layer "F.SilkS")
 			(uuid "bbb21d53-86f1-4cd4-80dd-62d85f316657")
 			(effects
@@ -13249,7 +13249,7 @@
 		(tags "CP Radial Capacitor DualPitch P3.5 P5.0 D8 D10")
 		(property "Reference" "Cboot"
 			(at 2.75 -6.5 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "85efbd87-14e5-403d-9d7b-7dabe73c3108")
 			(effects
 				(font
@@ -13621,7 +13621,7 @@
 		(tags "LED")
 		(property "Reference" "LED_PWR"
 			(at 1.27 -2.96 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "d3326a1c-a479-4e77-a8d2-1bddd54dc927")
 			(effects
 				(font
@@ -14101,7 +14101,7 @@
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q2_buf"
 			(at 2.54 -3.56 90)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "4bb84ccf-a393-4a3b-a315-dc805567afb7")
 			(effects
 				(font
@@ -14335,7 +14335,7 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Rc2"
 			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "fbc35f13-01b1-4d45-ade1-ee051655fd86")
 			(effects
 				(font
@@ -16237,7 +16237,7 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Rb2"
 			(at 5.08 0 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "b04c9688-9bea-4f9c-9c9a-13d40fcc765a")
 			(effects
 				(font
@@ -16404,8 +16404,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Rc1"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at -2.9 -0 0)
+			(layer "F.SilkS")
 			(uuid "65c6b9a3-0f2e-4707-919a-c1c30c40b5bc")
 			(effects
 				(font
@@ -16572,8 +16572,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_rf"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at 5.08 2.6 270)
+			(layer "F.SilkS")
 			(uuid "8be3ccb7-619c-4477-9e97-bfba237b24d7")
 			(effects
 				(font
@@ -18636,8 +18636,8 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 7.62mm  length 4mm diameter 2mm")
 		(property "Reference" "D2"
-			(at 3.81 -1.9 180)
-			(layer "F.Fab")
+			(at 10.52 2.5 0)
+			(layer "F.SilkS")
 			(uuid "71742146-cd80-46e5-9672-ec376b9f66ca")
 			(effects
 				(font
@@ -18888,7 +18888,7 @@
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "Ce2"
 			(at 1.75 -4.95 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "57bfd1e4-556d-425b-a7ff-58adfc4790a8")
 			(effects
 				(font
@@ -20606,8 +20606,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Re2_byp"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at 13.1 0 0)
+			(layer "F.SilkS")
 			(uuid "c3ac3c03-a417-46a7-a032-d2234673e940")
 			(effects
 				(font
@@ -20775,7 +20775,7 @@
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "TB1"
 			(at 5.5 -3.75 90)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "a61975cb-19ce-4e23-8377-44d984c1147f")
 			(effects
 				(font
@@ -21116,7 +21116,7 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Re1_byp"
 			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "d8f17d56-390a-40d3-bb07-b36a8490a90e")
 			(effects
 				(font
@@ -21451,8 +21451,8 @@
 		(descr "Universal Bourns 3296W (inline) & 3296Y (staggered) vertical multiturn trimmer potentiometer, Pin 2 connected on both inline & staggered pads, screw on Pin 1 CCW side")
 		(tags "Potentiometer Bourns 3296 3296W 3296Y Trimmer Universal")
 		(property "Reference" "VR1"
-			(at -2.54 -2.25 0)
-			(layer "F.Fab")
+			(at -2.54 -4.15 0)
+			(layer "F.SilkS")
 			(uuid "ed2af73b-82ce-42fc-9dc9-0cdcd6ea9145")
 			(effects
 				(font
@@ -21745,7 +21745,7 @@
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "C_dec1"
 			(at 1.75 -5.25 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "b8c8191e-9b31-4c5b-ab65-efd085c28ec0")
 			(effects
 				(font
@@ -23564,8 +23564,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_mixR"
-			(at 5.08 -2.37 0)
-			(layer "F.Fab")
+			(at -1 -4 0)
+			(layer "F.SilkS")
 			(uuid "26ca2c10-03e9-4174-8e9b-24d108e528c1")
 			(effects
 				(font
@@ -23733,7 +23733,7 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Rb1b"
 			(at 5.08 0 270)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "82cbb695-4378-4d29-a42b-40eb0f96a4b4")
 			(effects
 				(font
@@ -23900,7 +23900,7 @@
 		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H1"
-			(at 4.5 -1.95 0)
+			(at 0 3.5 0)
 			(layer "F.SilkS")
 			(uuid "9f2183ba-35a6-486f-b84e-d93ceb0231ee")
 			(effects
@@ -23995,8 +23995,8 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 7.62mm  length 4mm diameter 2mm")
 		(property "Reference" "D1"
-			(at 3.81 -1.9 0)
-			(layer "F.Fab")
+			(at 11.75 0 0)
+			(layer "F.SilkS")
 			(uuid "04c95433-c501-4b18-a925-526ed30b620c")
 			(effects
 				(font
@@ -24539,7 +24539,7 @@
 		(tags "test point THT pad")
 		(property "Reference" "TP2"
 			(at 0 -1.998 0)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "d6d87611-fa1a-4336-b487-927eb210af22")
 			(effects
 				(font
@@ -24639,8 +24639,8 @@
 		(descr "TO-220-3, Vertical, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf, generated with kicad-footprint-generator TO_SOT_THT_generate.py")
 		(tags "TO-220-3 Vertical RM 2.54mm")
 		(property "Reference" "Q4_out"
-			(at 2.54 -1.5 180)
-			(layer "F.Fab")
+			(at 2.54 -5 0)
+			(layer "F.SilkS")
 			(uuid "e7e192dc-b2e6-4b55-b22f-29092e544fdb")
 			(effects
 				(font
@@ -24865,8 +24865,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R22"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at -2.8 -0 0)
+			(layer "F.SilkS")
 			(uuid "ee089bcf-4231-43c2-bd21-922e4745159d")
 			(effects
 				(font
@@ -25033,8 +25033,8 @@
 		(descr "CP, Radial series, Radial, pin pitch=2.50mm, diameter=6.3mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.50mm diameter 6.3mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C_bias"
-			(at -4 0 270)
-			(layer "F.Fab")
+			(at 6.4 0 0)
+			(layer "F.SilkS")
 			(uuid "95732035-7036-4c18-a081-aaa47ad18a06")
 			(effects
 				(font
@@ -26643,8 +26643,8 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R21"
-			(at 5.08 -2.37 270)
-			(layer "F.Fab")
+			(at 5.08 2.6 270)
+			(layer "F.SilkS")
 			(uuid "dc36c6cd-f262-4a17-86f3-5d9cabe0dde5")
 			(effects
 				(font
@@ -27391,6 +27391,72 @@
 		(at 156.5 52.2 0)
 		(layer "F.SilkS")
 		(uuid "d0b71446-b032-43a2-9b7f-bd7b939d62e1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+V"
+		(at 105 76.5 0)
+		(layer "F.SilkS")
+		(uuid "cdcecf33-ff73-40b8-bb46-47c35193b86a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 104.5 79.04 0)
+		(layer "F.SilkS")
+		(uuid "b0744eb9-a279-400c-b903-7d97d9cffe5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "IN"
+		(at 118.2 104.5 0)
+		(layer "F.SilkS")
+		(uuid "81cbedb0-1f6e-4cd9-9fdb-a8e5a79748f4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 118.8 107.04 0)
+		(layer "F.SilkS")
+		(uuid "41a22a84-632a-4091-a674-1cb3d57ab327")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SPK+"
+		(at 205.5 115.2 0)
+		(layer "F.SilkS")
+		(uuid "c97a3263-1c07-47e4-a6a9-ebbc4b6fbda9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 204.25 100.8 0)
+		(layer "F.SilkS")
+		(uuid "b74deef2-293b-4c2d-9c44-15b42f57aa2c")
 		(effects
 			(font
 				(size 1 1)

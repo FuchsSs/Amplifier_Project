@@ -1,23 +1,30 @@
 # PROGRESS
 
-> Cập nhật lần cuối: 2026-12-08 13:15 (nhánh `rev3-topic1` — **Rev 3.1 Audit & Fixes Complete**)
+> Cập nhật lần cuối: 2026-12-08 22:04 (nhánh `rev3-topic1`: đã hoàn thành vẽ & chạy mô phỏng **Multisim 14.3 Rev 3.1** tại `VCC = 19V` đạt `1.061 W / 0.549% THD`, dọn sạch repo Git chỉ giữ KiCad + `PROGRESS.md` + hướng dẫn + file Multisim `.ms14`)
 
 ## Tóm tắt chuyển giao Rev 3.1 (5 mục chuẩn)
-- **Intent (Mục tiêu):** Hoàn thiện toàn bộ bản thiết kế **Rev 3.1 — Đề tài 1** (`1W / 8Ω / Vin = 5 mV_rms / VCC = 19V DC` & nguồn lab `15–19V DC`), khắc phục triệt để 8 vấn đề phần cứng, nhiệt, trở kháng vào và tài liệu phát hiện trong đợt rà soát thực tế trước khi đặt PCB & dọn sạch kho Git sẵn sàng push lên remote.
+- **Intent (Mục tiêu):** Hoàn thiện toàn bộ bản thiết kế **Rev 3.1 — Đề tài 1** (`1W / 8Ω / Vin = 5 mV_rms / VCC = 19V DC` & nguồn lab `15–19V DC`), khắc phục 8 vấn đề phần cứng/tài liệu, vẽ lại sơ đồ nguyên lý A3 chuẩn sạch sẽ, nới kích thước đường mạch/via theo chuẩn gia công PCB Việt Nam, đồng bộ file đặt mạch với chỉnh sửa PCB tay của người dùng và đẩy lên GitHub.
 - **Files Modified (Các file đã sửa / thêm ở Rev 3.1):**
-  - KiCad & Gia công: `PCB_KiCad/amp_classab_otl.kicad_sch`, `PCB_KiCad/amp_classab_otl.kicad_pcb`, `PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv`, `PCB_KiCad/fab/gerbers/*`, `PCB_KiCad/fab/amp_classab_otl_gerbers.zip`, `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf`, `PCB_KiCad/fab/amp_classab_otl_cpl.csv`, `PCB_KiCad/analysis/*`.
-  - Tài liệu & Ghi chú kiểm toán: [docs/logs/2026-12-08-rev3.1-audit-and-fixes.md](docs/logs/2026-12-08-rev3.1-audit-and-fixes.md), [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md), [docs/TINH_TOAN_TAY_V3.md](docs/TINH_TOAN_TAY_V3.md), [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md), [README.md](README.md), [PROGRESS.md](PROGRESS.md).
+  - KiCad & Gia công: `PCB_KiCad/amp_classab_otl.kicad_sch` (`8529613`, xoay hết đè dây `C_m`/`R_fb`), `PCB_KiCad/amp_classab_otl.kicad_pro` (đồng bộ Netclass `Power`/`Speaker`), `PCB_KiCad/amp_classab_otl.kicad_pcb` (`f61ec13`, `a85b3bc`, chuyển `68/68 Reference` lên `F.SilkS`, thêm nhãn cực tính, `title_block Rev 3.1`), `PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv`, `PCB_KiCad/fab/gerbers/*`, `PCB_KiCad/fab/amp_classab_otl_gerbers.zip`, `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf`, `PCB_KiCad/fab/amp_classab_otl_cpl.csv`, `PCB_KiCad/analysis/*` (`erc.rpt`, `drc.rpt`, `amp_classab_otl.net`, `amp_classab_otl.svg`), thư mục đối chiếu `gemini_web/`.
+  - Tài liệu & Ghi chú kiểm toán: [docs/logs/2026-12-08-rev3.1-audit-and-fixes.md](docs/logs/2026-12-08-rev3.1-audit-and-fixes.md), [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md) (bổ sung ghi chú `R_LED = 42.8% <= 50%`), [docs/TINH_TOAN_TAY_V3.md](docs/TINH_TOAN_TAY_V3.md), [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md) (thống nhất Mục 7 nguồn lab 15V qua `1N5819`: `~2.85 Vrms / 1.014 W`), [README.md](README.md), [PROGRESS.md](PROGRESS.md).
+  - Tài liệu & Bản đồ Multisim Rev 3.1: `Multisim_Sim/amp_classAB_v3_topic1.ms14` (sơ đồ 6 khối + máy đo hoàn chỉnh), `Multisim_Sim/draw_v3_layout.py`, `Multisim_Sim/SO_DO_BO_TRI_MULTISIM_V3.png`, `Multisim_Sim/HUONG_DAN_MO_PHONG_MULTISIM_V3.md`.
+  - Dọn dẹp & Lưu trữ: gom `24` file bản cũ (v1/v2 `.cir`/`.py`/`.png`/`.ms14`, plan Rev 2, 6 bản backup cũ) vào `archive_old_versions/`; đồng bộ trọn bộ mới nhất vào `gemini_web/` (kèm `gemini_web/TONG_HOP_DA_SUA_REV3_1.md`).
 - **Decisions Made (Các quyết định chốt tại Rev 3.1):**
   1. Dời lại cụm công suất trên PCB (`110 × 75 mm`): giải phóng **`15.24 mm`** trống sau lưng cả `Q3_out` và `Q4_out` (`44.52 mm` cách nhau), kéo `D1/D2` vào sát sò (**`4.00 mm`** tâm-tâm).
-  2. Thêm jumper 3 chân **`JP_IN`** (`1-2: MUSIC`, `2-3: LAB 5mV`) để tách `VR_vol (B10K)` khỏi `J_IN_LAB` khi đo lab, giữ nguyên **`Zin = 19.08 kΩ`**.
-  3. Chốt **`D_prot = 1N5819`** (`DO-41`, `Vf ≈ 0.35 V`) và **`C_c2 = 220 µF 25V NP`** (không phân cực) — đảm bảo nguồn lab `15.0 V` sau diode (`14.65 V`) vẫn đạt **`Pout = 1.014 W >= 1.0 W`**.
+  2. Thêm jumper 3 chân **`JP_IN`** (`1-2: MUSIC`, `2-3: LAB 5mV`) để tách `VR_vol (B10K)` khỏi `J_IN_LAB` khi đo lab, giữ nguyên **`Zin = 19.08 kΩ`** (SPICE sơ đồ) / **`19.06 kΩ`** (SPICE trích xuất từ PCB).
+  3. Chốt **`D_prot = 1N5819`** (`DO-41`, `Vf ≈ 0.35 V`) và **`C_c2 = 220 µF 25V NP`** (không phân cực) — đảm bảo nguồn lab `15.0 V` sau diode (`14.65 V` / `14.783 V`) vẫn đạt **`Pout >= 1.0 W`**.
   4. Đồng bộ tài liệu sửa nhầm lẫn `J1`/`J2`, `JP_PWR` (*trước `D_prot`*), `Re3/Re4` (`5W`) và giải thích ô `J6: Av=280` trong Excel đề bài (`Av >= 565.7` mới đạt `1W / 5mVrms`).
+  5. Vẽ lại toàn bộ sơ đồ nguyên lý A3 (`8529613`, 6 khối rõ ràng, `0` sai lệch trong `68/68` linh kiện & `133/133` chân-net) và nới thông số PCB cho xưởng VN DFM (`f61ec13`, `a85b3bc`): dây tín hiệu **`0.50 mm`**, dây nguồn/loa **`1.00 mm`**, 3 via **`1.0 / 0.5 mm`**, GND zone clearance **`0.35 mm`**, đồng bộ fill zone `B.Cu` sau khi người dùng chỉnh tay PCB lúc 14:02.
+  6. Vá lỗi sau rà soát (15:32): xoay `C_m`/`R_fb` hết đè dây trong schematic; cập nhật Netclass `Power`/`Speaker` trong `.kicad_pro` & `title_block Rev 3.1` trong `.kicad_pcb`; chuyển toàn bộ **`34/68 Reference`** từ `F.Fab` sang **`F.SilkS`** (`68/68` hiển thị trên `F_Silkscreen.gto`), căn chỉnh hết chèn pad/silkscreen (`0` lỗi DRC); bổ sung nhãn cực tính `F.SilkS` (`JP_PWR`: `+V`/`GND`, `J_IN_LAB`: `IN`/`GND`, `TB1`: `SPK+`/`GND`); xuất mới toàn bộ `gerbers/*`, `amp_classab_otl_gerbers.zip`, `amp_classab_otl_1to1_print.pdf` (`Rev 3.1`), `amp_classab_otl_cpl.csv` và đồng bộ `gemini_web/`.
 - **Current State (Trạng thái hiện tại):**
-  - Mô phỏng SPICE: `9/9 PASS` (`19V` & `15V`), `23/23` góc PASS, tính tay Floyd lệch `<= 6.45%` (`19V`) / `<= 9.18%` (`15V`).
-  - KiCad 10 Rev 3.1: **`ERC = 0`**, **`DRC = 0` / `0` pad hở**, **`0` lệch netlist SCH↔PCB (`68/68` linh kiện)**, BOM khớp **`68/68`** (`51` dòng, `72` chiếc gồm `68` linh kiện + `4` phụ kiện), `6/6` custom footprint PASS, Gerber ZIP mới nhất.
+  - Mô phỏng SPICE (`run_ngspice_v3.py`): **9/9 PASS** (`V(MID)=9.676V`, `Iq=28.24mA`, `Pout=1.170W`, `THD=0.465%`, `Av=616.15`, `BW=22.3Hz..70.7kHz`, `Zin=19.08kΩ`, `Zout=0.1067Ω` ở `19V`), cộng kiểm chứng **23/23 góc PASS**, và SPICE trích xuất trực tiếp từ PCB sau chỉnh sửa đạt PASS (`19V->J1 LAB`: `1.171W / 0.487%`, `15V->JP_PWR LAB`: `1.026W / 1.753%`).
+  - KiCad 10 Rev 3.1 (đã vá lúc 15:32): **`ERC = 0`** (`0` Errors / `0` Warnings), **`DRC = 0`** (`0` violations / `0` pad hở / `0` footprint errors / `0` silkscreen overlap), **`6/6` custom footprint PASS**, `analyze_gerbers.py` **`0` errors** (`1` warning `GR-002` bình thường do đồng lùi vào trong `Edge.Cuts`), Gerber ZIP (`119,981 B`, `F_Silkscreen.gto` `247,296 B`) + PDF 1:1 (`Rev 3.1`) + CPL CSV đã đồng bộ mới nhất.
+  - Multisim 14.3 (Rev 3.1): Đã hoàn thành vẽ sạch 6 khối + bộ máy đo và lưu file `Multisim_Sim/amp_classAB_v3_topic1.ms14` (`503 KB`). Kết quả chạy mô phỏng tại `VCC = 19 V, Vin = 5 mVrms @ 1 kHz`: **`Pout = 1.061 W` (`>= 1.0 W` PASS)**, **`THD = 0.549%` (`< 3.0%` PASS)**, **`V(VCC_PRE) = 17.624 V`** (lệch `0.05%` so với `ngspice`), sóng 4 kênh `XSC1` và đáp ứng tần số `XBP1` phẳng đều không xén đỉnh/không peaking.
+  - Git: chuẩn bị dọn sạch index trên nhánh `rev3-topic1` chỉ giữ `PCB_KiCad/`, `PROGRESS.md`, `README.md`, tài liệu hướng dẫn & tính toán đối chiếu và bộ file Multisim Rev 3.1 (`.ms14`, `.cir`, hướng dẫn & ảnh bố trí); các file tham khảo/archive (`BTL/`, `Chat1.pdf`, `archive_old_versions/`, `gemini_web/`, `0.-Projects-ĐTTT.xlsx`) giữ nguyên trên ổ đĩa nhưng không đưa lên Git.
 - **Next Steps (Bước tiếp theo):**
-  - Người dùng xác nhận xử lý 2 file/thư mục chưa track (`0.-Projects-ĐTTT.xlsx`, `BTL/`) và xác nhận merge `rev3-topic1` → `main` & push GitHub.
-  - In PDF 1:1 ướm linh kiện, gửi đặt mạch `fab/amp_classab_otl_gerbers.zip`, mua phần còn thiếu theo `BOM_MUA_LINH_KIEN_VN.csv`, hàn và điền cột `Đo thực tế` trong `docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md`.
+  - **Hoàn tất bảng số liệu Multisim (Rev 3.1):** Đo thêm điểm tĩnh DC (`XFG1 = 0 V`) và mốc nguồn lab `V1 = 15 V` trên `Multisim_Sim/amp_classAB_v3_topic1.ms14`, xuất đồ thị `AC Sweep` / `Transient` chèn báo cáo.
+  - **Đặt mạch & phần cứng:** In PDF 1:1 `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf` ướm linh kiện & tản nhiệt, gửi đặt mạch `PCB_KiCad/fab/amp_classab_otl_gerbers.zip`, mua phần linh kiện còn thiếu theo `PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv` (lưu ý thân `Cout <= 13mm`, `Ce2 = D8mm`, `D_prot = 1N5819` hoặc `SB240/SR240`).
+  - **Hàn, đo kiểm & Git:** Hàn/đo theo `PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md`, điền cột `Đo thực tế` trong `docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md`; quyết định commit/push các thay đổi Rev 3.1 trên `rev3-topic1` (và merge vào `main` nếu cần).
 
 ## Mục tiêu
 - **Rev 3.1 — Đề tài 1:** Thiết kế, kiểm chứng mô phỏng (`libngspice.so.0`), tính tay đối chiếu theo sách Floyd và hoàn thiện bộ file gia công PCB 2 lớp trên **KiCad 10** (`110 × 75 mm`) cho mạch khuếch đại âm thanh Class-AB OTL đạt **`Pout >= 1.0 W` / tải `8Ω` tại `Vin = 5 mV_rms` (`1 kHz`)**, nguồn **`19V DC`** (adapter laptop `DC5525` + PSU phòng lab `15V–19V` qua `JP_PWR` trước `D_prot = 1N5819`), cấu trúc **PA1 2 tầng CE `2N2222A` + đệm EF `Q2_buf` + hồi tiếp âm AC toàn cục + tầng công suất Class-AB `TIP41C/TIP42C`**, hỗ trợ cả ngõ đo **`J_IN_LAB`** (`JP_IN` `2-3`) và ngõ nghe nhạc **`J2` (`3.5mm`, `JP_IN` `1-2`)**.
@@ -68,18 +75,23 @@
   - `analyze_gerbers.py` (`analysis/gerbers.json`): **0 lỗi**, `complete=True`, không thiếu lớp, có cả PTH & NPTH; 2 cảnh báo `GR-002` là báo nhầm (biên đồng F.Cu nằm trong Edge.Cuts cùng gốc toạ độ, không lệch lớp).
 - [x] **Hướng dẫn hàn & đo kiểm tiếng Việt:** `PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md` (in thử 1:1, thông số đặt mạch, thứ tự hàn thấp → cao, cực tính `Cin`, `D_prot` vs `JP_PWR`, chân `Q1` E-B-C, tản nhiệt rời `Q2`/`Q3`, kiểm tra nguội, bảng điện áp 7 điểm TP, chỉnh Iq qua `Re3`, chọn `J_CE`, bắt bệnh).
 
-- [x] **Thiết kế & Kiểm toán PCB KiCad 10 Rev 3.1 (nhánh `rev3-topic1`):**
-  - Sơ đồ & PCB (`110.0 × 75.0 mm`, 2 lớp, GND zone `B.Cu`): bổ sung `JP_IN` tách `VR_vol` khi đo lab, chừa **`15.24 mm`** khoảng trống tản nhiệt sau `Q3_out` / `Q4_out` (`44.52 mm` cách nhau), `D1/D2` cách sò **`4.00 mm`**, chốt `D_prot = 1N5819` và `C_c2 = 220 µF 25V NP`.
-  - Kiểm tra độc lập: `kicad-cli sch erc --exit-code-violations` **0 vi phạm**, `kicad-cli pcb drc --exit-code-violations` **0 vi phạm / 0 pad hở**, **`0` sai lệch chân-net SCH↔PCB (`68/68` linh kiện)**, `verify_footprints.py` **6/6 PASS**.
-  - BOM [PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv): **`51` dòng (`68` linh kiện + `4` phụ kiện = `72` chiếc)**, đã đồng bộ cột `Ghi chú` (`JP_PWR` trước `D_prot`), xuất lại Gerber ZIP, bản in 1:1 PDF, CPL CSV.
+- [x] **Thiết kế & Kiểm toán PCB KiCad 10 Rev 3.1 + Vẽ lại A3 Schematic + DFM VN (nhánh `rev3-topic1`):**
+  - Rev 3.1 (`d513cdc`): bổ sung `JP_IN` tách `VR_vol` khi đo lab, chừa **`15.24 mm`** khoảng trống tản nhiệt sau `Q3_out` / `Q4_out` (`44.52 mm` cách nhau), `D1/D2` cách sò **`4.00 mm`**, chốt `D_prot = 1N5819` và `C_c2 = 220 µF 25V NP`.
+  - Vẽ lại A3 Schematic (`8529613`): bố cục trái → phải gồm 6 khối, cập nhật `PCB_KiCad/analysis/erc.rpt`, `amp_classab_otl.net`, `amp_classab_otl.svg`.
+  - DFM xưởng VN & đồng bộ chỉnh tay PCB (`f61ec13`, `a85b3bc`): dây tín hiệu **`0.50 mm`**, nguồn/loa **`1.00 mm`**, 3 via **`1.0 / 0.5 mm`**, zone `GND` clearance **`0.35 mm`**, xóa 10 đoạn dây trùng, đổ lại vùng `GND` `B.Cu`, đồng bộ hoàn toàn chỉnh sửa tay lúc 14:02 của người dùng và xuất mới `fab/gerbers/*`, `fab/amp_classab_otl_gerbers.zip`, `fab/amp_classab_otl_1to1_print.pdf`, `fab/amp_classab_otl_cpl.csv`.
+  - Kiểm tra độc lập sau chỉnh sửa cuối: `kicad-cli sch erc` **0 vi phạm**, `kicad-cli pcb drc` **0 vi phạm / 0 pad hở**, **`0` sai lệch chân-net SCH↔PCB (`68/68` linh kiện)**, `verify_footprints.py` **6/6 PASS**, `analyze_gerbers.py` **0 errors**, SPICE trích xuất trực tiếp từ PCB PASS ở cả `19V` và `15V`.
+  - Đã đẩy nhánh `rev3-topic1` lên `origin/rev3-topic1` (`a85b3bc`).
+  - BOM [PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv): **`51` dòng (`68` linh kiện + `4` phụ kiện = `72` chiếc)**, đã đồng bộ cột `Ghi chú` (`JP_PWR` trước `D_prot`).
 
 ## Đang làm dở
-- (Không còn) — toàn bộ mô phỏng SPICE, sửa lỗi Rev 3.1 trên KiCad, tính tay Floyd, tài liệu báo cáo/audit và file gia công đã hoàn tất và kiểm toán xong.
+- Đã hoàn thành vẽ & chạy mô phỏng Multisim 14.3 tại `19 V` (`1.061 W / 0.549% THD`) và lưu [Multisim_Sim/amp_classAB_v3_topic1.ms14](Multisim_Sim/amp_classAB_v3_topic1.ms14); còn lại đo thêm mốc `15 V` + điểm tĩnh `Vin = 0 V` để điền nốt bảng đối chiếu báo cáo.
 
 ## Việc tiếp theo
+- [ ] Đo thêm trên [Multisim_Sim/amp_classAB_v3_topic1.ms14](Multisim_Sim/amp_classAB_v3_topic1.ms14): điểm tĩnh DC (`XFG1 = 0 V`) và mốc nguồn lab `V1 = 15 V` (`XWM1`, `XDA1`), xuất đồ thị `AC Sweep` / `Transient` chèn báo cáo.
 - [ ] In `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf` A4 ở **100%**, đo khung = `110 × 75 mm`, ướm thử tản nhiệt `Q3_out`/`Q4_out` và các linh kiện mới (`JP_IN`, `Re_buf 1W`, `C_c2 NP`, `J_IN_LAB`, `JP_PWR`).
 - [ ] Upload `fab/amp_classab_otl_gerbers.zip` (2 lớp, FR-4 1.6mm, 1oz, HASL) và mua đủ linh kiện nhóm `Mua thêm (Rev 3)` / `Mua thêm (Rev 3.1)` theo `fab/BOM_MUA_LINH_KIEN_VN.csv`.
 - [ ] Nhận bo → hàn & đo theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md), ghi kết quả vào cột `Đo thực tế` của [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md).
+- [ ] (Tuỳ chọn) Commit & push các chỉnh sửa Rev 3.1 trên `rev3-topic1` (và merge sang `main` khi chốt).
 
 ## Quyết định quan trọng & Lỗi đã gặp
 - **Ngõ vào âm thanh:** Dùng dây AUX 2 đầu đực `3.5mm` trực tiếp từ máy tính vào `J2 (3F07)` (không dùng cổng Type-C trực tiếp vì không có chip USB DAC). Trộn Stereo → Mono qua `R_mixL = R_mixR = 1kΩ`.
@@ -115,21 +127,23 @@
 
 ## Cách chạy & kiểm tra (Test)
 ```bash
-# Chạy lại mô phỏng kiểm chứng Phương án 2 Rev 2
-python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/run_ngspice_v2.py
+# Chạy lại mô phỏng kiểm chứng Rev 3.1 (9/9 PASS) & ma trận góc (23/23 PASS)
+python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/run_ngspice_v3.py
+python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/verify_v3_corners.py
 
-# Vẽ lại ảnh sơ đồ nguyên lý & 4 biểu đồ kiểm chứng
-uv run --with matplotlib --with numpy python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/generate_v2_review.py
+# Vẽ lại biểu đồ kiểm chứng Rev 3 (tạo Multisim_Sim/BIEU_DO_KIEM_CHUNG_V3_TOPIC1.png)
+uv run --with matplotlib --with numpy python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/generate_v3_review.py
 
-# Kiểm tra lại PCB (kỳ vọng: 0 vi phạm, 0 pad hở) — chạy từ thư mục Amplifier_Project
+# Kiểm tra lại 6 custom footprint, ERC và DRC (kỳ vọng: 0 vi phạm, 0 pad hở)
+python3 /home/fuchs/Documents/Amplifier_Project/PCB_KiCad/scripts/verify_footprints.py
 kicad-cli sch erc --severity-all --exit-code-violations -o PCB_KiCad/analysis/erc.rpt PCB_KiCad/amp_classab_otl.kicad_sch
 kicad-cli pcb drc --severity-all --exit-code-violations -o PCB_KiCad/analysis/drc.rpt PCB_KiCad/amp_classab_otl.kicad_pcb
 
-# Xuất lại Gerber + khoan + ZIP nếu có sửa PCB
+# Xuất lại Gerber + khoan + ZIP nếu có sửa PCB & kiểm tra Gerber
 kicad-cli pcb export gerbers -o PCB_KiCad/fab/gerbers/ -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts --subtract-soldermask --check-zones PCB_KiCad/amp_classab_otl.kicad_pcb
 kicad-cli pcb export drill -o PCB_KiCad/fab/gerbers/ --format excellon --excellon-units mm --excellon-separate-th --generate-map --map-format pdf PCB_KiCad/amp_classab_otl.kicad_pcb
 (cd PCB_KiCad/fab/gerbers && zip -q -FS ../amp_classab_otl_gerbers.zip *.gtl *.gbl *.gts *.gbs *.gto *.gbo *.gm1 *.drl *.gbrjob)
-python3 /home/fuchs/kicad-happy/skills/kicad/scripts/analyze_gerbers.py PCB_KiCad/fab/gerbers/ --text   # kỳ vọng 0 errors
+python3 /home/fuchs/.gemini/config/plugins/kicad-happy/skills/kicad/scripts/analyze_gerbers.py PCB_KiCad/fab/gerbers/ --text   # kỳ vọng 0 errors
 
 # Bản in 1:1 để ướm linh kiện
 kicad-cli pcb export pdf -o PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf -l F.Cu,F.Silkscreen,F.Fab,Edge.Cuts --mode-single --scale 1 --ibt --black-and-white PCB_KiCad/amp_classab_otl.kicad_pcb

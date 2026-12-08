@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-10.0.8~ubuntu24.04.1"
     },
-    "CreationDate": "2026-12-08T14:09:13+07:00"
+    "CreationDate": "2026-12-08T15:32:04+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "amp_classab_otl",
       "GUID": "616d705f-636c-4617-9373-61625f6f746c",
-      "Revision": "2.0"
+      "Revision": "Rev 3.1"
     },
     "Size": {
       "X": 110.15,
