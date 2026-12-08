@@ -2,25 +2,25 @@
 	(version "E")
 	(design
 		(source "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/amp_classab_otl.kicad_sch")
-		(date "2026-12-08T13:13:58")
+		(date "2026-12-08T13:46:25")
 		(tool "Eeschema 10.0.8-10.0.8~ubuntu24.04.1")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Rev 3 Topic 1 Audio Amplifier (1W / 8 Ohm, 19V Nominal, PA1 2-Stage CE + EF + Class-AB)")
-				(company)
-				(rev "3.0")
+				(title "Class-AB OTL Audio Amplifier (1W / 8 Ohm, 19V DC)")
+				(company "Topic 1 - Analog Electronics 1 (PA1 + Q2_buf + Global NFB)")
+				(rev "Rev 3.1")
 				(date "2026-12-08")
 				(source "amp_classab_otl.kicad_sch")
 				(comment
 					(number "1")
-					(value "")
+					(value "Vin = 5 mVrms @ 1 kHz | Av = 616 | Pout = 1.17W @ 19V / 1.01W @ 14.65V")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "JP_IN: 1-2 MUSIC (J2+VR_vol) | 2-3 LAB (J_IN_LAB direct, Zin=19.08k)")
 				)
 				(comment
 					(number "3")
