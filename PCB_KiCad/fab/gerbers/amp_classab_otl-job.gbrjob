@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-10.0.8~ubuntu24.04.1"
     },
-    "CreationDate": "2026-12-08T15:32:04+07:00"
+    "CreationDate": "2026-12-08T23:16:52+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "amp_classab_otl",
       "GUID": "616d705f-636c-4617-9373-61625f6f746c",
-      "Revision": "Rev 3.1"
+      "Revision": "Rev 3.2"
     },
     "Size": {
       "X": 110.15,
@@ -26,7 +26,7 @@
       "Layers": "Outer",
       "PadToPad": 0.25,
       "PadToTrack": 0.25,
-      "TrackToTrack": 0.25,
+      "TrackToTrack": 0.3,
       "MinLineWidth": 0.5,
       "TrackToRegion": 0.35,
       "RegionToRegion": 0.35

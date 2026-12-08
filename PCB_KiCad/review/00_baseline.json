@@ -1,0 +1,11 @@
+{
+  "rev": "3.1",
+  "b_cu_signal_mm": 640,
+  "gnd_fill": 0.798,
+  "vias": 3,
+  "stitch": 0,
+  "emc_gp001": 28,
+  "emc_score": 70.0,
+  "erc_errors": 0,
+  "drc_violations": 0
+}

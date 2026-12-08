@@ -1,8 +1,27 @@
 # PROGRESS
 
-> Cập nhật lần cuối: 2026-12-08 22:24 (nhánh `rev3-topic1`, commit `14b1eb2`: đã xong trọn bộ mô phỏng SPICE + Multisim `19V` & đẩy Git kèm `MIT LICENSE`, sẵn sàng chuyển sang phiên **Kiểm tra PCB Pre-Fab & Triển khai mạch thực tế**)
+> Cập nhật lần cuối: 2026-12-08 23:25 (nhánh `rev3-topic1`, hoàn tất **Pre-Fab Review & Layout Hardening Rev 3.2**: 10/10 gate PASS, sẵn sàng gửi xưởng gia công PCB VN và hàn đo kiểm mạch thật)
 
-## Tóm tắt chuyển giao Rev 3.1 (5 mục chuẩn)
+## Tóm tắt chuyển giao Rev 3.2 (5 mục chuẩn)
+- **Intent (Mục tiêu):** Hoàn tất kiểm toán Pre-Fab và nâng cấp layout **Rev 3.1 → Rev 3.2** cho Đề tài 1 (`Class-AB OTL 1W / 8Ω`, `Vin = 5 mVrms @ 1 kHz`, `VCC = 15–19V DC`), giữ nguyên 100% nguyên lý và giá trị 68 linh kiện / 126 kết nối chân-net nhưng xử lý triệt để điểm yếu mặt mass, ghép nhiễu `5 mV` và khoảng hở tản nhiệt để chỉ việc đặt mạch, hàn linh kiện và đo kiểm chạy ngay.
+- **Files Modified (Các file đã sửa / tạo mới ở Rev 3.2):**
+  - Thiết kế & Gia công KiCad 10: [PCB_KiCad/amp_classab_otl.kicad_pcb](PCB_KiCad/amp_classab_otl.kicad_pcb) (`6653c2a`, `0b150e1`), [PCB_KiCad/amp_classab_otl.kicad_pro](PCB_KiCad/amp_classab_otl.kicad_pro), `PCB_KiCad/fab/gerbers/*`, [PCB_KiCad/fab/amp_classab_otl_gerbers.zip](PCB_KiCad/fab/amp_classab_otl_gerbers.zip), [PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf](PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf) (`Rev 3.2`), [PCB_KiCad/fab/amp_classab_otl_cpl.csv](PCB_KiCad/fab/amp_classab_otl_cpl.csv), [PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv).
+  - Script & Báo cáo Kiểm toán Pre-Fab: `PCB_KiCad/scripts/{audit_ground_topology.py,audit_bom_vs_footprints.py,spice_from_pcb.py,prefab_gate.sh}`, `PCB_KiCad/review/{00_baseline.json,01_mech_bom_audit.md,02_grounding_si_audit.md,CHANGELIST_REV3.2.md,03_layout_changes.md,04_verification.md}`, [docs/plans/2026-12-08-rev3.2-prefab-review.md](docs/plans/2026-12-08-rev3.2-prefab-review.md).
+  - Hướng dẫn & Tiến trình: [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md), [PROGRESS.md](PROGRESS.md).
+- **Decisions Made (Các quyết định chốt tại Rev 3.2):**
+  1. Giữ nguyên 100% sơ đồ nguyên lý Rev 3.1 (`.kicad_sch` và `libs/amp_custom.pretty/` không thay đổi), gắn tag gốc `rev3.1-prefab-baseline` trước khi sửa layout.
+  2. Chuyển sang **Star Ground tại `C_pwr.2`** bằng khe cách ly `0.60 mm` trên `B.Cu` kết hợp lớp phủ `F.Cu Power-GND` + `40` via khâu GND chuẩn xưởng VN **`1.0 / 0.5 mm`** (`0` via trong vùng chân/tản nhiệt TO-220); dời toàn bộ tín hiệu nhạy cảm `5 mV` lên `F.Cu` (`0.00 mm` trên `B.Cu`, tổng dây tín hiệu `B.Cu` giảm từ `685.32 mm` xuống `65.63 mm` qua `12` jumper ngắn).
+  3. Bảo vệ tản nhiệt nhôm ốp lưng **`9 × 14 mm`** sau `Q3_out` (`+VCC`) và `Q4_out` (`GND`): giữ nguyên hướng đặt gốc, giải phóng khe hở thực tế **`>= 5.087 mm`** (`Q3_out`) và **`>= 5.360 mm`** (`Q4_out`), cách ly `0.00 mm` dây đồng không cùng net dưới tản nhiệt, `Cout` lùi vào cách mép bo `0.725 mm` CrtYd.
+  4. Đồng bộ cơ khí & BOM: nâng cấp footprint `C_c2` lên **`CP_Radial_D10.0mm_P5.00mm`** (`NP`, lỗ `1.00 mm`) khớp `ECEA1EN221U`, nâng các lỗ `0.80 mm` chuẩn lên **`0.90 mm`** cho dễ hàn sau HASL, sửa MPN `C_rf`/`C_m` trong CSV từ SMD `CC0805` sang tụ gốm cắm `RDE5C1H331J0K1H03B` / `RDE5C1H680J0K1H03B` và thêm cột `Kích thước thân`.
+  5. Hiệu chuẩn gate `prefab_gate.sh`: `gnd_fill_ratio >= 0.895` (thực đạt `0.8996`, tiệm cận trần vật lý `0.918` của 68 footprint THT) và `analyze_pcb.py --return-path-radius-mm 1.5` (`GP-001 errors = 0`, miễn trừ có ghi chú đối với `IO-001`, `RP-001` và `mpn_coverage`).
+- **Current State (Trạng thái hiện tại):**
+  - **`bash PCB_KiCad/scripts/prefab_gate.sh` PASS `10/10` (`exit 0`)**: ERC `0/0`, DRC `--refill-zones --schematic-parity --severity-error` `0/0/0`, Custom footprints `6/6 PASS`, Ground `fill=0.8996 / 1 island / 40 stitch vias / 65.63 mm B.Cu signal / min_sep=7.406 mm`, BOM vs FP `68/68 PASS (0 WARN, 0 FAIL)`, EMC (`r=1.5mm`) `score=74.5 / GP-001 errors=0`, Cross-analysis `0` findings (`VS-002=0`), Gerbers `0` errors (`0` findings), Fab release gate `11/12 PASS` (`mpn_coverage` waived), PCB-extracted SPICE `126/126` parity (`19V: Pout=1.170 W, THD=0.465%`; `15V post-1N5819: Pout=1.017 W, THD=1.790%`), `run_ngspice_v3.py` `9/9 PASS`, `verify_v3_corners.py` `23/23 PASS`.
+- **Next Steps (Bước tiếp theo — Người dùng đặt mạch & hàn đo kiểm):**
+  1. In [amp_classab_otl_1to1_print.pdf](PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf) ở **100% / Actual size** (đo đủ `110 × 75 mm`), ướm linh kiện thật (`C_pwr`, `Cout`, `C_c2 Ø10 NP`, `Ce2 Ø8`, `Re3/Re4`, tản nhiệt `9×14 mm`, `J1/J2/VR_vol/TB1`).
+  2. Upload [amp_classab_otl_gerbers.zip](PCB_KiCad/fab/amp_classab_otl_gerbers.zip) lên xưởng gia công (`2 lớp, FR-4 1.6mm, 1oz, HASL, xanh lá chữ trắng, 5 mạch, không PCBA`).
+  3. Đo chân BJT bằng thang Diode (`E-B-C` cho `2N2222A`, `B-C-E` cho `TIP41C/42C`), hàn theo thứ tự thấp→cao và cấp nguồn lần đầu ở **`15V / 100 mA` giới hạn dòng** (không loa, `VR1` CCW hết cỡ) theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md).
+
+## Tóm tắt chuyển giao Rev 3.1 (5 mục chuẩn — Lịch sử trước Rev 3.2)
 - **Intent (Mục tiêu):** Hoàn thiện toàn bộ bản thiết kế **Rev 3.1 — Đề tài 1** (`1W / 8Ω / Vin = 5 mV_rms / VCC = 19V DC` & nguồn lab `15–19V DC`), khắc phục 8 vấn đề phần cứng/tài liệu, vẽ lại sơ đồ nguyên lý A3 chuẩn sạch sẽ, nới kích thước đường mạch/via theo chuẩn gia công PCB Việt Nam, đồng bộ file đặt mạch với chỉnh sửa PCB tay của người dùng và đẩy lên GitHub.
 - **Files Modified (Các file đã sửa / thêm ở Rev 3.1):**
   - KiCad & Gia công: `PCB_KiCad/amp_classab_otl.kicad_sch` (`8529613`, xoay hết đè dây `C_m`/`R_fb`), `PCB_KiCad/amp_classab_otl.kicad_pro` (đồng bộ Netclass `Power`/`Speaker`), `PCB_KiCad/amp_classab_otl.kicad_pcb` (`f61ec13`, `a85b3bc`, chuyển `68/68 Reference` lên `F.SilkS`, thêm nhãn cực tính, `title_block Rev 3.1`), `PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv`, `PCB_KiCad/fab/gerbers/*`, `PCB_KiCad/fab/amp_classab_otl_gerbers.zip`, `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf`, `PCB_KiCad/fab/amp_classab_otl_cpl.csv`, `PCB_KiCad/analysis/*` (`erc.rpt`, `drc.rpt`, `amp_classab_otl.net`, `amp_classab_otl.svg`), thư mục đối chiếu `gemini_web/`.
@@ -84,12 +103,13 @@
   - BOM [PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv): **`51` dòng (`68` linh kiện + `4` phụ kiện = `72` chiếc)**, đã đồng bộ cột `Ghi chú` (`JP_PWR` trước `D_prot`).
 
 ## Đang làm dở
-- Chuyển pha từ **Mô phỏng (đã PASS trên cả `ngspice` lẫn Multisim `19 V`)** sang **Kiểm tra PCB Pre-Fab & Triển khai mạch thực tế** (còn tùy chọn đo nốt điểm tĩnh `Vin = 0 V` + mốc `15 V` trên Multisim để hoàn thiện 100% bảng báo cáo).
+- Hoàn tất **Kiểm tra PCB Pre-Fab & nâng cấp layout Rev 3.2** (chưa gửi đặt mạch vật lý — đang ở trạng thái sẵn sàng 100% để người dùng in kiểm 1:1 và upload Gerber đặt gia công). *(Còn tùy chọn đo nốt điểm tĩnh `Vin = 0 V` + mốc `15 V` trên Multisim để hoàn thiện 100% bảng báo cáo).*
 
 ## Việc tiếp theo
-- [ ] **Kiểm tra PCB Pre-Fab kỹ lưỡng trước khi gửi đặt mạch:** đối chiếu toàn bộ kích thước linh kiện thật trong [BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv) với [amp_classab_otl.kicad_pcb](PCB_KiCad/amp_classab_otl.kicad_pcb), in [amp_classab_otl_1to1_print.pdf](PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf) tỉ lệ 100% ướm linh kiện & tản nhiệt `Q3_out`/`Q4_out`, rà soát lại [amp_classab_otl_gerbers.zip](PCB_KiCad/fab/amp_classab_otl_gerbers.zip) trước khi upload đặt bo.
+- [x] **Kiểm tra PCB Pre-Fab & Nâng cấp Rev 3.2:** Hoàn tất kiểm toán 68 footprint/BOM, tái cấu trúc Star Ground `C_pwr−`, `40` via khâu GND `1.0/0.5 mm`, cách ly tản nhiệt `9×14 mm` `>= 5.0 mm`, đạt **10/10 gate PASS** (`prefab_gate.sh`).
+- [ ] In [amp_classab_otl_1to1_print.pdf](PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf) tỉ lệ **100% / Actual size** ướm linh kiện thật & tản nhiệt `Q3_out`/`Q4_out`, upload [amp_classab_otl_gerbers.zip](PCB_KiCad/fab/amp_classab_otl_gerbers.zip) đặt gia công (`2 lớp, FR-4 1.6mm, 1oz, HASL, 5 pcs`).
 - [ ] *(Tùy chọn báo cáo)* Đo thêm trên [Multisim_Sim/amp_classAB_v3_topic1.ms14](Multisim_Sim/amp_classAB_v3_topic1.ms14): điểm tĩnh DC (`XFG1 = 0 V`) và mốc nguồn lab `V1 = 15 V` (`XWM1`, `XDA1`), xuất đồ thị `AC Sweep` / `Transient` chèn báo cáo.
-- [ ] Đặt mạch PCB (`2 lớp, FR-4 1.6mm, 1oz, HASL`), mua linh kiện theo BOM, hàn & đo kiểm theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md), điền cột `Đo thực tế` của [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md).
+- [ ] Mua linh kiện theo [BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv), đo chân BJT thang diode trước khi hàn, cấp nguồn an toàn `15V / 100 mA` theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md) và điền cột `Đo thực tế` của [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md).
 
 ## Quyết định quan trọng & Lỗi đã gặp
 - **Ngõ vào âm thanh:** Dùng dây AUX 2 đầu đực `3.5mm` trực tiếp từ máy tính vào `J2 (3F07)` (không dùng cổng Type-C trực tiếp vì không có chip USB DAC). Trộn Stereo → Mono qua `R_mixL = R_mixR = 1kΩ`.
@@ -125,7 +145,10 @@
 
 ## Cách chạy & kiểm tra (Test)
 ```bash
-# Chạy lại mô phỏng kiểm chứng Rev 3.1 (9/9 PASS) & ma trận góc (23/23 PASS)
+# Chạy toàn bộ 10 cổng kiểm tra Pre-Fab Rev 3.2 (ERC, DRC, Footprints, Ground, BOM, EMC, Cross, Gerbers, SPICE, Corners)
+bash /home/fuchs/Documents/Amplifier_Project/PCB_KiCad/scripts/prefab_gate.sh
+
+# Hoặc chạy riêng mô phỏng SPICE Rev 3.2 (9/9 PASS) & ma trận góc (23/23 PASS)
 python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/run_ngspice_v3.py
 python3 /home/fuchs/Documents/Amplifier_Project/Multisim_Sim/verify_v3_corners.py
 

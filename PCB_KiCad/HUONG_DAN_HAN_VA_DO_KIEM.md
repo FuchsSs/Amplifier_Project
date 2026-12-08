@@ -1,25 +1,32 @@
-# HƯỚNG DẪN HÀN LẮP & ĐO KIỂM — Ampli Class-AB OTL `19V` / `1W–8Ω` (Rev 3.1 — Đề tài 1)
+# HƯỚNG DẪN HÀN LẮP & ĐO KIỂM — Ampli Class-AB OTL `19V` / `1W–8Ω` (Rev 3.2 — Đề tài 1)
 
-> Bo mạch: `amp_classab_otl.kicad_pcb` — 2 lớp, **110 × 75 mm**, dày 1.6 mm, **68 footprint** (100% hàn xuyên lỗ THT; `ERC 0 / DRC 0`).
-> File gia công: [fab/amp_classab_otl_gerbers.zip](fab/amp_classab_otl_gerbers.zip) · Danh sách mua: [fab/BOM_MUA_LINH_KIEN_VN.csv](fab/BOM_MUA_LINH_KIEN_VN.csv) · Bản in 1:1: [fab/amp_classab_otl_1to1_print.pdf](fab/amp_classab_otl_1to1_print.pdf)
-> Chi tiết kiểm toán & sửa lỗi Rev 3.1 xem [docs/logs/2026-12-08-rev3.1-audit-and-fixes.md](../docs/logs/2026-12-08-rev3.1-audit-and-fixes.md). Thông số chuẩn lấy từ `ngspice` ([results_ngspice_v3.txt](../Multisim_Sim/results_ngspice_v3.txt), [results_verify_v3_corners.txt](../Multisim_Sim/results_verify_v3_corners.txt)) và tính tay Floyd ([TINH_TOAN_TAY_V3.md](../docs/TINH_TOAN_TAY_V3.md)).
+> Bo mạch: `amp_classab_otl.kicad_pcb` (**Rev 3.2**) — 2 lớp, **110 × 75 mm**, dày 1.6 mm, **68 footprint** (100% hàn xuyên lỗ THT; `ERC 0 / DRC 0`, Star Ground tại `C_pwr−`, `B.Cu GND fill = 0.8996`, `40` via khâu GND `1.0/0.5 mm`, toàn bộ đường nhạy cảm `5 mV` đi trên `F.Cu`, `C_c2` nâng cấp sang `D10.0mm_P5.00mm NP`, lỗ chân chuẩn `0.90 mm`, vùng tản nhiệt `9 × 14 mm` sau `Q3_out`/`Q4_out` cách ly `>= 5.0 mm`).
+> File gia công: [fab/amp_classab_otl_gerbers.zip](fab/amp_classab_otl_gerbers.zip) · Danh sách mua: [fab/BOM_MUA_LINH_KIEN_VN.csv](fab/BOM_MUA_LINH_KIEN_VN.csv) · Bản in 1:1: [fab/amp_classab_otl_1to1_print.pdf](fab/amp_classab_otl_1to1_print.pdf) · Kiểm toán Pre-Fab: [review/04_verification.md](review/04_verification.md).
+> Thông số chuẩn lấy từ `ngspice` ([results_ngspice_v3.txt](../Multisim_Sim/results_ngspice_v3.txt), [results_verify_v3_corners.txt](../Multisim_Sim/results_verify_v3_corners.txt)) và tính tay Floyd ([TINH_TOAN_TAY_V3.md](../docs/TINH_TOAN_TAY_V3.md)).
 
 **Quy ước hướng nhìn:** đặt bo **mặt chữ trắng (F.Silkscreen) hướng lên**, jack nguồn `J1` (`DC5525`) & đầu nối lab `JP_PWR` ở vùng nguồn, ngõ vào `J_IN_LAB` & jack `J2` (`3.5mm`) ở vùng tín hiệu nhỏ tách xa hai sò `TIP41C` / `TIP42C`, cầu đấu loa `TB1` ở bên phải, chiết áp `VR_vol` thò ra mép dưới. Hàng 7 điểm đo `TP1..TP7` gồm `TP_VCC`, `TP_GND`, `TP_IN`, `TP_C1`, `TP_BIAS`, `TP_MID`, `TP_OUT`.
 
 ---
 
-## 0. Trước khi đặt mạch: in thử tỉ lệ 1:1 để ướm linh kiện
+## 0. Trước khi đặt mạch: in thử tỉ lệ 1:1 để ướm linh kiện & đo chân BJT
 
 1. Mở `fab/amp_classab_otl_1to1_print.pdf`, in khổ **A4 ngang**, chọn **"Actual size / Kích thước thực / 100%"** (KHÔNG chọn "Fit to page").
 2. Đo khung viền bo trên giấy: phải đúng **110 mm × 75 mm**.
-3. Cắm thử chân các linh kiện kích thước đặc biệt:
-   - Jack nguồn `DC5525`, cọc nguồn lab `JP_PWR`, jack `3.5mm` (5 chân + 5 chốt nhựa), `J_IN_LAB` (2 pin 2.54 mm), `VR_vol` (`WH148`), `VR1` (`3296W`/`3296Y`),
-   - `C_pwr` 2200µF 25–50V, `Cout` 1000µF 25–50V, `C_dec1`/`Ce1`/`Ce2` 470µF, `Cboot`/`C_fb` 100µF, `C_c2` 220µF, `C_bias` 47µF,
-   - 2 trở sứ `Re3`, `Re4` (0.47Ω >= 1W, lắp 5W), trở `Re_buf` (**300Ω 1W** — thân lớn hơn loại 1/4W), `TIP41C` / `TIP42C` **kèm tản nhiệt rời**, `TB1`.
+3. Đặt thật các linh kiện lên bản in 1:1 để xác nhận vừa khít trước khi gửi xưởng:
+   - Jack nguồn `DC5525` (`J1`), cọc nguồn lab `JP_PWR`, jack `3.5mm` (`J2`), `J_IN_LAB`, `VR_vol` (`WH148`), `VR1` (`3296W`/`3296Y`),
+   - `C_pwr` (`Ø16 mm`), `Cout` (`Ø12.5–13 mm`), `C_c2` (`Ø10 mm P=5.0 mm` loại **NP**), `C_dec1`/`Ce1` (`Ø8–10 mm`), `Ce2` (**bắt buộc `Ø8 mm`**), `Cboot`/`C_fb`/`C_bias`,
+   - 2 trở sứ `Re3`, `Re4` (`0.47Ω 5W`), `Re_buf` (`300Ω 1W`), cặp `TIP41C`/`TIP42C` kèm **2 tản nhiệt nhôm ốp lưng `9 × 14 mm` (`0.9 × 1.4 cm`)** đảm bảo khoảng cách quanh mỗi tản nhiệt `>= 5.0 mm`, và cầu đấu loa `TB1`.
+4. **Đo xác nhận chân BJT bằng thang Diode đồng hồ vạn năng trước khi hàn:**
+   - 3 con `2N2222A` (`Q1_pre`, `Q2_drv`, `Q2_buf`): mặt chữ `F.SilkS` đã in sẵn **`EBC`**. Kiểm bằng đồng hồ chắc chắn đúng chuẩn **`E-B-C`** (`PN2222ABU`); nếu mua nhầm loại `P2N2222A`/`BC547`/`C1815` (`C-B-E`) phải xoay ngược 180° (hoặc mua đúng `PN2222ABU`).
+   - `TIP41C` (`Q3_out`) & `TIP42C` (`Q4_out`): chuẩn `1=B, 2=C(tab), 3=E`.
 
-## 1. Đặt gia công mạch in
+## 1. Đặt gia công mạch in (Thông số chốt xưởng VN)
 
-Upload `fab/amp_classab_otl_gerbers.zip` lên JLCPCB hoặc xưởng mạch trong nước (FR-4 2 lớp, dày 1.6 mm, đồng 1 oz, phủ thiếc HASL, xanh lá chữ trắng, hàn tay không cần PCBA/stencil).
+Upload [fab/amp_classab_otl_gerbers.zip](fab/amp_classab_otl_gerbers.zip) lên xưởng gia công PCB tại Việt Nam hoặc JLCPCB với thông số chốt:
+- **Số lớp / Vật liệu:** 2 lớp, **FR-4**, dày **1.6 mm**, kích thước **110 × 75 mm**.
+- **Độ dày đồng / Bề mặt:** **1 oz** (`35 µm`), mạ **HASL** (ưu tiên Lead-Free HASL nếu xưởng có).
+- **Màu sơn / Chữ in:** Phủ sơn **xanh lá** (Green Soldermask), chữ **trắng** (White Silkscreen).
+- **Số lượng / Dịch vụ:** **5 mạch**, **KHÔNG PCBA / KHÔNG Stencil** (tất cả đều là linh kiện THT hàn tay; lỗ chuẩn nhỏ nhất đã nâng lên `0.90 mm`, via chuẩn `1.0 / 0.5 mm`).
 
 ---
 
@@ -77,12 +84,17 @@ Hàn từ linh kiện **thấp đến cao**: điện trở 1/4W → diode (`D1`,
 
 ---
 
-## 5. Cấp điện lần đầu & Bảng điện áp chuẩn DC (`19V` và `15V`)
+## 5. Cấp điện an toàn lần đầu (15V / 100 mA giới hạn dòng) & Bảng điện áp chuẩn (`19V` và `15V`)
 
-1. Mắc tải giả **`8 Ω` (≥ 2W)** hoặc loa `8 Ω` vào `TB1`. Chưa cấp tín hiệu vào `J_IN_LAB` / `J2`.
-2. (Khuyên dùng) đặt nguồn lab ở **`15.0 V`**, giới hạn dòng **`200 mA`**, hoặc mắc nối tiếp ampe-kế với adapter `19V`.
-3. Cấp điện: `LED_PWR` sáng, dòng tổng không tải khoảng `~55 mA @ 15V` / `~72 mA @ 19V` (cộng thêm dòng LED). Lưu ý vỏ TO-92 của **`Q2_buf` tiêu tán `~301 mW` (`Vce ≈ 9.3 V @ 32 mA`)** nên vỏ nóng khoảng **`65–75°C`** là bình thường (`< 625 mW` của `2N2222A`; không thay bằng `C1815`/`BC547`). Nếu `Itot > 150 mA` hoặc sò công suất nóng nhanh → ngắt điện ngay.
-4. Đo DC (que đen ở `GND`, các giá trị mô phỏng dưới đây tính tại net `VCC` sau `D_prot = 1N5819`; với `1N5819`, nguồn `19.0 V` cho `VCC ≈ 18.65 V`, nguồn `15.0 V` cho `VCC ≈ 14.65 V`):
+1. **Chưa gắn loa / chưa cấp tín hiệu** (để hở `TB1` trong bước kiểm tra nguội có điện đầu tiên, hoặc dùng sau khi đã qua mốc kiểm tra dòng tĩnh). **Vặn `VR1` ngược chiều kim đồng hồ (CCW) hết cỡ về `~0 Ω`**.
+2. Nối **nguồn lab `15.0 V` giới hạn dòng `100 mA`** vào **`JP_PWR`** (chú ý cực `+V`/`GND`, qua `D_prot = 1N5819`). *Tuyệt đối KHÔNG cắm adapter 19V trước khi bo vượt qua bước `15V / 100 mA`!*
+3. Bật nguồn: `LED_PWR` sáng, nguồn lab không bị sập về chế độ `CC` (`Itot` không tải `~55 mA < 100 mA`). Đo kiểm ngay 3 test point chính:
+   - **`TP1` (`TP_VCC`):** `~14.6–14.7 V DC` (sụt `~0.35 V` qua `1N5819`).
+   - **`TP6` (`TP_MID`):** **`VCC / 2 ± 0.5 V`** (`~7.5–7.8 V DC` ở `15 V`).
+   - **`TP5` (`TP_BIAS`):** `~7.5–7.8 V DC`. Lưu ý `Q2_buf` tiêu tán `~301 mW` nên hơi ấm (`65–75°C` ở `19 V`) là bình thường. Nếu `CC 100 mA` báo chập hoặc sò nóng gắt → tắt nguồn ngay.
+4. Nới nhẹ giới hạn dòng lên `200 mA`, vặn `VR1` theo chiều kim đồng hồ (**CW**) thật chậm, đo sụt áp trên `Re3` (`0.47 Ω`) để chỉnh dòng tĩnh **`Iq` lên `25–30 mA`** (`V(Re3) = 11.8–14.1 mV`; mục tiêu `~9.1 mV` tại `15V`, `~13.3 mV` tại `19V` ở bước 6).
+5. Sau khi `V(MID)` và `Iq` ổn định không trôi, mắc tải giả **`8 Ω` (≥ 2W)** vào `TB1`, cấp sin `5 mVrms @ 1 kHz` qua `J_IN_LAB` (`JP_IN` `2–3`), đo dạng sóng tại **`TP7` (`TP_OUT`)** bằng oscilloscope, rồi mới chuyển sang nguồn **`19 V`**.
+6. Bảng điện áp DC tham chiếu tại net `VCC` (`19.00 V` và `15.00 V`):
 
 | Điểm đo | Vai trò | Chuẩn `VCC = 19.0 V` | Chuẩn `VCC = 15.0 V` | Ghi chú kiểm tra |
 | :--- | :--- | :---: | :---: | :--- |
