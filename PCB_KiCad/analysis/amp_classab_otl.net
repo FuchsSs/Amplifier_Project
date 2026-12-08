@@ -2,21 +2,21 @@
 	(version "E")
 	(design
 		(source "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/amp_classab_otl.kicad_sch")
-		(date "2026-12-07T18:08:23")
+		(date "2026-12-08T12:33:58")
 		(tool "Eeschema 10.0.8-10.0.8~ubuntu24.04.1")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Class-AB OTL 12V Audio Amplifier (Option 2 Rev 2)")
-				(company "Amplifier Project")
-				(rev "2.0")
-				(date "2026-12-07")
+				(title "Rev 3 Topic 1 Audio Amplifier (1W / 8 Ohm, 19V Nominal, PA1 2-Stage CE + EF + Class-AB)")
+				(company)
+				(rev "3.0")
+				(date "2026-12-08")
 				(source "amp_classab_otl.kicad_sch")
 				(comment
 					(number "1")
-					(value "5-Block OTL 12V/8R Audio Amp (Option 2 Rev 2)")
+					(value "")
 				)
 				(comment
 					(number "2")
@@ -58,32 +58,20 @@
 			(ref "Cboot")
 			(value "100uF 50V")
 			(footprint "amp_custom:CP_Radial_D10_DualPitch_P3.5_P5.0")
-			(description "Bootstrap capacitor 100uF 50V: + to BBOOT, - to MID")
 			(fields
-				(field
-					(name "MPN") "ERS1HM101F12OT")
-				(field
-					(name "LCSC") "C112510")
 				(field
 					(name "Footprint") "amp_custom:CP_Radial_D10_DualPitch_P3.5_P5.0")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Bootstrap capacitor 100uF 50V: + to BBOOT, - to MID")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C_Polarized")
 				(description "Polarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "ERS1HM101F12OT")
-			)
-			(property
-				(name "LCSC")
-				(value "C112510")
 			)
 			(property
 				(name "Sheetname")
@@ -105,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ecb49f31-8860-5e5a-a155-9c9c2e6c7e35")
+			(tstamps "123cea20-1c1b-48b5-8a6c-9debff3a8e2d")
 			(units
 				(unit
 					(name "A")
@@ -121,35 +109,23 @@
 			)
 		)
 		(comp
-			(ref "Ce")
+			(ref "Ce1")
 			(value "470uF 25V")
 			(footprint "amp_custom:CP_Radial_D10_DualPitch_P3.5_P5.0")
-			(description "Emitter bypass capacitor 470uF 25V (extends bass response to 22-32Hz)")
 			(fields
-				(field
-					(name "MPN") "ERS1EM471F16OT")
-				(field
-					(name "LCSC") "C106651")
 				(field
 					(name "Footprint") "amp_custom:CP_Radial_D10_DualPitch_P3.5_P5.0")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Emitter bypass capacitor 470uF 25V (extends bass response to 22-32Hz)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C_Polarized")
 				(description "Polarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "ERS1EM471F16OT")
-			)
-			(property
-				(name "LCSC")
-				(value "C106651")
 			)
 			(property
 				(name "Sheetname")
@@ -171,7 +147,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "03c2b077-8bb1-5164-80bb-1ae964dfbf65")
+			(tstamps "2908458d-ad7a-4f6d-9492-d0eca3edd876")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Ce2")
+			(value "470uF 25V")
+			(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a08b283c-3087-46f0-9709-7547c522ac36")
 			(units
 				(unit
 					(name "A")
@@ -190,32 +220,20 @@
 			(ref "Cin")
 			(value "10uF 50V")
 			(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
-			(description "Input DC-blocking capacitor 10uF 50V: + to BASE1 (+2.0V), - to VIN_AC (0V)")
 			(fields
-				(field
-					(name "MPN") "ERS1HM100D11OT")
-				(field
-					(name "LCSC") "C106654")
 				(field
 					(name "Footprint") "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Input DC-blocking capacitor 10uF 50V: + to BASE1 (+2.0V), - to VIN_AC (0V)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C_Polarized")
 				(description "Polarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "ERS1HM100D11OT")
-			)
-			(property
-				(name "LCSC")
-				(value "C106654")
 			)
 			(property
 				(name "Sheetname")
@@ -237,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bd06cd24-b0cc-5a15-82bb-29f59ba84c92")
+			(tstamps "0aaad5de-93e7-43e0-bf70-1c3a3a27f48d")
 			(units
 				(unit
 					(name "A")
@@ -256,32 +274,20 @@
 			(ref "Cout")
 			(value "1000uF 50V")
 			(footprint "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm")
-			(description "OTL DC-blocking output capacitor 1000uF 50V: + to MID, - to SPK_OUT")
 			(fields
-				(field
-					(name "MPN") "50PX1000MEFC12.5X25")
-				(field
-					(name "LCSC") "C88721")
 				(field
 					(name "Footprint") "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "OTL DC-blocking output capacitor 1000uF 50V: + to MID, - to SPK_OUT")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C_Polarized")
 				(description "Polarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "50PX1000MEFC12.5X25")
-			)
-			(property
-				(name "LCSC")
-				(value "C88721")
 			)
 			(property
 				(name "Sheetname")
@@ -303,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6a00d709-0a63-585f-a930-6158a0fd73d8")
+			(tstamps "ecd9b64c-ae18-490f-8fc2-037210718c7e")
 			(units
 				(unit
 					(name "A")
@@ -319,35 +325,23 @@
 			)
 		)
 		(comp
-			(ref "C_c")
+			(ref "C_bias")
 			(value "47uF 50V")
 			(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
-			(description "Inter-stage coupling capacitor 47uF 50V: + to COL1, - to NX")
 			(fields
-				(field
-					(name "MPN") "ERS1HM470E110T")
-				(field
-					(name "LCSC") "C106665")
 				(field
 					(name "Footprint") "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Inter-stage coupling capacitor 47uF 50V: + to COL1, - to NX")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C_Polarized")
 				(description "Polarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "ERS1HM470E110T")
-			)
-			(property
-				(name "LCSC")
-				(value "C106665")
 			)
 			(property
 				(name "Sheetname")
@@ -369,7 +363,115 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9d54a2c0-c025-5121-b3cf-88c8a0242f92")
+			(tstamps "7208654b-dd09-4895-b9ea-4ccc38a17e36")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_c1")
+			(value "10uF 50V")
+			(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "13b1e24d-b816-40dc-9c58-f219c64643ac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_c2")
+			(value "220uF 25V")
+			(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0bdd69b0-a3d5-4f8f-9778-9afcdf1f4db7")
 			(units
 				(unit
 					(name "A")
@@ -388,32 +490,20 @@
 			(ref "C_dec")
 			(value "100nF")
 			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "High-frequency supply decoupling capacitor 100nF 50V")
 			(fields
-				(field
-					(name "MPN") "178MU0002")
-				(field
-					(name "LCSC") "C5632426")
 				(field
 					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "High-frequency supply decoupling capacitor 100nF 50V")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "178MU0002")
-			)
-			(property
-				(name "LCSC")
-				(value "C5632426")
 			)
 			(property
 				(name "Sheetname")
@@ -435,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eb086f85-7be9-5191-911f-de34a58ace4b")
+			(tstamps "deacc3df-7ac0-434c-a164-9703a401a757")
 			(units
 				(unit
 					(name "A")
@@ -451,35 +541,23 @@
 			)
 		)
 		(comp
-			(ref "C_pwr")
-			(value "2200uF 50V")
-			(footprint "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm")
-			(description "Main bulk power filter capacitor 2200uF 50V")
+			(ref "C_dec1")
+			(value "470uF 25V")
+			(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
 			(fields
 				(field
-					(name "MPN") "ERE1HM222L30OT")
-				(field
-					(name "LCSC") "C383050")
-				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm")
+					(name "Footprint") "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Main bulk power filter capacitor 2200uF 50V")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C_Polarized")
 				(description "Polarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "ERE1HM222L30OT")
-			)
-			(property
-				(name "LCSC")
-				(value "C383050")
 			)
 			(property
 				(name "Sheetname")
@@ -501,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b9c1c5b5-9de7-5f64-bac3-af07fee18ecf")
+			(tstamps "7b33da5a-91e1-4544-9153-f1de869e122c")
 			(units
 				(unit
 					(name "A")
@@ -517,35 +595,23 @@
 			)
 		)
 		(comp
-			(ref "C_zob")
+			(ref "C_dec2")
 			(value "100nF")
 			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Zobel Boucherot output damping capacitor 100nF 50V")
 			(fields
-				(field
-					(name "MPN") "178MU0002")
-				(field
-					(name "LCSC") "C5632426")
 				(field
 					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Zobel Boucherot output damping capacitor 100nF 50V")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "178MU0002")
-			)
-			(property
-				(name "LCSC")
-				(value "C5632426")
 			)
 			(property
 				(name "Sheetname")
@@ -567,7 +633,277 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9bb63179-31fc-51ed-8c85-e421bfb32c8f")
+			(tstamps "c173fe0a-d86b-44c9-9fdc-160bc950dd17")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_fb")
+			(value "100uF 25V")
+			(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b2c47895-3d23-4f07-b9a8-439634230d9c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_m")
+			(value "68pF")
+			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "38a2d3aa-ccfb-45d7-9ca3-32fd24a954b8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_pwr")
+			(value "2200uF 50V")
+			(footprint "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e2088a61-be8a-4dad-939d-956da65da32a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_rf")
+			(value "330pF")
+			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f00a782-45ad-46fc-9e77-b90fc48d24d2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_zob")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "62c7a91c-f583-45d2-b8a0-7c68edcc4b49")
 			(units
 				(unit
 					(name "A")
@@ -586,32 +922,20 @@
 			(ref "D1")
 			(value "1N4148")
 			(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-			(description "Thermal bias tracking diode D1 (mount thermally near Q2/Q3)")
 			(fields
-				(field
-					(name "MPN") "1N4148")
-				(field
-					(name "LCSC") "C402212")
 				(field
 					(name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Thermal bias tracking diode D1 (mount thermally near Q2/Q3)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Diode")
 				(part "1N4148")
 				(description "100V 0.15A standard switching diode, DO-35")
-			)
-			(property
-				(name "MPN")
-				(value "1N4148")
-			)
-			(property
-				(name "LCSC")
-				(value "C402212")
 			)
 			(property
 				(name "Sheetname")
@@ -633,7 +957,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ee3e0801-0a97-55e9-9273-21be04d271ad")
+			(tstamps "5f5f44ed-de3b-40df-b908-dfd924120a19")
 			(units
 				(unit
 					(name "A")
@@ -652,32 +976,20 @@
 			(ref "D2")
 			(value "1N4148")
 			(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-			(description "Thermal bias tracking diode D2 (mount thermally near Q2/Q3)")
 			(fields
-				(field
-					(name "MPN") "1N4148")
-				(field
-					(name "LCSC") "C402212")
 				(field
 					(name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Thermal bias tracking diode D2 (mount thermally near Q2/Q3)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Diode")
 				(part "1N4148")
 				(description "100V 0.15A standard switching diode, DO-35")
-			)
-			(property
-				(name "MPN")
-				(value "1N4148")
-			)
-			(property
-				(name "LCSC")
-				(value "C402212")
 			)
 			(property
 				(name "Sheetname")
@@ -699,7 +1011,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c50a75f6-a70b-53e0-922a-a75c63a934c3")
+			(tstamps "8a0263bc-8d47-4193-b04e-3821f212110e")
 			(units
 				(unit
 					(name "A")
@@ -718,32 +1030,20 @@
 			(ref "D_prot")
 			(value "1N5819 / 1N4007")
 			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
-			(description "Reverse polarity Schottky/rectifier protection diode")
 			(fields
-				(field
-					(name "MPN") "1N5819")
-				(field
-					(name "LCSC") "C402218")
 				(field
 					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Reverse polarity Schottky/rectifier protection diode")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "D")
 				(description "Diode")
-			)
-			(property
-				(name "MPN")
-				(value "1N5819")
-			)
-			(property
-				(name "LCSC")
-				(value "C402218")
 			)
 			(property
 				(name "Sheetname")
@@ -765,7 +1065,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e858137a-e41b-5b60-97f9-5f5fa7cfe8f9")
+			(tstamps "58cd97a1-c48f-4d60-92bf-3aeda479796e")
 			(units
 				(unit
 					(name "A")
@@ -784,7 +1084,6 @@
 			(ref "H1")
 			(value "MountingHole_3.2mm_M3")
 			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "M3 non-plated PCB mounting hole 3.2mm")
 			(fields
 				(field
 					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
@@ -792,7 +1091,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "M3 non-plated PCB mounting hole 3.2mm")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Mechanical")
@@ -808,9 +1108,6 @@
 				(value "amp_classab_otl.kicad_sch")
 			)
 			(property
-				(name "exclude_from_bom")
-			)
-			(property
 				(name "ki_keywords")
 				(value "mounting hole")
 			)
@@ -822,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9483e514-17b5-5f30-9310-afe36553ca52")
+			(tstamps "9c87cd95-dced-463c-aee2-36baf079bd3a")
 			(units
 				(unit
 					(name "A")
@@ -834,7 +1131,6 @@
 			(ref "H2")
 			(value "MountingHole_3.2mm_M3")
 			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "M3 non-plated PCB mounting hole 3.2mm")
 			(fields
 				(field
 					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
@@ -842,7 +1138,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "M3 non-plated PCB mounting hole 3.2mm")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Mechanical")
@@ -858,9 +1155,6 @@
 				(value "amp_classab_otl.kicad_sch")
 			)
 			(property
-				(name "exclude_from_bom")
-			)
-			(property
 				(name "ki_keywords")
 				(value "mounting hole")
 			)
@@ -872,7 +1166,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "29a8605a-8681-5b66-ad64-eb25e003ada8")
+			(tstamps "43dc3192-c6ff-4cc0-97ec-fc6f58341b10")
 			(units
 				(unit
 					(name "A")
@@ -884,7 +1178,6 @@
 			(ref "H3")
 			(value "MountingHole_3.2mm_M3")
 			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "M3 non-plated PCB mounting hole 3.2mm")
 			(fields
 				(field
 					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
@@ -892,7 +1185,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "M3 non-plated PCB mounting hole 3.2mm")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Mechanical")
@@ -908,9 +1202,6 @@
 				(value "amp_classab_otl.kicad_sch")
 			)
 			(property
-				(name "exclude_from_bom")
-			)
-			(property
 				(name "ki_keywords")
 				(value "mounting hole")
 			)
@@ -922,7 +1213,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dd7bb264-9a44-5fc6-a4da-d5a67fea3ca4")
+			(tstamps "762296a2-c3be-45b5-9162-a2950cbf7c07")
 			(units
 				(unit
 					(name "A")
@@ -934,7 +1225,6 @@
 			(ref "H4")
 			(value "MountingHole_3.2mm_M3")
 			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "M3 non-plated PCB mounting hole 3.2mm")
 			(fields
 				(field
 					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
@@ -942,7 +1232,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "M3 non-plated PCB mounting hole 3.2mm")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Mechanical")
@@ -958,9 +1249,6 @@
 				(value "amp_classab_otl.kicad_sch")
 			)
 			(property
-				(name "exclude_from_bom")
-			)
-			(property
 				(name "ki_keywords")
 				(value "mounting hole")
 			)
@@ -972,7 +1260,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b6997768-6ac0-533c-a490-4da71f0d66fd")
+			(tstamps "ac00c5b9-d471-408c-80e2-ec86e6166389")
 			(units
 				(unit
 					(name "A")
@@ -984,32 +1272,20 @@
 			(ref "J1")
 			(value "DC5525 5.5x2.5mm")
 			(footprint "amp_custom:BarrelJack_DC005_5.5x2.1mm")
-			(description "DC5525 5.5x2.5mm barrel jack; Pins 2 & 3 locked to GND")
 			(fields
-				(field
-					(name "MPN") "DC005-2.5")
-				(field
-					(name "LCSC") "C7507454")
 				(field
 					(name "Footprint") "amp_custom:BarrelJack_DC005_5.5x2.1mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "DC5525 5.5x2.5mm barrel jack; Pins 2 & 3 locked to GND")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
 				(part "Barrel_Jack_Switch")
 				(description "DC Barrel Jack with an internal switch")
-			)
-			(property
-				(name "MPN")
-				(value "DC005-2.5")
-			)
-			(property
-				(name "LCSC")
-				(value "C7507454")
 			)
 			(property
 				(name "Sheetname")
@@ -1031,7 +1307,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "458202f1-7135-5c5b-8612-feee31266b34")
+			(tstamps "1ad90e18-3f3b-41d9-8aaf-333b201eb196")
 			(units
 				(unit
 					(name "A")
@@ -1053,32 +1329,20 @@
 			(ref "J2")
 			(value "3F07 / PJ-307")
 			(footprint "amp_custom:AudioJack_3.5mm_3F07_THT")
-			(description "3.5mm stereo audio jack 3F07/PJ-307: 1=GND, 2=R, 3/4=NC, 5=L")
 			(fields
-				(field
-					(name "MPN") "PJ-307")
-				(field
-					(name "LCSC") "C2939173")
 				(field
 					(name "Footprint") "amp_custom:AudioJack_3.5mm_3F07_THT")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "3.5mm stereo audio jack 3F07/PJ-307: 1=GND, 2=R, 3/4=NC, 5=L")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
 				(part "Conn_01x05_Pin")
 				(description "Generic connector, single row, 01x05, script generated")
-			)
-			(property
-				(name "MPN")
-				(value "PJ-307")
-			)
-			(property
-				(name "LCSC")
-				(value "C2939173")
 			)
 			(property
 				(name "Sheetname")
@@ -1100,7 +1364,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ef6ea636-3412-532e-929c-884dc469a5b1")
+			(tstamps "1703347a-f953-434b-93da-70d1f535502a")
 			(units
 				(unit
 					(name "A")
@@ -1126,91 +1390,22 @@
 		)
 		(comp
 			(ref "JP_PWR")
-			(value "SolderJumper_2_Open")
-			(footprint "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm")
-			(description "Optional bypass solder jumper in parallel with D_prot")
+			(value "Lab PSU 15-19V")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm")
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Optional bypass solder jumper in parallel with D_prot")
-			)
-			(libsource
-				(lib "Jumper")
-				(part "SolderJumper_2_Open")
-				(description "Solder Jumper, 2-pole, open")
-			)
-			(property
-				(name "Sheetname")
-				(value "amp_classab_otl")
-			)
-			(property
-				(name "Sheetfile")
-				(value "amp_classab_otl.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "solder jumper SPST")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SolderJumper*Open*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "2599decb-3fb6-55d8-b2d4-43e7fec318f6")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
+					(name "Description")
 				)
-			)
-		)
-		(comp
-			(ref "J_CE")
-			(value "J_CE Mode A/B")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
-			(description "Gain mode selector jumper: 1-2=Mode A Hi-Fi (E1B), 2-3=Mode B Loud (E1A)")
-			(fields
-				(field
-					(name "MPN") "PM2.54-1x3PZZ-H8.5")
-				(field
-					(name "LCSC") "C54876675")
-				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Gain mode selector jumper: 1-2=Mode A Hi-Fi (E1B), 2-3=Mode B Loud (E1A)")
 			)
 			(libsource
 				(lib "Connector")
-				(part "Conn_01x03_Pin")
-				(description "Generic connector, single row, 01x03, script generated")
-			)
-			(property
-				(name "MPN")
-				(value "PM2.54-1x3PZZ-H8.5")
-			)
-			(property
-				(name "LCSC")
-				(value "C54876675")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
 			)
 			(property
 				(name "Sheetname")
@@ -1232,7 +1427,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "95b0a153-4378-502a-b0d2-b4b8005b97e8")
+			(tstamps "5fbe5f42-2557-4574-94a2-55f339dd0895")
 			(units
 				(unit
 					(name "A")
@@ -1243,8 +1438,59 @@
 						(pin
 							(num "2")
 						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_IN_LAB")
+			(value "IN_5mV_LAB")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e532df5a-d144-49af-9e51-665a29ac18be")
+			(units
+				(unit
+					(name "A")
+					(pins
 						(pin
-							(num "3")
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -1254,32 +1500,20 @@
 			(ref "LED_PWR")
 			(value "RED 3mm")
 			(footprint "LED_THT:LED_D3.0mm")
-			(description "Power indicator LED 3mm red")
 			(fields
-				(field
-					(name "MPN") "TZ-L2-03YYBR2RDJ30-003")
-				(field
-					(name "LCSC") "C779429")
 				(field
 					(name "Footprint") "LED_THT:LED_D3.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Power indicator LED 3mm red")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "LED")
 				(description "Light emitting diode")
-			)
-			(property
-				(name "MPN")
-				(value "TZ-L2-03YYBR2RDJ30-003")
-			)
-			(property
-				(name "LCSC")
-				(value "C779429")
 			)
 			(property
 				(name "Sheetname")
@@ -1301,7 +1535,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3cf05b15-0012-58cd-b57e-140cd1039c7f")
+			(tstamps "7dc61734-2ec4-43cd-a3cb-a7e27a695872")
 			(units
 				(unit
 					(name "A")
@@ -1317,35 +1551,23 @@
 			)
 		)
 		(comp
-			(ref "Q1")
-			(value "PN2222A")
+			(ref "Q1_pre")
+			(value "2N2222A")
 			(footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
-			(description "Class-A pre-amp NPN BJT (1=E, 2=B, 3=C)")
 			(fields
-				(field
-					(name "MPN") "PN2222ABU")
-				(field
-					(name "LCSC") "C896866")
 				(field
 					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Class-A pre-amp NPN BJT (1=E, 2=B, 3=C)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Transistor_BJT")
 				(part "PN2222A")
 				(description "1A Ic, 40V Vce, NPN Transistor, General Purpose Transistor, TO-92")
-			)
-			(property
-				(name "MPN")
-				(value "PN2222ABU")
-			)
-			(property
-				(name "LCSC")
-				(value "C896866")
 			)
 			(property
 				(name "Sheetname")
@@ -1367,7 +1589,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4a28f53b-bf66-5682-965e-695c9947aa97")
+			(tstamps "e0704345-6f55-45a5-841b-34bff3523728")
 			(units
 				(unit
 					(name "A")
@@ -1386,35 +1608,137 @@
 			)
 		)
 		(comp
-			(ref "Q2")
-			(value "TIP41C")
-			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
-			(description "Class-AB NPN output power transistor TIP41C (1=B, 2=C, 3=E)")
+			(ref "Q2_buf")
+			(value "2N2222A")
+			(footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
 			(fields
 				(field
-					(name "MPN") "TIP41C")
+					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
 				(field
-					(name "LCSC") "C963394")
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "PN2222A")
+				(description "1A Ic, 40V Vce, NPN Transistor, General Purpose Transistor, TO-92")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "NPN Transistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?92*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e3ff5952-4bcf-47f5-ac83-913a20f32290")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q2_drv")
+			(value "2N2222A")
+			(footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "PN2222A")
+				(description "1A Ic, 40V Vce, NPN Transistor, General Purpose Transistor, TO-92")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "NPN Transistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?92*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0ec274a-2589-4995-b96a-2b92f9ae285b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q3_out")
+			(value "TIP41C")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(fields
 				(field
 					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Class-AB NPN output power transistor TIP41C (1=B, 2=C, 3=E)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Transistor_BJT")
 				(part "TIP41C")
 				(description "6A Ic, 100V Vce, Power NPN Transistor, TO-220")
-			)
-			(property
-				(name "MPN")
-				(value "TIP41C")
-			)
-			(property
-				(name "LCSC")
-				(value "C963394")
 			)
 			(property
 				(name "Sheetname")
@@ -1436,7 +1760,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6b3221b4-0485-559e-a090-77ed4c2fc6d4")
+			(tstamps "4d773986-cf03-43cb-b372-069d23911aeb")
 			(units
 				(unit
 					(name "A")
@@ -1455,35 +1779,23 @@
 			)
 		)
 		(comp
-			(ref "Q3")
+			(ref "Q4_out")
 			(value "TIP42C")
 			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
-			(description "Class-AB PNP output power transistor TIP42C (1=B, 2=C, 3=E)")
 			(fields
-				(field
-					(name "MPN") "TIP42C")
-				(field
-					(name "LCSC") "C2900601")
 				(field
 					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Class-AB PNP output power transistor TIP42C (1=B, 2=C, 3=E)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Transistor_BJT")
 				(part "TIP42C")
 				(description "-6A Ic, -100V Vce, Power PNP Transistor, TO-220")
-			)
-			(property
-				(name "MPN")
-				(value "TIP42C")
-			)
-			(property
-				(name "LCSC")
-				(value "C2900601")
 			)
 			(property
 				(name "Sheetname")
@@ -1505,7 +1817,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "76f6d5cd-12ec-565a-a8a2-7547fefa3fb3")
+			(tstamps "6f319928-e41e-4e0f-9192-9c59681ccf47")
 			(units
 				(unit
 					(name "A")
@@ -1524,29 +1836,23 @@
 			)
 		)
 		(comp
-			(ref "R1")
-			(value "15k")
+			(ref "R11")
+			(value "150k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Q1 upper base bias resistor 15k 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-15K")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q1 upper base bias resistor 15k 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-15K")
 			)
 			(property
 				(name "Sheetname")
@@ -1568,7 +1874,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "90562234-1a9d-5eb0-a122-238c7e3dd5d9")
+			(tstamps "7842eecd-fe42-4cc6-98b1-6e16a3b08bbc")
 			(units
 				(unit
 					(name "A")
@@ -1584,29 +1890,23 @@
 			)
 		)
 		(comp
-			(ref "R2")
-			(value "3.3k")
+			(ref "R12")
+			(value "33k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Q1 lower base bias resistor 3.3k 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-3K3")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q1 lower base bias resistor 3.3k 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-3K3")
 			)
 			(property
 				(name "Sheetname")
@@ -1628,7 +1928,115 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c7c497ba-8158-5c77-b29d-c38618fef078")
+			(tstamps "3cb85128-c297-4b6f-946d-eac13db4a689")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "47k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bced321e-6942-4365-8204-d2be3d860bb6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "10k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "951a704c-7810-4cf1-92ca-c2fc20155c79")
 			(units
 				(unit
 					(name "A")
@@ -1645,28 +2053,22 @@
 		)
 		(comp
 			(ref "Rb1a")
-			(value "330")
+			(value "620")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Bootstrap upper bias resistor 330R 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-330R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Bootstrap upper bias resistor 330R 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-330R")
 			)
 			(property
 				(name "Sheetname")
@@ -1688,7 +2090,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e722ed70-458f-5d0e-ab05-5187f6b4a407")
+			(tstamps "555840af-56a1-4bcb-ad4a-4880ef4d2d8c")
 			(units
 				(unit
 					(name "A")
@@ -1705,28 +2107,22 @@
 		)
 		(comp
 			(ref "Rb1b")
-			(value "330")
+			(value "620")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Bootstrap lower bias resistor 330R 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-330R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Bootstrap lower bias resistor 330R 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-330R")
 			)
 			(property
 				(name "Sheetname")
@@ -1748,7 +2144,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "33e59d1f-cf95-57f1-8ab3-a051c70e7608")
+			(tstamps "ba4709a6-4b3c-4d81-a7e8-3d4aa9ab33e9")
 			(units
 				(unit
 					(name "A")
@@ -1765,28 +2161,22 @@
 		)
 		(comp
 			(ref "Rb2")
-			(value "680")
+			(value "1.3k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Lower bias pull-down resistor 680R 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-680R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Lower bias pull-down resistor 680R 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-680R")
 			)
 			(property
 				(name "Sheetname")
@@ -1808,7 +2198,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7973efc2-a32b-5f96-ab97-a1d60c36d6b8")
+			(tstamps "806c8f78-59c3-4e97-a64f-0b00246f25de")
 			(units
 				(unit
 					(name "A")
@@ -1824,29 +2214,23 @@
 			)
 		)
 		(comp
-			(ref "Rc")
-			(value "470")
+			(ref "Rc1")
+			(value "6.8k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Q1 collector load resistor 470R 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-470R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q1 collector load resistor 470R 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-470R")
 			)
 			(property
 				(name "Sheetname")
@@ -1868,7 +2252,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fd7f9293-7aaf-5f3f-978b-6094ef4bfefe")
+			(tstamps "de33f297-c3be-484b-9690-7df83bc383aa")
 			(units
 				(unit
 					(name "A")
@@ -1884,29 +2268,23 @@
 			)
 		)
 		(comp
-			(ref "Re1")
-			(value "33")
+			(ref "Rc2")
+			(value "2.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Q1 emitter resistor segment 1 (33R 1/4W)")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-33R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q1 emitter resistor segment 1 (33R 1/4W)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-33R")
 			)
 			(property
 				(name "Sheetname")
@@ -1928,7 +2306,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "311164b8-519b-5059-a9eb-6ac562938a91")
+			(tstamps "8e1c3851-6c1d-42b6-b0bd-c8f78c481e19")
 			(units
 				(unit
 					(name "A")
@@ -1944,29 +2322,23 @@
 			)
 		)
 		(comp
-			(ref "Re2")
-			(value "68")
+			(ref "Re1_byp")
+			(value "1.8k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Q1 emitter resistor segment 2 (68R 1/4W)")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-68R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q1 emitter resistor segment 2 (68R 1/4W)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-68R")
 			)
 			(property
 				(name "Sheetname")
@@ -1988,7 +2360,169 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "54d9c0ef-85a6-5fcc-aa1c-bee6608ea2ad")
+			(tstamps "a77d17a0-50a8-44e4-b201-fca90c1305fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Re1_unb")
+			(value "15")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d09c0cc5-51e6-44e8-9869-eeebad36a0bb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Re2_byp")
+			(value "820")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "388458b5-00ff-45c6-a755-35d8daa7c7de")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Re2_unb")
+			(value "10")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2c5f25b9-c969-41f2-929e-3fbb7c58442a")
 			(units
 				(unit
 					(name "A")
@@ -2007,26 +2541,20 @@
 			(ref "Re3")
 			(value "0.47 5W")
 			(footprint "amp_custom:R_Cement_5W_Horizontal_P30.48mm")
-			(description "Q2 emitter degeneration/ballast cement resistor 0.47R 5W")
 			(fields
-				(field
-					(name "MPN") "SQP5W-0R47J")
 				(field
 					(name "Footprint") "amp_custom:R_Cement_5W_Horizontal_P30.48mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q2 emitter degeneration/ballast cement resistor 0.47R 5W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "SQP5W-0R47J")
 			)
 			(property
 				(name "Sheetname")
@@ -2048,7 +2576,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d57d95a8-075a-595a-a9e1-3fde9758eca4")
+			(tstamps "2a8854d8-a577-4565-844f-46ffbd695d8d")
 			(units
 				(unit
 					(name "A")
@@ -2067,26 +2595,20 @@
 			(ref "Re4")
 			(value "0.47 5W")
 			(footprint "amp_custom:R_Cement_5W_Horizontal_P30.48mm")
-			(description "Q3 emitter degeneration/ballast cement resistor 0.47R 5W")
 			(fields
-				(field
-					(name "MPN") "SQP5W-0R47J")
 				(field
 					(name "Footprint") "amp_custom:R_Cement_5W_Horizontal_P30.48mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q3 emitter degeneration/ballast cement resistor 0.47R 5W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "SQP5W-0R47J")
 			)
 			(property
 				(name "Sheetname")
@@ -2108,7 +2630,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5252dec2-2a72-5587-97c4-bddbe706a3a4")
+			(tstamps "37d7a611-fe69-4ff9-a94a-02f977e26239")
 			(units
 				(unit
 					(name "A")
@@ -2124,29 +2646,23 @@
 			)
 		)
 		(comp
-			(ref "Re_min")
-			(value "15")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Q1 unbypassed emitter degeneration resistor 15R 1/4W")
+			(ref "Re_buf")
+			(value "300 1W")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
 			(fields
 				(field
-					(name "MPN") "MFR-25FBF52-15R")
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Q1 unbypassed emitter degeneration resistor 15R 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-15R")
 			)
 			(property
 				(name "Sheetname")
@@ -2168,7 +2684,115 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e2a6b47a-3d6c-56f9-97ef-6f4ef9c10f34")
+			(tstamps "df0caf53-f1c5-4cbf-a0dc-ebc92e506af0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_dec")
+			(value "1k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f472f99c-8934-48a7-99fd-6d5bec84cbb2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_fb")
+			(value "11k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "eda46680-7f00-44cd-ae06-77b46f503e51")
 			(units
 				(unit
 					(name "A")
@@ -2185,28 +2809,22 @@
 		)
 		(comp
 			(ref "R_LED")
-			(value "1.2k 1/4W")
+			(value "2.7k 1/4W")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Power LED current-limiting resistor 1.2k 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-1K2")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Power LED current-limiting resistor 1.2k 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-1K2")
 			)
 			(property
 				(name "Sheetname")
@@ -2228,7 +2846,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b87e2db7-cadb-5b4a-bf86-09feb7285cda")
+			(tstamps "10d34aad-d584-4368-823c-73ad9cd5b480")
 			(units
 				(unit
 					(name "A")
@@ -2247,26 +2865,20 @@
 			(ref "R_mixL")
 			(value "1k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Left channel stereo-to-mono summing resistor 1k 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-1K")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Left channel stereo-to-mono summing resistor 1k 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-1K")
 			)
 			(property
 				(name "Sheetname")
@@ -2288,7 +2900,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5239c6c3-ca6e-5c86-a01f-95bac3919c1e")
+			(tstamps "edbb0f4b-46ec-4a6b-bc92-031e6ff47632")
 			(units
 				(unit
 					(name "A")
@@ -2307,26 +2919,20 @@
 			(ref "R_mixR")
 			(value "1k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Right channel stereo-to-mono summing resistor 1k 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-1K")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Right channel stereo-to-mono summing resistor 1k 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-1K")
 			)
 			(property
 				(name "Sheetname")
@@ -2348,7 +2954,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d5d460f5-7447-5e13-9fd9-d53716c96a6a")
+			(tstamps "2966cc2d-9190-4fd7-8087-412efbc0cf9f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_rf")
+			(value "1k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9423d071-8520-4010-9b1d-b759f1ac76af")
 			(units
 				(unit
 					(name "A")
@@ -2367,26 +3027,20 @@
 			(ref "R_vr_lim")
 			(value "10")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Bias safety shunt 10R 1/4W in parallel with VR1 (caps Iq <= 59mA)")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-10R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Bias safety shunt 10R 1/4W in parallel with VR1 (caps Iq <= 59mA)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-10R")
 			)
 			(property
 				(name "Sheetname")
@@ -2408,7 +3062,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d6ab31a9-8b7d-5f45-a0e8-7eb09920b378")
+			(tstamps "2feb6d72-7acd-479b-8359-3e0c6b5c7db0")
 			(units
 				(unit
 					(name "A")
@@ -2427,26 +3081,20 @@
 			(ref "R_zob")
 			(value "10")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(description "Zobel Boucherot output damping resistor 10R 1/4W")
 			(fields
-				(field
-					(name "MPN") "MFR-25FBF52-10R")
 				(field
 					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Zobel Boucherot output damping resistor 10R 1/4W")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "MFR-25FBF52-10R")
 			)
 			(property
 				(name "Sheetname")
@@ -2468,7 +3116,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d88d8ec2-4854-5ef3-873e-ac4d6bde4cf3")
+			(tstamps "cc67edd8-780e-4e7e-b1c2-e1c5a7303284")
 			(units
 				(unit
 					(name "A")
@@ -2487,32 +3135,20 @@
 			(ref "TB1")
 			(value "KF301-2P")
 			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
-			(description "Speaker output 2-pin screw terminal (1=SPK_OUT, 2=GND)")
 			(fields
-				(field
-					(name "MPN") "KF301-5.0-2P")
-				(field
-					(name "LCSC") "C474881")
 				(field
 					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Speaker output 2-pin screw terminal (1=SPK_OUT, 2=GND)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
 				(part "Screw_Terminal_01x02")
 				(description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "MPN")
-				(value "KF301-5.0-2P")
-			)
-			(property
-				(name "LCSC")
-				(value "C474881")
 			)
 			(property
 				(name "Sheetname")
@@ -2534,7 +3170,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a666eac2-1aea-5e03-a41a-a12fe763cd76")
+			(tstamps "51765d8d-7540-41fc-b407-7e11cf2c01fb")
 			(units
 				(unit
 					(name "A")
@@ -2553,7 +3189,6 @@
 			(ref "TP1")
 			(value "TP_VCC")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_VCC on net VCC")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2561,7 +3196,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_VCC on net VCC")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2588,7 +3224,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "edc7b197-beca-513c-ad66-d7db29034f69")
+			(tstamps "a25cd45e-5b47-43e6-b654-0a8a62b5712c")
 			(units
 				(unit
 					(name "A")
@@ -2604,7 +3240,6 @@
 			(ref "TP2")
 			(value "TP_GND")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_GND on net GND")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2612,7 +3247,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_GND on net GND")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2639,7 +3275,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6611bbb5-e2fd-5d5e-b3fe-7a3f0b3c6a4a")
+			(tstamps "20ebdf26-aef7-4575-a409-835fa5b09fa0")
 			(units
 				(unit
 					(name "A")
@@ -2655,7 +3291,6 @@
 			(ref "TP3")
 			(value "TP_IN")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_IN on net VIN_AC")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2663,7 +3298,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_IN on net VIN_AC")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2690,7 +3326,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d1898df1-7b25-5e71-9396-dbb6365bc236")
+			(tstamps "858fc522-8e55-468b-8e19-bc6836bf085b")
 			(units
 				(unit
 					(name "A")
@@ -2706,7 +3342,6 @@
 			(ref "TP4")
 			(value "TP_C1")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_C1 on net COL1")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2714,7 +3349,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_C1 on net COL1")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2741,7 +3377,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "78cba6e0-1d61-5d9b-b973-3a9ee67de91d")
+			(tstamps "4eacad08-a148-47ba-9806-1458b36d0bc2")
 			(units
 				(unit
 					(name "A")
@@ -2757,7 +3393,6 @@
 			(ref "TP5")
 			(value "TP_BIAS")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_BIAS on net NX")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2765,7 +3400,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_BIAS on net NX")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2792,7 +3428,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7241b0a5-04d9-5fe8-8c46-5e3866c355a8")
+			(tstamps "d1b17b6a-9fd3-4e47-98e9-59c4ad4f533b")
 			(units
 				(unit
 					(name "A")
@@ -2808,7 +3444,6 @@
 			(ref "TP6")
 			(value "TP_MID")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_MID on net MID")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2816,7 +3451,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_MID on net MID")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2843,7 +3479,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a296d09e-e3c4-5933-bb82-acac1cdd9403")
+			(tstamps "b1872ed3-8cc5-4a5b-8d3f-ac7c76d02df1")
 			(units
 				(unit
 					(name "A")
@@ -2859,7 +3495,6 @@
 			(ref "TP7")
 			(value "TP_OUT")
 			(footprint "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
-			(description "Test point TP_OUT on net SPK_OUT")
 			(fields
 				(field
 					(name "Footprint") "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm")
@@ -2867,7 +3502,8 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Test point TP_OUT on net SPK_OUT")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Connector")
@@ -2894,7 +3530,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7144427a-3c72-5fcf-a0a5-9fb510dfed2e")
+			(tstamps "7d7d77fa-0f45-4f75-8b3c-8458d17d7cab")
 			(units
 				(unit
 					(name "A")
@@ -2910,32 +3546,20 @@
 			(ref "VR1")
 			(value "1k 3296W/Y")
 			(footprint "amp_custom:Potentiometer_3296W_3296Y_Universal")
-			(description "Quiescent current bias trimpot 1k: 1(CCW)->NX, 2+3(CW)->NY (CCW=0R min Iq)")
 			(fields
-				(field
-					(name "MPN") "3296W-1-102")
-				(field
-					(name "LCSC") "C118949")
 				(field
 					(name "Footprint") "amp_custom:Potentiometer_3296W_3296Y_Universal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Quiescent current bias trimpot 1k: 1(CCW)->NX, 2+3(CW)->NY (CCW=0R min Iq)")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R_Potentiometer_Trim")
 				(description "Trim-potentiometer")
-			)
-			(property
-				(name "MPN")
-				(value "3296W-1-102")
-			)
-			(property
-				(name "LCSC")
-				(value "C118949")
 			)
 			(property
 				(name "Sheetname")
@@ -2957,7 +3581,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3bd7d351-9941-595f-accd-0d526a6657d6")
+			(tstamps "ca74d89c-f9b9-4236-8f1d-9cb4f73f1e37")
 			(units
 				(unit
 					(name "A")
@@ -2979,26 +3603,20 @@
 			(ref "VR_vol")
 			(value "B10K WH148")
 			(footprint "amp_custom:Potentiometer_WH148_Horizontal")
-			(description "Volume potentiometer B10K WH148: 1(CCW)=GND, 2(Wiper)=VIN_AC, 3(CW)=IN_MIX")
 			(fields
-				(field
-					(name "MPN") "WH148-B10K-15MM")
 				(field
 					(name "Footprint") "amp_custom:Potentiometer_WH148_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Volume potentiometer B10K WH148: 1(CCW)=GND, 2(Wiper)=VIN_AC, 3(CW)=IN_MIX")
+					(name "Description")
+				)
 			)
 			(libsource
 				(lib "Device")
 				(part "R_Potentiometer")
 				(description "Potentiometer")
-			)
-			(property
-				(name "MPN")
-				(value "WH148-B10K-15MM")
 			)
 			(property
 				(name "Sheetname")
@@ -3020,7 +3638,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f0dc733f-81f0-5dd9-a484-bcc282f53892")
+			(tstamps "6e77aaad-1d59-4153-9d88-eff72dcdcff0")
 			(units
 				(unit
 					(name "A")
@@ -3083,8 +3701,8 @@
 		)
 		(libpart
 			(lib "Connector")
-			(part "Conn_01x03_Pin")
-			(description "Generic connector, single row, 01x03, script generated")
+			(part "Conn_01x02_Pin")
+			(description "Generic connector, single row, 01x02, script generated")
 			(footprints
 				(fp "Connector*:*_1x??_*")
 			)
@@ -3092,7 +3710,7 @@
 				(field
 					(name "Reference") "J")
 				(field
-					(name "Value") "Conn_01x03_Pin")
+					(name "Value") "Conn_01x02_Pin")
 				(field
 					(name "Footprint")
 				)
@@ -3100,7 +3718,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated")
+					(name "Description") "Generic connector, single row, 01x02, script generated")
 			)
 			(pins
 				(pin
@@ -3111,11 +3729,6 @@
 				(pin
 					(num "2")
 					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
 					(type "passive")
 				)
 			)
@@ -3530,40 +4143,6 @@
 			)
 		)
 		(libpart
-			(lib "Jumper")
-			(part "SolderJumper_2_Open")
-			(description "Solder Jumper, 2-pole, open")
-			(footprints
-				(fp "SolderJumper*Open*")
-			)
-			(fields
-				(field
-					(name "Reference") "JP")
-				(field
-					(name "Value") "SolderJumper_2_Open")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Solder Jumper, 2-pole, open")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "B")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
 			(lib "Mechanical")
 			(part "MountingHole")
 			(description "Mounting Hole without connection")
@@ -3726,10 +4305,6 @@
 			(uri "${KICAD9_SYMBOL_DIR}/Diode.kicad_sym")
 		)
 		(library
-			(logical "Jumper")
-			(uri "${KICAD9_SYMBOL_DIR}/Jumper.kicad_sym")
-		)
-		(library
 			(logical "Mechanical")
 			(uri "${KICAD9_SYMBOL_DIR}/Mechanical.kicad_sym")
 		)
@@ -3741,87 +4316,6 @@
 	(nets
 		(net
 			(code "1")
-			(name "+12V")
-			(class "Default")
-			(node
-				(ref "C_dec")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C_pwr")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D_prot")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP_PWR")
-				(pin "2")
-				(pinfunction "B_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q2")
-				(pin "2")
-				(pinfunction "C_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R_LED")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "Rb1a")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "Rc")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "2")
-			(name "/+12V_RAW")
-			(class "Default")
-			(node
-				(ref "D_prot")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP_PWR")
-				(pin "1")
-				(pinfunction "A_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "3")
 			(name "/BASE1")
 			(class "Default")
 			(node
@@ -3830,24 +4324,55 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Q1")
+				(ref "Q1_pre")
 				(pin "2")
 				(pinfunction "B_2")
 				(pintype "input")
 			)
 			(node
-				(ref "R1")
+				(ref "R11")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "R2")
+				(ref "R12")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "4")
+			(code "2")
+			(name "/BASE2")
+			(class "Default")
+			(node
+				(ref "C_c1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_m")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2_drv")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "input")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
 			(name "/BBOOT")
 			(class "Default")
 			(node
@@ -3867,9 +4392,14 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "4")
 			(name "/BN")
 			(class "Default")
+			(node
+				(ref "C_bias")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "D1")
 				(pin "2")
@@ -3877,7 +4407,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Q2")
+				(ref "Q3_out")
 				(pin "1")
 				(pinfunction "B_1")
 				(pintype "input")
@@ -3889,9 +4419,14 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "5")
 			(name "/BP")
 			(class "Default")
+			(node
+				(ref "C_bias")
+				(pin "2")
+				(pintype "passive")
+			)
 			(node
 				(ref "D2")
 				(pin "1")
@@ -3899,7 +4434,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Q3")
+				(ref "Q4_out")
 				(pin "1")
 				(pinfunction "B_1")
 				(pintype "input")
@@ -3911,38 +4446,22 @@
 			)
 		)
 		(net
-			(code "7")
-			(name "/CE_POS")
-			(class "Default")
-			(node
-				(ref "Ce")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J_CE")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "8")
+			(code "6")
 			(name "/COL1")
 			(class "Default")
 			(node
-				(ref "C_c")
+				(ref "C_c1")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "Q1")
+				(ref "Q1_pre")
 				(pin "3")
 				(pinfunction "C_3")
 				(pintype "passive")
 			)
 			(node
-				(ref "Rc")
+				(ref "Rc1")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -3954,60 +4473,106 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "7")
+			(name "/COL2")
+			(class "Default")
+			(node
+				(ref "C_m")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2_buf")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "input")
+			)
+			(node
+				(ref "Q2_drv")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Rc2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
 			(name "/E1")
 			(class "Default")
 			(node
-				(ref "Q1")
+				(ref "C_fb")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1_pre")
 				(pin "1")
 				(pinfunction "E_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "Re_min")
+				(ref "Re1_unb")
 				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/E1B")
+			(class "Default")
+			(node
+				(ref "Ce1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Re1_byp")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Re1_unb")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "10")
-			(name "/E1A")
+			(name "/E2")
 			(class "Default")
 			(node
-				(ref "J_CE")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "Re1")
+				(ref "Q2_drv")
 				(pin "1")
+				(pinfunction "E_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "Re_min")
-				(pin "2")
+				(ref "Re2_unb")
+				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "11")
-			(name "/E1B")
+			(name "/E2B")
 			(class "Default")
 			(node
-				(ref "J_CE")
+				(ref "Ce2")
 				(pin "1")
-				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "Re1")
+				(ref "Re2_byp")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Re2_unb")
 				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "Re2")
-				(pin "1")
 				(pintype "passive")
 			)
 		)
@@ -4016,7 +4581,7 @@
 			(name "/EN")
 			(class "Default")
 			(node
-				(ref "Q2")
+				(ref "Q3_out")
 				(pin "3")
 				(pinfunction "E_3")
 				(pintype "passive")
@@ -4032,7 +4597,7 @@
 			(name "/EP")
 			(class "Default")
 			(node
-				(ref "Q3")
+				(ref "Q4_out")
 				(pin "3")
 				(pinfunction "E_3")
 				(pintype "passive")
@@ -4045,6 +4610,42 @@
 		)
 		(net
 			(code "14")
+			(name "/E_BUF")
+			(class "Default")
+			(node
+				(ref "C_c2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2_buf")
+				(pin "1")
+				(pinfunction "E_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Re_buf")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/FB_N")
+			(class "Default")
+			(node
+				(ref "C_fb")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_fb")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
 			(name "/IN_L")
 			(class "Default")
 			(node
@@ -4060,9 +4661,37 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "17")
+			(name "/IN_LAB")
+			(class "Default")
+			(node
+				(ref "R_rf")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "VR_vol")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
 			(name "/IN_MIX")
 			(class "Default")
+			(node
+				(ref "J_IN_LAB")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "R_mixL")
 				(pin "2")
@@ -4081,7 +4710,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "19")
 			(name "/IN_R")
 			(class "Default")
 			(node
@@ -4097,7 +4726,43 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "20")
+			(name "/IN_RF")
+			(class "Default")
+			(node
+				(ref "C_rf")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Cin")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_rf")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/LED_A")
+			(class "Default")
+			(node
+				(ref "LED_PWR")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_LED")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
 			(name "/MID")
 			(class "Default")
 			(node
@@ -4128,11 +4793,11 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "23")
 			(name "/NX")
 			(class "Default")
 			(node
-				(ref "C_c")
+				(ref "C_c2")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4161,7 +4826,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "24")
 			(name "/NY")
 			(class "Default")
 			(node
@@ -4189,12 +4854,17 @@
 			)
 		)
 		(net
-			(code "20")
-			(name "/SPK_OUT")
+			(code "25")
+			(name "/SPK")
 			(class "Default")
 			(node
 				(ref "Cout")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_fb")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -4216,29 +4886,59 @@
 			)
 		)
 		(net
-			(code "21")
-			(name "/VIN_AC")
+			(code "26")
+			(name "/VCC_PRE")
 			(class "Default")
 			(node
-				(ref "Cin")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP3")
+				(ref "C_dec1")
 				(pin "1")
-				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "VR_vol")
+				(ref "C_dec2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_dec")
 				(pin "2")
-				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Rc1")
+				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "22")
+			(code "27")
+			(name "/VCC_RAW")
+			(class "Default")
+			(node
+				(ref "D_prot")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP_PWR")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
 			(name "/ZOB")
 			(class "Default")
 			(node
@@ -4253,11 +4953,21 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "29")
 			(name "GND")
 			(class "Default")
 			(node
 				(ref "C_dec")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_dec1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_dec2")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4267,12 +4977,22 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C_rf")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C_zob")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "Ce")
+				(ref "Ce1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Ce2")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4293,19 +5013,36 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "JP_PWR")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_IN_LAB")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "LED_PWR")
 				(pin "1")
 				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "Q3")
+				(ref "Q4_out")
 				(pin "2")
 				(pinfunction "C_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "R2")
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4315,7 +5052,17 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Re2")
+				(ref "Re1_byp")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Re2_byp")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Re_buf")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4339,23 +5086,71 @@
 			)
 		)
 		(net
-			(code "24")
-			(name "Net-(LED_PWR-A)")
+			(code "30")
+			(name "VCC")
 			(class "Default")
 			(node
-				(ref "LED_PWR")
+				(ref "C_dec")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C_pwr")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D_prot")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2_buf")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q3_out")
 				(pin "2")
-				(pinfunction "A_2")
+				(pinfunction "C_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R_LED")
-				(pin "2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_dec")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Rb1a")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Rc2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "25")
+			(code "31")
 			(name "unconnected-(J2-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -4366,7 +5161,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "32")
 			(name "unconnected-(J2-Pin_4-Pad4)")
 			(class "Default")
 			(node
