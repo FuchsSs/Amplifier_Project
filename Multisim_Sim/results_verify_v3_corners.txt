@@ -1,0 +1,25 @@
+=== Independent Corner Verification: amp_classAB_v3_topic1.cir ===
+PASS | INTERFACE_NODES                        | missing=[]
+PASS | CORNER_VCC19_BF120                     | Vmid=9.676V Iq=28.24mA Pout=1.121W THD=0.50% badR=[]
+PASS | CORNER_VCC19_BF255.9                   | Vmid=9.676V Iq=28.24mA Pout=1.157W THD=0.47% badR=[]
+PASS | CORNER_VCC19_BF300                     | Vmid=9.676V Iq=28.24mA Pout=1.162W THD=0.46% badR=[]
+PASS | CORNER_VCC15_BF120                     | Vmid=7.649V Iq=19.46mA Pout=1.020W THD=1.52% badR=[]
+PASS | CORNER_VCC15_BF255.9                   | Vmid=7.649V Iq=19.46mA Pout=1.052W THD=1.51% badR=[]
+PASS | CORNER_VCC15_BF300                     | Vmid=7.649V Iq=19.46mA Pout=1.055W THD=1.51% badR=[]
+PASS | MOTORBOAT_AC_VCC19_RPSU0               | sub20_pk(MID/PRE/SPK)=(1.24/0.03/0.19)mV uic_pp_SPK=7.990mV Av1k=616.1 fL=21.6Hz fH=74.1kHz Peak=0.000dB@0.00MHz
+PASS | MOTORBOAT_AC_VCC19_RPSU0.5             | sub20_pk(MID/PRE/SPK)=(4.03/3.62/0.76)mV uic_pp_SPK=7.309mV Av1k=616.2 fL=21.0Hz fH=74.0kHz Peak=0.003dB@0.00MHz
+PASS | MOTORBOAT_AC_VCC15_RPSU0               | sub20_pk(MID/PRE/SPK)=(1.03/0.03/1.08)mV uic_pp_SPK=2.321mV Av1k=592.8 fL=21.5Hz fH=63.9kHz Peak=0.000dB@0.00MHz
+PASS | MOTORBOAT_AC_VCC15_RPSU0.5             | sub20_pk(MID/PRE/SPK)=(0.73/3.59/0.82)mV uic_pp_SPK=1.899mV Av1k=592.8 fL=20.9Hz fH=63.7kHz Peak=0.006dB@0.00MHz
+PASS | TEMP_27C_VCC19                         | Vmid=9.676V Iq=28.24mA badR=[]
+PASS | TEMP_65C_VCC19                         | Vmid=9.689V Iq=29.19mA badR=[]
+PASS | THERMAL_RATIO_VCC19                    | Iq(65C)/Iq(27C)=1.03x (28.24 -> 29.19 mA)
+PASS | TEMP_27C_VCC15                         | Vmid=7.649V Iq=19.46mA badR=[]
+PASS | TEMP_65C_VCC15                         | Vmid=7.659V Iq=20.09mA badR=[]
+PASS | THERMAL_RATIO_VCC15                    | Iq(65C)/Iq(27C)=1.03x (19.46 -> 20.09 mA)
+PASS | VR1_OPEN_VCC19_T27C                    | Iq=48.97mA P_Qout_q=0.473W Vmid=9.627V badR=[]
+PASS | VR1_OPEN_VCC19_T65C                    | Iq=49.30mA P_Qout_q=0.477W Vmid=9.648V badR=[]
+PASS | VR1_OPEN_VCC15_T27C                    | Iq=32.06mA P_Qout_q=0.245W Vmid=7.619V badR=[]
+PASS | VR1_OPEN_VCC15_T65C                    | Iq=32.20mA P_Qout_q=0.246W Vmid=7.634V badR=[]
+PASS | ZIN_ZOUT_AV_VCC19                      | Zin=19.08kOhm Zout=0.1073Ohm Av=616.1 Av1=5.63 Av2=127.53
+PASS | ZIN_ZOUT_AV_VCC15                      | Zin=18.52kOhm Zout=0.1650Ohm Av=592.8 Av1=6.45 Av2=110.27
+WORST_RESISTOR: Re_buf@VCC=19,BF1=300_TRAN: 346.8mW / 1000mW (34.7%) | OVERALL: ALL PASS
