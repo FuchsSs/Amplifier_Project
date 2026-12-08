@@ -65,8 +65,8 @@
           "min_thickness": 0.25,
           "pad_connection": 1,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.4,
-          "thermal_relief_spoke_width": 0.5
+          "thermal_relief_gap": 0.35,
+          "thermal_relief_spoke_width": 0.45
         }
       },
       "diff_pair_dimensions": [],
@@ -143,7 +143,7 @@
         "allow_blind_buried_vias": false,
         "allow_microvias": false,
         "max_error": 0.005,
-        "min_clearance": 0.25,
+        "min_clearance": 0.3,
         "min_connection": 0.2,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
@@ -158,7 +158,7 @@
         "min_through_hole_diameter": 0.4,
         "min_track_width": 0.25,
         "min_via_annular_width": 0.15,
-        "min_via_diameter": 0.8,
+        "min_via_diameter": 1.0,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -211,8 +211,9 @@
       ],
       "track_widths": [
         0.0,
-        0.4,
+        0.5,
         0.8,
+        1.0,
         1.5,
         1.8,
         2.0
@@ -249,10 +250,6 @@
           "drill": 0.0
         },
         {
-          "diameter": 0.8,
-          "drill": 0.4
-        },
-        {
           "diameter": 1.0,
           "drill": 0.5
         }
@@ -260,13 +257,13 @@
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
-      "bom_rev": "Rev 3.1",
+      "bom_rev": "Rev 3.2",
       "dist": "",
       "distpn": "",
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "3.1"
+      "sch_revision": "3.2"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -340,10 +337,10 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.25,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.4,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.3,
+        "diff_pair_via_gap": 0.3,
+        "diff_pair_width": 0.5,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -351,10 +348,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.5,
         "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
         "wire_width": 6
       },
       {
