@@ -7,7 +7,7 @@
 
 ## 1. Yêu cầu đề bài & Tham chiếu Datasheet linh kiện chính
 
-- **Chỉ tiêu Đề tài 1:** Công suất ra loa `RL = 8 Ω` đạt `Pout >= 1.0 W` (`Vout_rms >= 2.83 V`) tại ngõ vào `Vin = 5 mV_rms` (`1 kHz`), méo hài `THD < 3%`, dải thông `-3 dB` tối thiểu `30 Hz – 20 kHz`, `Zin >= 8 kΩ`, `Zout <= 1.0 Ω`, hoạt động ổn định với nguồn `19V DC` (adapter laptop `DC5525`) và `15–19V DC` (nguồn lab `JP_PWR`).
+- **Chỉ tiêu Đề tài 1:** Công suất ra loa `RL = 8 Ω` đạt `Pout >= 1.0 W` (`Vout_rms >= 2.83 V`) tại ngõ vào `Vin = 5 mV_rms` (`1 kHz`), méo hài `THD < 3%`, dải thông `-3 dB` tối thiểu `30 Hz – 20 kHz`, `Zin >= 8 kΩ`, `Zout <= 1.0 Ω`, hoạt động ổn định với nguồn `19V DC` (adapter laptop `DC5525`) và `15–19V DC` (nguồn lab `JP_PWR`). *(Ghi chú đối chiếu file đề bài: ô `J6` trong `0.-Projects-ĐTTT.xlsx` ghi gợi ý `Av = 280`, tuy nhiên với `Pout = 1 W / 8 Ω` $\Rightarrow V_{\text{out,rms}} = \sqrt{1 \times 8} = 2.828\,\text{V}_{\text{rms}}$ tại `Vin = 5 mV_rms`, hệ số khuếch đại toàn mạch bắt buộc tối thiểu là $A_{v,\min} = 2.828 / 0.005 = 565.7$; mạch thiết kế đạt $A_v = 616.15$ ở `19V` và `592.84` ở `15V` để đảm bảo đạt `>= 1.0 W`.)*
 - **Thông số Datasheet linh kiện bán dẫn chính:**
 
 | Linh kiện | Vỏ / Hãng tham chiếu | Thông số giới hạn (Datasheet) | Thông số mô hình SPICE (`27°C`) | Vai trò trong mạch Rev 3 |
@@ -16,7 +16,7 @@
 | **`TIP41C`** | TO-220 NPN (ST / ON Semi) | $V_{CEO} = 100\,\text{V}$, $I_{C,\max} = 6\,\text{A}$, $P_D = 65\,\text{W}$ (`Tc=25°C`), $h_{FE} = 15\text{--}75$ | $B_f = 76.83$, $I_s = 460.2\,\text{fA}$ | `Q3_out` bán kỳ dương Class-AB |
 | **`TIP42C`** | TO-220 PNP (ST / ON Semi) | $V_{CEO} = -100\,\text{V}$, $I_{C,\max} = -6\,\text{A}$, $P_D = 65\,\text{W}$ (`Tc=25°C`), $h_{FE} = 15\text{--}75$ | $B_f = 137.6$, $I_s = 66.19\,\text{fA}$ | `Q4_out` bán kỳ âm Class-AB |
 | **`1N4148`** | DO-35 (Vishay) | $V_{RRM} = 75\,\text{V}$, $I_F = 150\,\text{mA}$ | $N = 1.752$, $I_s = 2.52\,\text{nA}$, $R_s = 0.568\,\Omega$ | `D1, D2` bù nhiệt gắn sát tản nhiệt sò |
-| **`1N5404` / `SS34`** | DO-201AD / SMA | $3\,\text{A}$, $40\text{--}400\,\text{V}$ | Diode chỉnh lưu / Schottky | `D_prot` bảo vệ ngược cực cho cả `DC5525` & `JP_PWR` |
+| **`1N5819`** | DO-41 (Vishay / ON Semi) | $V_{RRM} = 40\,\text{V}$, $I_{F(\text{AV})} = 1\,\text{A}$, $V_F \approx 0.35\,\text{V}$ | Diode Schottky sụt áp thấp | `D_prot` bảo vệ ngược cực chung cho cả `DC5525` & `JP_PWR` (để `15V` lab sau diode còn `14.65V` vẫn đạt `1.014W`) |
 
 ---
 
@@ -24,13 +24,13 @@
 
 1. **Khối lọc nguồn & Lọc nhiễu RF đầu vào:**
    - Nguồn `VCC` lọc qua `C_pwr = 2200 µF` + `C_dec = 100 nF`; nhánh tiền khuếch đại `VCC_PRE` tách riêng qua `R_dec = 1 kΩ`, `C_dec1 = 470 µF`, `C_dec2 = 100 nF` ($f_c \approx 0.34\,\text{Hz}$) chống tự kích tần số thấp (motorboating).
-   - Cổng đo `J_IN_LAB` đi thẳng vào lọc RF (`R_rf = 1 kΩ`, `C_rf = 330 pF`, $f_c = 482\,\text{kHz}$) $\rightarrow$ `Cin = 10 µF` $\rightarrow$ `BASE1` (bỏ qua `R_mixL/R_mixR` để không chia đôi tín hiệu `5 mVrms`).
+   - Cổng đo `J_IN_LAB` đi qua jumper chọn ngõ **`JP_IN` (`2–3: LAB`)** để **tách hoàn toàn chiết áp `VR_vol (B10K)`** khỏi đường đo, rồi đi thẳng vào lọc RF (`R_rf = 1 kΩ`, `C_rf = 330 pF`, $f_c = 482\,\text{kHz}$) $\rightarrow$ `Cin = 10 µF` $\rightarrow$ `BASE1` (bỏ qua `R_mixL/R_mixR`, giữ nguyên **`Zin = 19.08 kΩ`** và không suy giảm `5 mVrms`). Khi nghe nhạc qua `J2 (3.5mm)`, gạt `JP_IN` sang `1–2: MUSIC`.
 2. **Tầng 1 (`Q1_pre`, phân áp `150 kΩ / 33 kΩ`, `Rc1 = 6.8 kΩ`, `Re1 = 15 Ω + 1.8 kΩ || 470 µF`):**
    $$R_{th1} = R_{11}\parallel R_{12},\quad I_{B1} = \frac{V_{th1}-V_{BE}}{R_{th1}+(\beta+1)R_{e1,\text{dc}}},\quad r'_{e1} = \frac{25\,\text{mV}}{I_{E1}}$$
 3. **Tầng 2 (`Q2_drv`, phân áp `47 kΩ / 10 kΩ`, `Rc2 = 2.7 kΩ`, `Re2 = 10 Ω + 820 Ω || 470 µF`, `C_m = 68 pF`) + Đệm `Q2_buf` (`Re_buf = 300 Ω / 1W`):**
    - `C_m = 68 pF` tạo cực trội Miller triệt tiêu nhọn đáp ứng cao tần (`Peak = 0.000 dB` tới `10 MHz`).
    - `Q2_buf` cách ly tải Class-AB khỏi `COL2`, giữ độ lợi $A_{v2} = \frac{R_{c2} \parallel R_{\text{in,buf}}}{r'_{e2} + R_{e2,\text{unb}}} \approx 135$.
-4. **Tầng công suất Class-AB Bootstrap (`Rb1a=Rb1b=620 Ω`, `Cboot=100 µF`, `VR1=2 Ω // R_vr_lim=10 Ω`, `C_bias=47 µF`, `Rb2=1.3 kΩ`, `Re3=Re4=0.47 Ω 1W`, `Cout=1000 µF`, Zobel `10 Ω + 100 nF`) + Hồi tiếp âm toàn cục (`R_fb = 11 kΩ`, `C_fb = 100 µF` về `E1`):**
+4. **Tầng công suất Class-AB Bootstrap (`Rb1a=Rb1b=620 Ω`, `Cboot=100 µF`, `VR1=2 Ω // R_vr_lim=10 Ω`, `C_bias=47 µF`, `Rb2=1.3 kΩ`, `Re3=Re4=0.47 Ω (>= 1W, lắp 5W)`, `Cout=1000 µF`, Zobel `10 Ω + 100 nF`) + Hồi tiếp âm toàn cục (`R_fb = 11 kΩ`, `C_fb = 100 µF` về `E1`):**
    - Dòng tĩnh: $I_q = \frac{2V_D + I_D R_{\text{eff,VR1}} - (V_{BE3}+V_{BE4})}{R_{e3}+R_{e4}}$.
    - Độ lợi vòng kín: $A_{v,CL} = \frac{A_{OL}}{1 + A_{OL} B} \cdot \frac{Z_{\text{in}}-R_{rf}}{Z_{\text{in}}}$ với $B = \frac{R_{e1,\text{unb}}}{R_{fb}+R_{e1,\text{unb}}} \approx \frac{15}{11015}$.
    - Tần số cắt dưới quyết định bởi nhánh hồi tiếp `Ce1`: $f_L = \frac{1}{2\pi (R_{e1,\text{unb}} + R_{fb}/A_{OL}) C_{e1}}$.

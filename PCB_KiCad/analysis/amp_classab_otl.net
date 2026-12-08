@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/fuchs/Documents/Amplifier_Project/PCB_KiCad/amp_classab_otl.kicad_sch")
-		(date "2026-12-08T12:33:58")
+		(date "2026-12-08T13:13:58")
 		(tool "Eeschema 10.0.8-10.0.8~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -434,7 +434,7 @@
 		)
 		(comp
 			(ref "C_c2")
-			(value "220uF 25V")
+			(value "220uF 25V NP")
 			(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
 			(fields
 				(field
@@ -1028,7 +1028,7 @@
 		)
 		(comp
 			(ref "D_prot")
-			(value "1N5819 / 1N4007")
+			(value "1N5819")
 			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
 			(fields
 				(field
@@ -1383,6 +1383,63 @@
 						)
 						(pin
 							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP_IN")
+			(value "1-2:MUSIC / 2-3:LAB")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x03_Pin")
+				(description "Generic connector, single row, 01x03, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp_classab_otl")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp_classab_otl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b4d18e3a-7f21-4c9a-91d2-5a7e9b3f1001")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
 						)
 					)
 				)
@@ -3735,6 +3792,45 @@
 		)
 		(libpart
 			(lib "Connector")
+			(part "Conn_01x03_Pin")
+			(description "Generic connector, single row, 01x03, script generated")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x03_Pin")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
 			(part "Conn_01x05_Pin")
 			(description "Generic connector, single row, 01x05, script generated")
 			(footprints
@@ -4646,6 +4742,23 @@
 		)
 		(net
 			(code "16")
+			(name "/IN_5MV")
+			(class "Default")
+			(node
+				(ref "JP_IN")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_IN_LAB")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
 			(name "/IN_L")
 			(class "Default")
 			(node
@@ -4661,9 +4774,15 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "/IN_LAB")
 			(class "Default")
+			(node
+				(ref "JP_IN")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
 			(node
 				(ref "R_rf")
 				(pin "1")
@@ -4675,23 +4794,11 @@
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
-			(node
-				(ref "VR_vol")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/IN_MIX")
 			(class "Default")
-			(node
-				(ref "J_IN_LAB")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
 			(node
 				(ref "R_mixL")
 				(pin "2")
@@ -4710,7 +4817,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/IN_R")
 			(class "Default")
 			(node
@@ -4726,7 +4833,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/IN_RF")
 			(class "Default")
 			(node
@@ -4746,7 +4853,24 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
+			(name "/IN_VOL")
+			(class "Default")
+			(node
+				(ref "JP_IN")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "VR_vol")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
 			(name "/LED_A")
 			(class "Default")
 			(node
@@ -4762,7 +4886,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "24")
 			(name "/MID")
 			(class "Default")
 			(node
@@ -4793,7 +4917,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "25")
 			(name "/NX")
 			(class "Default")
 			(node
@@ -4826,7 +4950,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "26")
 			(name "/NY")
 			(class "Default")
 			(node
@@ -4854,7 +4978,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "27")
 			(name "/SPK")
 			(class "Default")
 			(node
@@ -4886,7 +5010,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "28")
 			(name "/VCC_PRE")
 			(class "Default")
 			(node
@@ -4916,7 +5040,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "29")
 			(name "/VCC_RAW")
 			(class "Default")
 			(node
@@ -4938,7 +5062,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "30")
 			(name "/ZOB")
 			(class "Default")
 			(node
@@ -4953,7 +5077,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "31")
 			(name "GND")
 			(class "Default")
 			(node
@@ -5086,7 +5210,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "32")
 			(name "VCC")
 			(class "Default")
 			(node
@@ -5150,7 +5274,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "33")
 			(name "unconnected-(J2-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -5161,7 +5285,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "34")
 			(name "unconnected-(J2-Pin_4-Pad4)")
 			(class "Default")
 			(node

@@ -1,6 +1,6 @@
 ﻿STT,Designator,Value,Qty,Footprint,Mô tả mua tại VN,LCSC Part #,MPN tham khảo,Trạng thái,Ghi chú lắp ráp
 1,"Q2_drv,Q2_buf",2N2222A,2,TO-92_Inline_Wide,Transistor NPN 2N2222A / PN2222A TO-92 (chân E-B-C),C896866,PN2222ABU,Mua thêm (Rev 3),Tầng driver Q2_drv + đệm EF Q2_buf (chân E-B-C)
-2,"JP_PWR,J_IN_LAB",PinHeader 1x02 2.54mm,2,PinHeader_1x02_P2.54mm_Vertical,"Hàng rào đực 1x2 2.54mm (JP_PWR nguồn lab 15-19V sau D_prot + J_IN_LAB ngõ vào 5mV)",C2883695,PM2.54-1x2PZZ,Mua thêm (Rev 3),JP_PWR pin1=VCC_RAW (qua D_prot) pin2=GND; J_IN_LAB pin1=IN_MIX pin2=GND
+2,"JP_PWR,J_IN_LAB",PinHeader 1x02 2.54mm,2,PinHeader_1x02_P2.54mm_Vertical,"Hàng rào đực 1x2 2.54mm (JP_PWR nguồn lab 15-19V trước D_prot trên net VCC_RAW + J_IN_LAB ngõ vào 5mV)",C2883695,PM2.54-1x2PZZ,Mua thêm (Rev 3),JP_PWR pin1=VCC_RAW (trước D_prot) pin2=GND; J_IN_LAB pin1=IN_5MV pin2=GND
 3,Re_buf,300 1W,1,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,Điện trở 300Ω 1W (cam-đen-nâu) tải emitter Q2_buf,,MF1W-300R,Mua thêm (Rev 3),"Bắt buộc 1W (Pdiss ~312mW DC / ~347mW RMS tại 19V, đạt derating <=50%)"
 4,"Rb1a,Rb1b",620,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 620Ω 1/4W (xanh dương-đỏ-nâu) phân áp bootstrap,,MFR-25FBF52-620R,Mua thêm (Rev 3),Đổi từ 330Ω (Rev 2) lên 620Ω cho nguồn 15-19V
 5,Rb2,1.3k,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 1.3kΩ 1/4W (nâu-cam-đỏ) phân áp cực B TIP42C,,MFR-25FBF52-1K3,Mua thêm (Rev 3),Đổi từ 680Ω (Rev 2) lên 1.3kΩ cho nguồn 15-19V
@@ -20,7 +20,7 @@
 19,C_dec2,100nF,1,C_Disc_D5.0mm_W2.5mm_P5.00mm,Tụ gốm 100nF (104) 50V chân 5mm lọc cao tần nguồn VCC_PRE,C5632426,178MU0002,Mua thêm (Rev 3),Bổ sung thêm 1 tụ 100nF ngoài C_dec và C_zob
 20,C_c1,10uF 50V,1,CP_Radial_D6.3mm_P2.50mm,Tụ hóa 10µF 50V Ø6.3mm chân 2.5mm liên lạc tầng 1->2,C106654,ERS1HM100D11OT,Mua thêm (Rev 3),Cực (+) quay về COL1 (+9.0V)
 21,C_fb,100uF 25V,1,CP_Radial_D6.3mm_P2.50mm,Tụ hóa 100µF 25V Ø6.3mm chân 2.5mm tụ tách DC hồi tiếp âm,C106667,ERS1EM101E11OT,Mua thêm (Rev 3),Cực (+) quay về E1 (+2.3V)
-22,C_c2,220uF 25V,1,CP_Radial_D8.0mm_P3.50mm,Tụ hóa 220µF 25V Ø8mm chân 3.5mm liên lạc tầng đệm->Class-AB,C106668,ERS1EM221F12OT,Mua thêm (Rev 3),Cực (+) quay về E_BUF
+22,C_c2,220uF 25V NP,1,CP_Radial_D8.0mm_P3.50mm,Tụ hóa không phân cực (NP) 220µF 25V Ø8mm chân 3.5mm liên lạc tầng đệm->Class-AB,,ECEA1EN221U,Mua thêm (Rev 3.1),Tụ hóa không phân cực (nối giữa E_BUF và NX)
 23,"C_dec1,Ce2",470uF 25V,2,CP_Radial_D8.0mm_P3.50mm,Tụ hóa 470µF 25V Ø8mm chân 3.5mm – C_dec1 lọc VCC_PRE + Ce2 thoát E Q2_drv,C106651,ERS1EM471F16OT,Mua thêm (Rev 3),Cực (+) về VCC_PRE (C_dec1) và E2B (Ce2)
 24,Cboot,100uF 50V,1,CP_Radial_D10_DualPitch_P3.5_P5.0,Tụ hóa 100µF 50V Ø8–10mm chân 3.5/5.0mm (tụ Bootstrap),C112510,ERS1HM101F12OT,Đã mua (giữ nguyên),"Cực (+) về BBOOT, cực (−) về MID"
 25,Ce1,470uF 25V,1,CP_Radial_D10_DualPitch_P3.5_P5.0,Tụ hóa 470µF 25V Ø8–10mm chân 3.5/5.0mm (tái sử dụng Ce Rev 2),C106651,ERS1EM471F16OT,Đã mua (giữ nguyên),Cực (+) về E1B; cực (−) về GND
@@ -29,7 +29,7 @@
 28,C_pwr,2200uF 50V,1,CP_Radial_D16.0mm_P7.50mm,Tụ hóa 2200µF 50V Ø16mm chân 7.5mm (lọc nguồn chính / Star GND),C383050,ERE1HM222L30OT,Đã mua (giữ nguyên),Cực (+) về VCC; cực (−) là điểm Star Ground
 29,Cin,10uF 50V,1,CP_Radial_D6.3mm_P2.50mm,Tụ hóa 10µF 50V Ø6.3mm chân 2.5mm (tụ vào),C106654,ERS1HM100D11OT,Đã mua (giữ nguyên),Cực (+) quay về BASE1; cực (−) về IN_RF
 30,Cout,1000uF 50V,1,CP_Radial_D13.0mm_P5.00mm,Tụ hóa 1000µF 50V Ø13mm chân 5.0mm (tụ xuất loa OTL),C88721,50PX1000MEFC12.5X25,Đã mua (giữ nguyên),Cực (+) về MID; cực (−) về SPK
-31,D_prot,1N5819 / 1N4007,1,D_DO-41_SOD81_P10.16mm_Horizontal,Diode chống cắm ngược nguồn cho cả J1 (DC5525) và JP_PWR (Lab PSU),C402218,1N5819,Đã mua (giữ nguyên),Vạch K quay về VCC (bảo vệ cả DC5525 và JP_PWR)
+31,D_prot,1N5819,1,D_DO-41_SOD81_P10.16mm_Horizontal,Diode Schottky 1N5819 1A 40V (DO-41) chống cắm ngược nguồn cho cả J1 (DC5525) và JP_PWR (Lab PSU),C402218,1N5819,Đã mua (giữ nguyên),Vạch K quay về VCC (bảo vệ cả DC5525 và JP_PWR)
 32,"D1,D2",1N4148,2,D_DO-35_SOD27_P7.62mm_Horizontal,Diode tín hiệu 1N4148 bù nhiệt Class-AB,C402212,1N4148,Đã mua (giữ nguyên),Áp sát tản nhiệt Q3_out/Q4_out để bù nhiệt
 33,LED_PWR,RED 3mm,1,LED_D3.0mm,LED đỏ 3mm báo nguồn,C779429,TZ-L2-03YYBR2RDJ30-003,Đã mua (giữ nguyên),Chân ngắn (K) về GND
 34,J1,DC5525 5.5x2.5mm,1,BarrelJack_DC005_5.5x2.1mm,Jack nguồn DC-005 / DC5525 5.5x2.5mm (adapter laptop 19V),C7507454,DC005-2.5,Đã mua (giữ nguyên),
@@ -43,9 +43,10 @@
 42,"Re3,Re4",0.47 5W,2,R_Cement_5W_Horizontal_P30.48mm,Trở sứ trắng 0.47Ω 5W 2 chân nằm ngang,,SQP5W-0R47J,Đã mua (giữ nguyên),
 43,TB1,KF301-2P,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Domino/cầu đấu KF301-2P bước 5.08mm (dây loa 8 Ohm),C474881,KF301-5.0-2P,Đã mua (giữ nguyên),
 44,VR1,1k 3296W/Y,1,Potentiometer_3296W_3296Y_Universal,Biến trở tinh chỉnh 3296W/Y 1kΩ đa vòng chỉnh dòng tĩnh Iq,C118949,3296W-1-102,Đã mua (giữ nguyên),Vặn CCW hết cỡ (~0-2Ω) trước khi cấp nguồn
-45,VR_vol,B10K WH148,1,Potentiometer_WH148_Horizontal,Chiết áp âm lượng WH148 B10K 3 chân trục 15mm,,WH148-B10K-15MM,Đã mua (giữ nguyên),Khi đo lab 5mV_rms qua J_IN_LAB vặn volume hết cỡ (max)
+45,VR_vol,B10K WH148,1,Potentiometer_WH148_Horizontal,Chiết áp âm lượng WH148 B10K 3 chân trục 15mm,,WH148-B10K-15MM,Đã mua (giữ nguyên),Cắm shunt JP_IN vị trí 1-2 khi dùng nhạc; gạt sang 2-3 khi đo lab qua J_IN_LAB
 46,"H1,H2,H3,H4",MountingHole_3.2mm_M3,4,MountingHole_3.2mm_M3,Lỗ bắt vít M3 4 góc board,,,Không cần mua,Lỗ không mạ Ø3.2mm
 47,"TP1,TP2,TP3,TP4,TP5,TP6,TP7","TP_VCC..TP_OUT",7,TestPoint_THTPad_D2.0mm_Drill1.0mm,7 điểm đo kiểm (VCC/GND/IN/COL1/NX/MID/SPK),,,Không cần mua,Hàn chân rào đực hoặc vòng dây để kẹp que đo
-48,--,,2,,Tản nhiệt nhôm TO-220 (~25x15mm) cho Q3_out và Q4_out,,,Đã mua (giữ nguyên),2 miếng RIÊNG biệt không chạm nhau
-49,--,,1,,Adapter laptop 19V DC >=1A jack DC5525 hoặc nguồn Lab PSU 15-19V,,,Phụ kiện,Cắm J1 (DC5525) hoặc JP_PWR (Lab PSU 15-19V sau D_prot)
-50,--,,1,,Loa 8Ω >=2W,,,Phụ kiện,Không dùng loa dưới 4Ω
+48,JP_IN,1-2:MUSIC / 2-3:LAB,1,PinHeader_1x03_P2.54mm_Vertical,PinHeader 1x03 2.54mm + 1 jumper shunt chọn ngõ vào nhạc / lab,C2883696,PM2.54-1x3PZZ,Mua thêm (Rev 3.1),Chân 1=IN_VOL; Chân 2=IN_LAB; Chân 3=IN_5MV (shunt 1-2:MUSIC / 2-3:LAB)
+49,--,,2,,Tản nhiệt nhôm TO-220 (~25x15mm) cho Q3_out và Q4_out,,,Đã mua (giữ nguyên),2 miếng RIÊNG biệt không chạm nhau
+50,--,,1,,Adapter laptop 19V DC >=1A jack DC5525 hoặc nguồn Lab PSU 15-19V,,,Phụ kiện,Cắm J1 (DC5525) hoặc JP_PWR (Lab PSU 15-19V trước D_prot trên net VCC_RAW)
+51,--,,1,,Loa 8Ω >=2W,,,Phụ kiện,Không dùng loa dưới 4Ω

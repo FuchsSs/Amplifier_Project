@@ -1,9 +1,26 @@
 # PROGRESS
 
-> Cập nhật lần cuối: 2026-12-08 12:36 (nhánh `rev3-topic1`)
+> Cập nhật lần cuối: 2026-12-08 13:15 (nhánh `rev3-topic1` — **Rev 3.1 Audit & Fixes Complete**)
+
+## Tóm tắt chuyển giao Rev 3.1 (5 mục chuẩn)
+- **Intent (Mục tiêu):** Hoàn thiện toàn bộ bản thiết kế **Rev 3.1 — Đề tài 1** (`1W / 8Ω / Vin = 5 mV_rms / VCC = 19V DC` & nguồn lab `15–19V DC`), khắc phục triệt để 8 vấn đề phần cứng, nhiệt, trở kháng vào và tài liệu phát hiện trong đợt rà soát thực tế trước khi đặt PCB & dọn sạch kho Git sẵn sàng push lên remote.
+- **Files Modified (Các file đã sửa / thêm ở Rev 3.1):**
+  - KiCad & Gia công: `PCB_KiCad/amp_classab_otl.kicad_sch`, `PCB_KiCad/amp_classab_otl.kicad_pcb`, `PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv`, `PCB_KiCad/fab/gerbers/*`, `PCB_KiCad/fab/amp_classab_otl_gerbers.zip`, `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf`, `PCB_KiCad/fab/amp_classab_otl_cpl.csv`, `PCB_KiCad/analysis/*`.
+  - Tài liệu & Ghi chú kiểm toán: [docs/logs/2026-12-08-rev3.1-audit-and-fixes.md](docs/logs/2026-12-08-rev3.1-audit-and-fixes.md), [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md), [docs/TINH_TOAN_TAY_V3.md](docs/TINH_TOAN_TAY_V3.md), [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md), [README.md](README.md), [PROGRESS.md](PROGRESS.md).
+- **Decisions Made (Các quyết định chốt tại Rev 3.1):**
+  1. Dời lại cụm công suất trên PCB (`110 × 75 mm`): giải phóng **`15.24 mm`** trống sau lưng cả `Q3_out` và `Q4_out` (`44.52 mm` cách nhau), kéo `D1/D2` vào sát sò (**`4.00 mm`** tâm-tâm).
+  2. Thêm jumper 3 chân **`JP_IN`** (`1-2: MUSIC`, `2-3: LAB 5mV`) để tách `VR_vol (B10K)` khỏi `J_IN_LAB` khi đo lab, giữ nguyên **`Zin = 19.08 kΩ`**.
+  3. Chốt **`D_prot = 1N5819`** (`DO-41`, `Vf ≈ 0.35 V`) và **`C_c2 = 220 µF 25V NP`** (không phân cực) — đảm bảo nguồn lab `15.0 V` sau diode (`14.65 V`) vẫn đạt **`Pout = 1.014 W >= 1.0 W`**.
+  4. Đồng bộ tài liệu sửa nhầm lẫn `J1`/`J2`, `JP_PWR` (*trước `D_prot`*), `Re3/Re4` (`5W`) và giải thích ô `J6: Av=280` trong Excel đề bài (`Av >= 565.7` mới đạt `1W / 5mVrms`).
+- **Current State (Trạng thái hiện tại):**
+  - Mô phỏng SPICE: `9/9 PASS` (`19V` & `15V`), `23/23` góc PASS, tính tay Floyd lệch `<= 6.45%` (`19V`) / `<= 9.18%` (`15V`).
+  - KiCad 10 Rev 3.1: **`ERC = 0`**, **`DRC = 0` / `0` pad hở**, **`0` lệch netlist SCH↔PCB (`68/68` linh kiện)**, BOM khớp **`68/68`** (`51` dòng, `72` chiếc gồm `68` linh kiện + `4` phụ kiện), `6/6` custom footprint PASS, Gerber ZIP mới nhất.
+- **Next Steps (Bước tiếp theo):**
+  - Người dùng xác nhận xử lý 2 file/thư mục chưa track (`0.-Projects-ĐTTT.xlsx`, `BTL/`) và xác nhận merge `rev3-topic1` → `main` & push GitHub.
+  - In PDF 1:1 ướm linh kiện, gửi đặt mạch `fab/amp_classab_otl_gerbers.zip`, mua phần còn thiếu theo `BOM_MUA_LINH_KIEN_VN.csv`, hàn và điền cột `Đo thực tế` trong `docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md`.
 
 ## Mục tiêu
-- **Rev 3 — Đề tài 1:** Thiết kế, kiểm chứng mô phỏng (`libngspice.so.0`), tính tay đối chiếu theo sách Floyd và hoàn thiện bộ file gia công PCB 2 lớp trên **KiCad 10** (`110 × 75 mm`) cho mạch khuếch đại âm thanh Class-AB OTL đạt **`Pout >= 1.0 W` / tải `8Ω` tại `Vin = 5 mV_rms` (`1 kHz`)**, nguồn **`19V DC`** (adapter laptop `DC5525` + PSU phòng lab `15V–19V` qua `JP_PWR` sau `D_prot`), cấu trúc **PA1 2 tầng CE `2N2222A` + đệm EF `Q2_buf` + hồi tiếp âm AC toàn cục + tầng công suất Class-AB `TIP41C/TIP42C`**, hỗ trợ cả ngõ đo **`J_IN_LAB`** và ngõ nghe nhạc **`J1` (3.5mm)**.
+- **Rev 3.1 — Đề tài 1:** Thiết kế, kiểm chứng mô phỏng (`libngspice.so.0`), tính tay đối chiếu theo sách Floyd và hoàn thiện bộ file gia công PCB 2 lớp trên **KiCad 10** (`110 × 75 mm`) cho mạch khuếch đại âm thanh Class-AB OTL đạt **`Pout >= 1.0 W` / tải `8Ω` tại `Vin = 5 mV_rms` (`1 kHz`)**, nguồn **`19V DC`** (adapter laptop `DC5525` + PSU phòng lab `15V–19V` qua `JP_PWR` trước `D_prot = 1N5819`), cấu trúc **PA1 2 tầng CE `2N2222A` + đệm EF `Q2_buf` + hồi tiếp âm AC toàn cục + tầng công suất Class-AB `TIP41C/TIP42C`**, hỗ trợ cả ngõ đo **`J_IN_LAB`** (`JP_IN` `2-3`) và ngõ nghe nhạc **`J2` (`3.5mm`, `JP_IN` `1-2`)**.
 
 ## Đã hoàn thành (Rev 3 — Đề tài 1, nhánh `rev3-topic1`)
 - [x] **Kế hoạch thiết kế Rev 3 (`Task 0`):** [docs/plans/2026-12-08-rev3-topic1-19v.md](docs/plans/2026-12-08-rev3-topic1-19v.md).
@@ -51,19 +68,18 @@
   - `analyze_gerbers.py` (`analysis/gerbers.json`): **0 lỗi**, `complete=True`, không thiếu lớp, có cả PTH & NPTH; 2 cảnh báo `GR-002` là báo nhầm (biên đồng F.Cu nằm trong Edge.Cuts cùng gốc toạ độ, không lệch lớp).
 - [x] **Hướng dẫn hàn & đo kiểm tiếng Việt:** `PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md` (in thử 1:1, thông số đặt mạch, thứ tự hàn thấp → cao, cực tính `Cin`, `D_prot` vs `JP_PWR`, chân `Q1` E-B-C, tản nhiệt rời `Q2`/`Q3`, kiểm tra nguội, bảng điện áp 7 điểm TP, chỉnh Iq qua `Re3`, chọn `J_CE`, bắt bệnh).
 
-- [x] **Thiết kế & Kiểm toán PCB KiCad 10 Rev 3 (`Task 4`, commit `f9570d9`):**
-  - Sơ đồ & PCB (`110.0 × 75.0 mm`, 2 lớp, `306` đường mạch, `6` via, GND zone 2 mặt): khớp 1:1 với `amp_classAB_v3_topic1.cir` (**67/67** linh kiện khớp nhau giữa Schematic, PCB và BOM).
-  - Kiểm tra độc lập: `kicad-cli sch erc --exit-code-violations` **0 vi phạm**, `kicad-cli pcb drc --exit-code-violations` **0 vi phạm / 0 pad hở**, `verify_footprints.py` **6/6 PASS**, `analyze_gerbers.py` **0 lỗi**.
-  - `JP_PWR` (lab PSU 15–19V) và `J1` (`DC5525` 19V) đều nằm sau `D_prot`; `R_LED = 2.7 kΩ` (`107 mW = 42.8% <= 50%`); `J_IN_LAB` nối thẳng `IN_MIX` (chân 3 `VR_vol`, bỏ qua `R_mixL/R_mixR`).
-  - BOM [PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv): **67 linh kiện** (`29 Mua thêm (Rev 3)`, `27 Đã mua (giữ nguyên)`, `11 Không cần mua` gồm `H1..H4`, `TP1..TP7`). Đã xuất lại Gerber ZIP, bản in 1:1 PDF, CPL CSV.
+- [x] **Thiết kế & Kiểm toán PCB KiCad 10 Rev 3.1 (nhánh `rev3-topic1`):**
+  - Sơ đồ & PCB (`110.0 × 75.0 mm`, 2 lớp, GND zone `B.Cu`): bổ sung `JP_IN` tách `VR_vol` khi đo lab, chừa **`15.24 mm`** khoảng trống tản nhiệt sau `Q3_out` / `Q4_out` (`44.52 mm` cách nhau), `D1/D2` cách sò **`4.00 mm`**, chốt `D_prot = 1N5819` và `C_c2 = 220 µF 25V NP`.
+  - Kiểm tra độc lập: `kicad-cli sch erc --exit-code-violations` **0 vi phạm**, `kicad-cli pcb drc --exit-code-violations` **0 vi phạm / 0 pad hở**, **`0` sai lệch chân-net SCH↔PCB (`68/68` linh kiện)**, `verify_footprints.py` **6/6 PASS**.
+  - BOM [PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv): **`51` dòng (`68` linh kiện + `4` phụ kiện = `72` chiếc)**, đã đồng bộ cột `Ghi chú` (`JP_PWR` trước `D_prot`), xuất lại Gerber ZIP, bản in 1:1 PDF, CPL CSV.
 
 ## Đang làm dở
-- (Không còn) — toàn bộ mô phỏng SPICE, tính tay Floyd, biểu đồ, tài liệu báo cáo và file gia công PCB Rev 3 đã hoàn tất và kiểm toán xong.
+- (Không còn) — toàn bộ mô phỏng SPICE, sửa lỗi Rev 3.1 trên KiCad, tính tay Floyd, tài liệu báo cáo/audit và file gia công đã hoàn tất và kiểm toán xong.
 
 ## Việc tiếp theo
-- [ ] In `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf` A4 ở **100%**, đo khung = `110 × 75 mm`, ướm thử linh kiện mới (`Re_buf 1W`, `J_IN_LAB`, `JP_PWR`, `C_dec1`, `Ce1`, `Ce2`, `C_c2`).
-- [ ] Upload `fab/amp_classab_otl_gerbers.zip` (2 lớp, FR-4 1.6mm, 1oz, HASL) và mua **29 linh kiện** nhóm **`Mua thêm (Rev 3)`** theo `fab/BOM_MUA_LINH_KIEN_VN.csv`.
-- [ ] Nhận bo → hàn & đo theo `PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md`, ghi kết quả vào cột `Đo thực tế` của `docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md`.
+- [ ] In `PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf` A4 ở **100%**, đo khung = `110 × 75 mm`, ướm thử tản nhiệt `Q3_out`/`Q4_out` và các linh kiện mới (`JP_IN`, `Re_buf 1W`, `C_c2 NP`, `J_IN_LAB`, `JP_PWR`).
+- [ ] Upload `fab/amp_classab_otl_gerbers.zip` (2 lớp, FR-4 1.6mm, 1oz, HASL) và mua đủ linh kiện nhóm `Mua thêm (Rev 3)` / `Mua thêm (Rev 3.1)` theo `fab/BOM_MUA_LINH_KIEN_VN.csv`.
+- [ ] Nhận bo → hàn & đo theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md), ghi kết quả vào cột `Đo thực tế` của [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md).
 
 ## Quyết định quan trọng & Lỗi đã gặp
 - **Ngõ vào âm thanh:** Dùng dây AUX 2 đầu đực `3.5mm` trực tiếp từ máy tính vào `J2 (3F07)` (không dùng cổng Type-C trực tiếp vì không có chip USB DAC). Trộn Stereo → Mono qua `R_mixL = R_mixR = 1kΩ`.
