@@ -207,8 +207,8 @@ def main():
             pdiss_ok = False
     print(f"    Max resistor Pdiss ratio: {max_ratio*100:.1f}% at {worst_r}")
 
-    # 2. Transient + Fourier @ 1kHz
-    out_tran = run_cmds(cir, [f"set temp={args.temp}", "tran 20u 50m 35m 20u", "fourier 1k v(spk)"])
+    # 2. Transient + Fourier @ 1kHz (settled 180-200ms steady state)
+    out_tran = run_cmds(cir, [f"set temp={args.temp}", "tran 20u 200m 180m 20u", "fourier 1k v(spk)"])
     vpk_fund, thd = parse_fourier(out_tran)
     vout_rms = vpk_fund / math.sqrt(2.0)
     pout_w = (vout_rms ** 2) / 8.0

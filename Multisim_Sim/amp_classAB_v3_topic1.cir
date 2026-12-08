@@ -45,14 +45,14 @@ C_m COL2 BASE2 68p
 
 * Emitter-follower driver buffer (isolates COL2 from Class-AB load, lowers Zout & THD)
 Q2_buf VCC COL2 E_BUF Q2N2222
-Re_buf E_BUF 0 330
+Re_buf E_BUF 0 300
 
 * --- COUPLING 2 -> CLASS-AB ---
 C_c2 E_BUF NX 220u
 
 * --- 5. CLASS-AB BIAS + BOOTSTRAP + OUTPUT STAGE (TIP41C / TIP42C) ---
-Rb1a VCC BBOOT 680
-Rb1b BBOOT BN 680
+Rb1a VCC BBOOT 620
+Rb1b BBOOT BN 620
 Cboot MID BBOOT 100u
 D1 BN NX D1N4148
 RVR1 NX NY {RVR1}
