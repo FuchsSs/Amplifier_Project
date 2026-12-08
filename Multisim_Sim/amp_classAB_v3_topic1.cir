@@ -1,0 +1,87 @@
+* Rev 3 Topic 1 Audio Power Amplifier (PA1: 2-Stage CE + EF Driver Buffer + Bootstrapped Class-AB OTL + Global NFB)
+* Target: 1W / 8 Ohm, Vin = 5 mV_rms (1 kHz), VCC = 19V nominal (15V..19V lab PSU)
+* Rated resistor power: 0.25W default; Re_buf = 0.5W, Re3/Re4 = 1.0W
+
+.param VCC=19 VIN_RMS=5m RPSU=0 BF1=255.9 RVR1=2
+
+* --- 1. POWER SUPPLY & PREAMP DECOUPLING ---
+V1 VCC_RAW 0 DC {VCC}
+VITOT VCC_RAW VCC_R DC 0
+R_psu VCC_R VCC {RPSU + 1u}
+C_pwr VCC 0 2200u
+C_dec VCC 0 100n
+
+R_dec VCC VCC_PRE 1k
+C_dec1 VCC_PRE 0 470u
+C_dec2 VCC_PRE 0 100n
+
+* --- 2. LAB DIRECT INPUT & RF LPF ---
+VGEN IN_LAB 0 DC 0 SIN(0 {VIN_RMS*sqrt(2)} 1k) AC 1
+R_rf IN_LAB IN_RF 1k
+C_rf IN_RF 0 330p
+Cin IN_RF BASE1 10u
+
+* --- 3. STAGE 1: PREAMPLIFIER (2N2222A, Ic1 ~ 1.3mA, local emitter degeneration + NFB return) ---
+R11 VCC_PRE BASE1 150k
+R12 BASE1 0 33k
+Q1_pre COL1 BASE1 E1 Q2N2222_ST1
+Rc1 VCC_PRE COL1 6.8k
+Re1_unb E1 E1B 15
+Re1_byp E1B 0 1.8k
+Ce1 E1B 0 470u
+
+* --- COUPLING 1 -> 2 ---
+C_c1 COL1 BASE2 10u
+
+* --- 4. STAGE 2: VOLTAGE AMPLIFIER / DRIVER (2N2222A + Miller cap + EF buffer Q2_buf) ---
+R21 VCC BASE2 47k
+R22 BASE2 0 10k
+Q2_drv COL2 BASE2 E2 Q2N2222
+Rc2 VCC COL2 2.7k
+Re2_unb E2 E2B 10
+Re2_byp E2B 0 820
+Ce2 E2B 0 470u
+C_m COL2 BASE2 68p
+
+* Emitter-follower driver buffer (isolates COL2 from Class-AB load, lowers Zout & THD)
+Q2_buf VCC COL2 E_BUF Q2N2222
+Re_buf E_BUF 0 270
+
+* --- COUPLING 2 -> CLASS-AB ---
+C_c2 E_BUF NX 220u
+
+* --- 5. CLASS-AB BIAS + BOOTSTRAP + OUTPUT STAGE (TIP41C / TIP42C) ---
+Rb1a VCC BBOOT 680
+Rb1b BBOOT BN 680
+Cboot MID BBOOT 100u
+D1 BN NX D1N4148
+RVR1 NX NY {RVR1}
+R_vr_lim NX NY 10
+D2 NY BP D1N4148
+C_bias BN BP 47u
+Rb2 BP 0 1.3k
+
+VIQ VCC COL_OUT DC 0
+Q3_out COL_OUT BN EN TIP41C
+Re3 EN MID 0.47
+Re4 MID EP 0.47
+Q4_out 0 BP EP TIP42C
+
+* --- 6. OTL OUTPUT, ZOBEL, GLOBAL NFB & 8 OHM LOAD ---
+Cout MID SPK 1000u
+R_zob SPK ZOB 10
+C_zob ZOB 0 100n
+RL SPK 0 8
+
+* Global NFB from SPK to E1 (AC-coupled via C_fb so DC bias of Q1 is undisturbed)
+R_fb SPK FB_N 11k
+C_fb FB_N E1 100u
+
+* --- SPICE MODELS ---
+.model Q2N2222_ST1 NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf={BF1} Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model Q2N2222 NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model TIP41C NPN(Is=460.2f Xti=3 Eg=1.11 Vaf=100 Bf=76.83 Ne=2.0 Ise=46.88p Ikf=3.666 Xtb=1.5 Br=16.56 Nc=2 Rc=91.53m Cjc=189.4p Mjc=.3333 Vjc=.75 Fc=.5 Cje=310p Mje=.3333 Vjc=.75 Tr=123.2n Tf=29.93n Rb=.1)
+.model TIP42C PNP(Is=66.19f Xti=3 Eg=1.11 Vaf=100 Bf=137.6 Ne=1.467 Ise=846.1f Ikf=1.207 Xtb=1.5 Br=4.333 Nc=2 Rc=88.33m Cjc=310p Mjc=.3333 Vjc=.75 Fc=.5 Cje=310p Mje=.3333 Vjc=.75 Tr=1.074u Tf=36.49n Rb=.1)
+.model D1N4148 D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n)
+
+.end
