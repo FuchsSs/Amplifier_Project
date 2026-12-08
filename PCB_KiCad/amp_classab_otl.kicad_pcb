@@ -3911,7 +3911,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
-			(at -2.5 -0.2 0)
+			(at -2.9 0 0)
 			(layer "F.SilkS")
 			(uuid "51c5fffc-c5e2-4ec2-b57a-435e74d1fb64")
 			(effects
@@ -6269,7 +6269,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_zob"
-			(at 12.7 3 0)
+			(at 5.08 3 90)
 			(layer "F.SilkS")
 			(uuid "b60cb1d1-c683-4cfd-b64b-cbba28c1da7c")
 			(effects
@@ -9011,7 +9011,7 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q1_pre"
-			(at -2.3 -2.3 0)
+			(at -4.9 1 0)
 			(layer "F.SilkS")
 			(uuid "8411ebd5-ac23-4c1f-b947-a1303f12b276")
 			(effects
@@ -9581,7 +9581,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=7.50mm, diameter=16mm, height=25mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 7.50mm diameter 16mm height 25mm Electrolytic Capacitor")
 		(property "Reference" "C_pwr"
-			(at 3.75 -9.25 270)
+			(at 12.4 -7 0)
 			(layer "F.SilkS")
 			(uuid "6c0b8cdd-a3b0-41f9-b02c-a08bf0825189")
 			(effects
@@ -12769,7 +12769,7 @@
 		(descr "THT pad as test Point, diameter 2.0mm, hole diameter 1.0mm")
 		(tags "test point THT pad")
 		(property "Reference" "TP3"
-			(at 0 -2.7 0)
+			(at 0 -2.9 0)
 			(layer "F.SilkS")
 			(uuid "01e5d7b3-928f-48ef-a792-8911c95ad73d")
 			(effects
@@ -13248,7 +13248,7 @@
 		(descr "Polarized radial electrolytic capacitor dual-pitch footprint fitting D8mm (P3.5mm) and D10mm (P5.0mm-6.0mm), Pin 1(+) at (0,0), Pin 2(-) at (3.5,0) and (6.0,0)")
 		(tags "CP Radial Capacitor DualPitch P3.5 P5.0 D8 D10")
 		(property "Reference" "Cboot"
-			(at 3 -6.7 0)
+			(at 3.75 -6.4 0)
 			(layer "F.SilkS")
 			(uuid "85efbd87-14e5-403d-9d7b-7dabe73c3108")
 			(effects
@@ -16572,7 +16572,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R_rf"
-			(at 5.08 2.6 270)
+			(at 6 2.6 270)
 			(layer "F.SilkS")
 			(uuid "8be3ccb7-619c-4477-9e97-bfba237b24d7")
 			(effects
@@ -23314,7 +23314,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=2.50mm, diameter=6.3mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.50mm diameter 6.3mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C_bias"
-			(at -0.4 5.5 0)
+			(at 1.6 5.5 0)
 			(layer "F.SilkS")
 			(uuid "95732035-7036-4c18-a081-aaa47ad18a06")
 			(effects
@@ -25580,7 +25580,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=5.00mm, diameter=10mm, height=16mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 5.00mm diameter 10mm height 16mm Electrolytic Capacitor")
 		(property "Reference" "C_c2"
-			(at 2.5 -7.5 0)
+			(at 2.95 -8.8 0)
 			(layer "F.SilkS")
 			(uuid "c34b17d8-c03a-4381-b9d7-001b8f61ca97")
 			(effects
