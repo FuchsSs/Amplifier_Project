@@ -260,13 +260,13 @@
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
-      "bom_rev": "Rev 2",
+      "bom_rev": "Rev 3.1",
       "dist": "",
       "distpn": "",
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "2.0"
+      "sch_revision": "3.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -401,10 +401,10 @@
     },
     "net_colors": {},
     "netclass_assignments": {
-      "+12V": [
+      "VCC": [
         "Power"
       ],
-      "/+12V_RAW": [
+      "/VCC_RAW": [
         "Power"
       ],
       "/MID": [
@@ -416,7 +416,7 @@
       "/EP": [
         "Speaker"
       ],
-      "/SPK_OUT": [
+      "/SPK": [
         "Speaker"
       ]
     },

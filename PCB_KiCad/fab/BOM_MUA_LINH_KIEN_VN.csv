@@ -1,5 +1,5 @@
 ﻿STT,Designator,Value,Qty,Footprint,Mô tả mua tại VN,LCSC Part #,MPN tham khảo,Trạng thái,Ghi chú lắp ráp
-1,"Q2_drv,Q2_buf",2N2222A,2,TO-92_Inline_Wide,Transistor NPN 2N2222A / PN2222A TO-92 (chân E-B-C),C896866,PN2222ABU,Mua thêm (Rev 3),Tầng driver Q2_drv + đệm EF Q2_buf (chân E-B-C)
+1,"Q2_drv,Q2_buf",2N2222A,2,TO-92_Inline_Wide,Transistor NPN 2N2222A / PN2222A TO-92 (chân E-B-C),C896866,PN2222ABU,Mua thêm (Rev 3),"Tầng driver Q2_drv + đệm EF Q2_buf (chân E-B-C); không thay Q2_buf bằng C1815/BC547 (Pdiss ~301mW, nóng 65-75°C)"
 2,"JP_PWR,J_IN_LAB",PinHeader 1x02 2.54mm,2,PinHeader_1x02_P2.54mm_Vertical,"Hàng rào đực 1x2 2.54mm (JP_PWR nguồn lab 15-19V trước D_prot trên net VCC_RAW + J_IN_LAB ngõ vào 5mV)",C2883695,PM2.54-1x2PZZ,Mua thêm (Rev 3),JP_PWR pin1=VCC_RAW (trước D_prot) pin2=GND; J_IN_LAB pin1=IN_5MV pin2=GND
 3,Re_buf,300 1W,1,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,Điện trở 300Ω 1W (cam-đen-nâu) tải emitter Q2_buf,,MF1W-300R,Mua thêm (Rev 3),"Bắt buộc 1W (Pdiss ~312mW DC / ~347mW RMS tại 19V, đạt derating <=50%)"
 4,"Rb1a,Rb1b",620,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 620Ω 1/4W (xanh dương-đỏ-nâu) phân áp bootstrap,,MFR-25FBF52-620R,Mua thêm (Rev 3),Đổi từ 330Ω (Rev 2) lên 620Ω cho nguồn 15-19V
@@ -42,7 +42,7 @@
 41,"R_vr_lim,R_zob",10,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,Điện trở 10Ω 1/4W – R_vr_lim bảo vệ VR1 + R_zob mạch Zobel,,MFR-25FBF52-10R,Đã mua (giữ nguyên),
 42,"Re3,Re4",0.47 5W,2,R_Cement_5W_Horizontal_P30.48mm,Trở sứ trắng 0.47Ω 5W 2 chân nằm ngang,,SQP5W-0R47J,Đã mua (giữ nguyên),
 43,TB1,KF301-2P,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Domino/cầu đấu KF301-2P bước 5.08mm (dây loa 8 Ohm),C474881,KF301-5.0-2P,Đã mua (giữ nguyên),
-44,VR1,1k 3296W/Y,1,Potentiometer_3296W_3296Y_Universal,Biến trở tinh chỉnh 3296W/Y 1kΩ đa vòng chỉnh dòng tĩnh Iq,C118949,3296W-1-102,Đã mua (giữ nguyên),Vặn CCW hết cỡ (~0-2Ω) trước khi cấp nguồn
+44,VR1,1k 3296W/Y,1,Potentiometer_3296W_3296Y_Universal,Biến trở tinh chỉnh 3296W/Y 1kΩ đa vòng chỉnh dòng tĩnh Iq,C118949,3296W-1-102,Đã mua (giữ nguyên),"Vặn CCW hết cỡ (~0-2Ω) trước khi cấp nguồn; có thể thay 50Ω hoặc 100Ω (cùng vỏ 3296W/Y, giữ R_vr_lim=10Ω) để chỉnh Iq mượt hơn"
 45,VR_vol,B10K WH148,1,Potentiometer_WH148_Horizontal,Chiết áp âm lượng WH148 B10K 3 chân trục 15mm,,WH148-B10K-15MM,Đã mua (giữ nguyên),Cắm shunt JP_IN vị trí 1-2 khi dùng nhạc; gạt sang 2-3 khi đo lab qua J_IN_LAB
 46,"H1,H2,H3,H4",MountingHole_3.2mm_M3,4,MountingHole_3.2mm_M3,Lỗ bắt vít M3 4 góc board,,,Không cần mua,Lỗ không mạ Ø3.2mm
 47,"TP1,TP2,TP3,TP4,TP5,TP6,TP7","TP_VCC..TP_OUT",7,TestPoint_THTPad_D2.0mm_Drill1.0mm,7 điểm đo kiểm (VCC/GND/IN/COL1/NX/MID/SPK),,,Không cần mua,Hàn chân rào đực hoặc vòng dây để kẹp que đo

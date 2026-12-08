@@ -81,4 +81,4 @@
 - **Nội trở nguồn $R_{\text{PSU}} \in \{0, 0.5\,\Omega\}$:** Biên độ dao động dưới `20 Hz` trên `MID/VCC_PRE/SPK <= 4.03 mV`; peaking cao tần tới `10 MHz` đạt `<= 0.006 dB` (không tự kích, không motorboating).
 - **Ổn định nhiệt (`27°C -> 65°C`):** Tỉ lệ $I_q(65^\circ\text{C}) / I_q(27^\circ\text{C}) = 1.03\times$ ở cả `19V` và `15V`; `V(MID)` dịch chuyển `<= 13 mV`.
 - **An toàn hở biến trở (`RVR1 = 1000 Ω`):** `R_vr_lim = 10 Ω` khóa trần $I_q \le 49.30\,\text{mA}$ (`19V, 65°C`), công suất tĩnh sò `<= 0.477 W`.
-- **Công suất điện trở:** Lớn nhất là `Re_buf = 300 Ω (1 W)` đạt `346.8 mW = 34.7% <= 50%`; toàn bộ điện trở `0.25 W` còn lại `<= 27.0%`.
+- **Công suất điện trở:** Lớn nhất là `Re_buf = 300 Ω (1 W)` đạt `346.8 mW = 34.7% <= 50%`; toàn bộ điện trở `0.25 W` còn lại `<= 27.0%` *(trong lõi khuếch đại; `R_LED = 42.8% <= 50%`)*.

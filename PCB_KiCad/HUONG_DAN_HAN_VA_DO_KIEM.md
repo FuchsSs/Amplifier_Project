@@ -38,7 +38,7 @@ Upload `fab/amp_classab_otl_gerbers.zip` lên JLCPCB hoặc xưởng mạch tron
   - `R11` = `150 kΩ`, `R12` = `33 kΩ`, `Rc1` = `6.8 kΩ`, `Re1_unb` = `15 Ω`, `Re1_byp` = `1.8 kΩ`, `Ce1` = `470 µF`, `C_c1` = `10 µF`.
 - **Tầng 2 khuếch đại áp (`Q2_drv`, 2N2222A) + Đệm Emitter (`Q2_buf`, 2N2222A):**
   - `R21` = `47 kΩ`, `R22` = `10 kΩ`, `Rc2` = `2.7 kΩ`, `Re2_unb` = `10 Ω`, `Re2_byp` = `820 Ω`, `Ce2` = `470 µF`, tụ bù Miller `C_m` = `68 pF` (nối giữa C và B của `Q2_drv`).
-  - `Q2_buf` (`2N2222A`), **`Re_buf` = `300 Ω / 1W`** (bắt buộc loại `1W` vì $P_{RMS} = 346.8\,\text{mW} = 34.7\%$ của $1\,\text{W}$, không dùng loại 1/4W hay 0.5W), tụ liên lạc **`C_c2` = `220 µF 25V` không phân cực (NP/BP)** *(tránh đảo cực DC `~±2V` khi điện trở sai số `±5%`)*.
+  - `Q2_buf` (`2N2222A`, $P_{D,\max} = 625\,\text{mW}$ — **tuyệt đối không thay bằng BJT công suất thấp hơn như `C1815` (400 mW) hay `BC547` (500 mW)** vì `Q2_buf` tiêu tán tĩnh `~301 mW`, vỏ nóng `65–75°C`), **`Re_buf` = `300 Ω / 1W`** (bắt buộc loại `1W` vì $P_{RMS} = 346.8\,\text{mW} = 34.7\%$ của $1\,\text{W}$, không dùng loại 1/4W hay 0.5W), tụ liên lạc **`C_c2` = `220 µF 25V` không phân cực (NP/BP)** *(tránh đảo cực DC `~±2V` khi điện trở sai số `±5%`)*.
 - **Tầng công suất Class-AB & Hồi tiếp âm toàn cục (NFB):**
   - Cập nhật phân cực: `Rb1a` = `620 Ω`, `Rb1b` = `620 Ω`, `Rb2` = `1.3 kΩ`, `C_bias` = `47 µF` (nối giữa `BN` và `BP`), `R_vr_lim` = `10 Ω` (1/4W song song `VR1`).
   - Nhánh hồi tiếp âm AC (`SPK -> E1`): `R_fb` = `11 kΩ`, `C_fb` = `100 µF`.
@@ -51,7 +51,7 @@ Hàn từ linh kiện **thấp đến cao**: điện trở 1/4W → diode (`D1`,
 
 ### 3.1. Nguồn kép `J1` (`DC5525` `19V` adapter laptop) & `JP_PWR` (`15–19V` PSU phòng lab)
 - Cả **adapter laptop 19V DC** (jack `J1 = DC5525`, 5.5×2.5 mm **tâm dương**) và **nguồn phòng lab 15–19V DC** (cắm qua `JP_PWR` trên net `VCC_RAW`) đều nối **trước** diode bảo vệ ngược cực **`D_prot = 1N5819`** trước khi vào tụ lọc `C_pwr` (`VCC`).
-- **Không** cắm đồng thời cả hai nguồn cùng lúc. Qua `1N5819` (`Vf ≈ 0.35 V`): adapter `19.0 V` cho `VCC ≈ 18.65 V` (`Pout ≈ 1.168 W`); nguồn lab `15.0 V` cho `VCC ≈ 14.65 V` (**`Pout = 1.014 W >= 1.0 W`**, vẫn đạt chuẩn Đề tài 1).
+- **Không** cắm đồng thời cả hai nguồn cùng lúc. Qua `1N5819` (`Vf ≈ 0.35 V`): adapter `19.0 V` cho `VCC ≈ 18.65 V` (`Pout ≈ 1.168 W`); nguồn lab `15.0 V` cho `VCC ≈ 14.65 V` (**`Pout = 1.014 W >= 1.0 W`**, vẫn đạt chuẩn Đề tài 1 — ở `15V`, bán kỳ âm qua `Re_buf = 300 Ω` chạy sát ngưỡng kéo đáy nên `THD ≈ 1.50%`, bắt buộc dùng đúng `1N5819`, **tuyệt đối không thay bằng `1N4007`** vì sụt áp lớn làm tụt dưới `1.0 W`).
 
 ### 3.2. Chọn chế độ ngõ vào `JP_IN`: Đo kiểm phòng lab (`J_IN_LAB`) & Nghe nhạc (`J2` 3.5mm)
 - **Đo kiểm phòng lab (`JP_IN` nối chân `2–3`):** Tín hiệu từ `J_IN_LAB` (`IN_5mV`, `GND`) đi thẳng qua `JP_IN` tới `R_rf/C_rf`, **tách hoàn toàn `VR_vol` (`B10K`) và `J2`** khỏi đường đo $\Rightarrow$ giữ nguyên **`Zin = 19.08 kΩ`** và `5.0 mV_rms` nguyên vẹn. Khi cắm jumper `2–3`, núm `VR_vol` không có tác dụng, tránh vặn nhầm làm sai số đo.
@@ -81,7 +81,7 @@ Hàn từ linh kiện **thấp đến cao**: điện trở 1/4W → diode (`D1`,
 
 1. Mắc tải giả **`8 Ω` (≥ 2W)** hoặc loa `8 Ω` vào `TB1`. Chưa cấp tín hiệu vào `J_IN_LAB` / `J2`.
 2. (Khuyên dùng) đặt nguồn lab ở **`15.0 V`**, giới hạn dòng **`200 mA`**, hoặc mắc nối tiếp ampe-kế với adapter `19V`.
-3. Cấp điện: `LED_PWR` sáng, dòng tổng không tải khoảng `~55 mA @ 15V` / `~72 mA @ 19V` (cộng thêm dòng LED). Lưu ý vỏ TO-92 của **`Q2_buf` tiêu tán `~301 mW`** nên sờ hơi ấm tay là bình thường (`< 625 mW`). Nếu `Itot > 150 mA` hoặc sò công suất nóng nhanh → ngắt điện ngay.
+3. Cấp điện: `LED_PWR` sáng, dòng tổng không tải khoảng `~55 mA @ 15V` / `~72 mA @ 19V` (cộng thêm dòng LED). Lưu ý vỏ TO-92 của **`Q2_buf` tiêu tán `~301 mW` (`Vce ≈ 9.3 V @ 32 mA`)** nên vỏ nóng khoảng **`65–75°C`** là bình thường (`< 625 mW` của `2N2222A`; không thay bằng `C1815`/`BC547`). Nếu `Itot > 150 mA` hoặc sò công suất nóng nhanh → ngắt điện ngay.
 4. Đo DC (que đen ở `GND`, các giá trị mô phỏng dưới đây tính tại net `VCC` sau `D_prot = 1N5819`; với `1N5819`, nguồn `19.0 V` cho `VCC ≈ 18.65 V`, nguồn `15.0 V` cho `VCC ≈ 14.65 V`):
 
 | Điểm đo | Vai trò | Chuẩn `VCC = 19.0 V` | Chuẩn `VCC = 15.0 V` | Ghi chú kiểm tra |
@@ -107,7 +107,7 @@ Hàn từ linh kiện **thấp đến cao**: điện trở 1/4W → diode (`D1`,
 $$I_q\,(\text{mA}) = \frac{V_{Re3}\,(\text{mV})}{0.47}$$
 
 1. Tại `VR1 = 0 Ω` (vặn hết CCW): `Iq` khoảng `~24.7 mA @ 19V` (`~11.6 mV` trên `Re3`).
-2. Vặn `VR1` **từ từ theo chiều kim đồng hồ (CW) từng `1/4` vòng** tới giá trị thiết kế **`VR1 ≈ 2 Ω`** *(lưu ý: do `VR1 = 1 kΩ // 10 Ω`, toàn bộ dải chỉnh hữu ích `25..43 mA` nằm gọn trong **`~1 vòng đầu tiên`** trên 25 vòng)*:
+2. Vặn `VR1` **từ từ theo chiều kim đồng hồ (CW) từng `1/10` – `1/4` vòng** tới giá trị thiết kế **`VR1 ≈ 2 Ω`** *(lưu ý: `VR1 = 1 kΩ` 25 vòng có độ nhạy `~40 Ω/vòng`, nên điểm `2 Ω` nằm trong **`< 1/10` vòng đầu tiên**; nhờ có `R_vr_lim = 10 Ω` song song nên mạch an toàn tuyệt đối không cháy sò, nhưng nếu muốn vặn chỉnh mượt hơn ở khoảng `28 mA`, có thể thay `VR1` sang loại **`50 Ω` hoặc `100 Ω`** cùng vỏ `3296W/Y` và vẫn giữ `R_vr_lim = 10 Ω`)*:
    - Ở `VCC = 19V`: mục tiêu **`V(Re3) ≈ 13.3 mV`** ($\Rightarrow I_q \approx \mathbf{28.2\,\text{mA}}$).
    - Ở `VCC = 15V`: mục tiêu **`V(Re3) ≈ 9.1 mV`** ($\Rightarrow I_q \approx \mathbf{19.5\,\text{mA}}$).
 3. Chạy không tín hiệu 10–15 phút cho tản nhiệt ổn định rồi đo lại. Nhờ `D1`/`D2` và `R_vr_lim = 10 Ω`, dù `VR1` bị hở hoặc vặn kịch `1000 Ω`, dòng tĩnh vẫn bị khóa an toàn ở mức **`<= 49.3 mA`** (`~23.2 mV` trên `Re3` @ `19V, 65°C`).
@@ -120,6 +120,6 @@ $$I_q\,(\text{mA}) = \frac{V_{Re3}\,(\text{mV})}{0.47}$$
 2. **Gạt jumper `JP_IN` sang chân `2–3` (`LAB`)**, rồi nối máy phát hàm vào **`J_IN_LAB`** (`IN_5mV`, `GND`). Đặt sóng sin **`1 kHz`**, biên độ **`5.0 mV_rms`** (`14.1 mV_pp` hoặc `7.07 mV_pk` — nếu máy phát không chỉnh xuống 5 mV trực tiếp, dùng bộ suy hao `20 dB` / `40 dB` và đo kiểm lại biên độ thực tại `J_IN_LAB`).
 3. Kiểm tra ngõ ra tại `SPK` trên tải `8 Ω`:
    - **Nguồn `19V` (`DC5525` / PSU):** $V_{\text{out,rms}} \approx \mathbf{3.06\,\text{V}_{\text{rms}}}$ ($P_{\text{out}} \approx \mathbf{1.17\,\text{W}} \ge 1.0\,\text{W}$), sóng sin sạch không xén đỉnh ($\text{THD} \approx 0.47\%$).
-   - **Nguồn `15V` (PSU phòng lab):** $V_{\text{out,rms}} \approx \mathbf{2.90\,\text{V}_{\text{rms}}}$ ($P_{\text{out}} \approx \mathbf{1.05\,\text{W}} \ge 1.0\,\text{W}$), $\text{THD} \approx 1.50\%$.
+   - **Nguồn `15V` (PSU phòng lab qua `JP_PWR` + `D_prot = 1N5819`):** sau diode còn `~14.65 V`, đạt $V_{\text{out,rms}} \approx \mathbf{2.85\,\text{V}_{\text{rms}}}$ ($P_{\text{out}} \approx \mathbf{1.014\,\text{W}} \ge 1.0\,\text{W}$, còn `2.90 Vrms / 1.05 W` là mức chuẩn nếu cấp `15.00 V` trực tiếp sau diode).
 4. Kiểm tra dải thông `-3 dB`: quét tần số từ `20 Hz` tới `20 kHz` giữ nguyên mức vào `5 mV_rms` (hoặc nhỏ hơn để tránh xén đỉnh), xác nhận suy hao tại `30 Hz` và `20 kHz` nhỏ hơn `3 dB` (mô phỏng đạt `fL ≈ 21.6 Hz`, `fH ≈ 63.9–74.1 kHz`).
 5. Ghi toàn bộ số đo thực tế vào cột **`Đo thực tế`** của [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](../docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md).

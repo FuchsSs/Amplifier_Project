@@ -4,8 +4,17 @@
 *-backups/
 _autosave-*
 
-# Large reference textbook PDF
+# Large reference textbook PDF & source reference PDFs/Excels
 Electronic Devices*.pdf
+Chat1.pdf
+0.-Projects-*.xlsx
+BTL/
+
+# Local archives, staging, and Multisim auto-backups
+archive_old_versions/
+gemini_web/
+*(Security copy)*
+analysis/
 
 # OS / Editor
 .DS_Store
