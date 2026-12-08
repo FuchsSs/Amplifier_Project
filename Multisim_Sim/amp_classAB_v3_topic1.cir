@@ -1,6 +1,6 @@
 * Rev 3 Topic 1 Audio Power Amplifier (PA1: 2-Stage CE + EF Driver Buffer + Bootstrapped Class-AB OTL + Global NFB)
 * Target: 1W / 8 Ohm, Vin = 5 mV_rms (1 kHz), VCC = 19V nominal (15V..19V lab PSU)
-* Rated resistor power: 0.25W default; Re_buf = 0.5W, Re3/Re4 = 1.0W
+* Rated resistor power: 0.25W default; Re_buf = 1.0W, Re3/Re4 = 1.0W
 
 .param VCC=19 VIN_RMS=5m RPSU=0 BF1=255.9 RVR1=2
 
@@ -45,7 +45,7 @@ C_m COL2 BASE2 68p
 
 * Emitter-follower driver buffer (isolates COL2 from Class-AB load, lowers Zout & THD)
 Q2_buf VCC COL2 E_BUF Q2N2222
-Re_buf E_BUF 0 270
+Re_buf E_BUF 0 330
 
 * --- COUPLING 2 -> CLASS-AB ---
 C_c2 E_BUF NX 220u
