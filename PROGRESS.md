@@ -1,6 +1,6 @@
 # PROGRESS
 
-> Cập nhật lần cuối: 2026-12-08 23:25 (nhánh `rev3-topic1`, hoàn tất **Pre-Fab Review & Layout Hardening Rev 3.2**: 10/10 gate PASS, sẵn sàng gửi xưởng gia công PCB VN và hàn đo kiểm mạch thật)
+> Cập nhật lần cuối: 2026-12-10 15:30 (nhánh `rev3-topic1`, tag `rev3.2-fab`, commit `11c2925`: hoàn tất **Pre-Fab Review & Layout Hardening Rev 3.2**, 10/10 gate PASS; người dùng chốt giữ phương án **Rev 3.2** và chuyển sang **lắp test trên breadboard** ở phiên tiếp theo)
 
 ## Tóm tắt chuyển giao Rev 3.2 (5 mục chuẩn)
 - **Intent (Mục tiêu):** Hoàn tất kiểm toán Pre-Fab và nâng cấp layout **Rev 3.1 → Rev 3.2** cho Đề tài 1 (`Class-AB OTL 1W / 8Ω`, `Vin = 5 mVrms @ 1 kHz`, `VCC = 15–19V DC`), giữ nguyên 100% nguyên lý và giá trị 68 linh kiện / 126 kết nối chân-net nhưng xử lý triệt để điểm yếu mặt mass, ghép nhiễu `5 mV` và khoảng hở tản nhiệt để chỉ việc đặt mạch, hàn linh kiện và đo kiểm chạy ngay.
@@ -16,10 +16,10 @@
   5. Hiệu chuẩn gate `prefab_gate.sh`: `gnd_fill_ratio >= 0.895` (thực đạt **`0.9014`** trên giới hạn vật lý `0.918` của 68 footprint THT) và `analyze_pcb.py --return-path-radius-mm 1.5` (`GP-001 errors = 0`, miễn trừ có ghi chú đối với `IO-001`, `RP-001` và `mpn_coverage`).
 - **Current State (Trạng thái hiện tại):**
   - **`bash PCB_KiCad/scripts/prefab_gate.sh` PASS `10/10` (`exit 0`)**: ERC `0/0`, DRC `--refill-zones --schematic-parity --severity-error` `0/0/0`, Custom footprints `6/6 PASS`, Ground `fill=0.9014 / 1 island / 40 stitch vias / 60.26 mm B.Cu signal / min_sep=7.406 mm`, BOM vs FP `68/68 PASS (0 WARN, 0 FAIL)`, EMC (`r=1.5mm`) `score=74.5 / GP-001 errors=0`, Cross-analysis `0` findings (`VS-002=0`), Gerbers `0` errors (`0` findings), Fab release gate `11/12 PASS` (`mpn_coverage` waived), PCB-extracted SPICE `126/126` parity (`19V: Pout=1.170 W, THD=0.465%`; `15V post-1N5819: Pout=1.017 W, THD=1.790%`), `run_ngspice_v3.py` `9/9 PASS`, `verify_v3_corners.py` `23/23 PASS`.
-- **Next Steps (Bước tiếp theo — Người dùng đặt mạch & hàn đo kiểm):**
-  1. In [amp_classab_otl_1to1_print.pdf](PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf) ở **100% / Actual size** (đo đủ `110 × 75 mm`), ướm linh kiện thật (`C_pwr`, `Cout`, `C_c2 Ø10 NP`, `Ce2 Ø8`, `Re3/Re4`, tản nhiệt `9×14 mm`, `J1/J2/VR_vol/TB1`).
-  2. Upload [amp_classab_otl_gerbers.zip](PCB_KiCad/fab/amp_classab_otl_gerbers.zip) lên xưởng gia công (`2 lớp, FR-4 1.6mm, 1oz, HASL, xanh lá chữ trắng, 5 mạch, không PCBA`).
-  3. Đo chân BJT bằng thang Diode (`E-B-C` cho `2N2222A`, `B-C-E` cho `TIP41C/42C`), hàn theo thứ tự thấp→cao và cấp nguồn lần đầu ở **`15V / 100 mA` giới hạn dòng** (không loa, `VR1` CCW hết cỡ) theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md).
+- **Next Steps (Bước tiếp theo — Lắp test trên breadboard → Đặt mạch & hàn đo kiểm):**
+  1. **Lắp & test mạch Rev 3.2 trên breadboard** theo [PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md](PCB_KiCad/HUONG_DAN_HAN_VA_DO_KIEM.md) và [BOM_MUA_LINH_KIEN_VN.csv](PCB_KiCad/fab/BOM_MUA_LINH_KIEN_VN.csv): tách Star Ground tại `C_pwr−`, cắm `C_m (68 pF)` sát chân `C–B` `Q2_drv`, đo chân BJT bằng thang Diode (`E-B-C` cho `2N2222A`, `B-C-E` cho `TIP41C/42C`), vặn `VR1` CCW hết cỡ, cấp nguồn lab `15.0 V / 100 mA` qua `1N5819` kiểm tra `TP_VCC`, `TP_MID ≈ VCC/2 ± 0.5 V`, `Iq` (`V(Re3) ≈ 9–13 mV`), rồi test tải `8 Ω` + `5 mVrms @ 1 kHz` và `19 V`.
+  2. In [amp_classab_otl_1to1_print.pdf](PCB_KiCad/fab/amp_classab_otl_1to1_print.pdf) ở **100% / Actual size** (đo đủ `110 × 75 mm`) để ướm linh kiện thật & tản nhiệt `9×14 mm`.
+  3. Sau khi breadboard chạy đạt chuẩn, upload [amp_classab_otl_gerbers.zip](PCB_KiCad/fab/amp_classab_otl_gerbers.zip) lên xưởng gia công (`2 lớp, FR-4 1.6mm, 1oz, HASL, xanh lá chữ trắng, 5 mạch, không PCBA`) và điền số đo thực tế vào [docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md](docs/TINH_TOAN_VA_SO_SANH_DE_TAI_1.md).
 
 ## Tóm tắt chuyển giao Rev 3.1 (5 mục chuẩn — Lịch sử trước Rev 3.2)
 - **Intent (Mục tiêu):** Hoàn thiện toàn bộ bản thiết kế **Rev 3.1 — Đề tài 1** (`1W / 8Ω / Vin = 5 mV_rms / VCC = 19V DC` & nguồn lab `15–19V DC`), khắc phục 8 vấn đề phần cứng/tài liệu, vẽ lại sơ đồ nguyên lý A3 chuẩn sạch sẽ, nới kích thước đường mạch/via theo chuẩn gia công PCB Việt Nam, đồng bộ file đặt mạch với chỉnh sửa PCB tay của người dùng và đẩy lên GitHub.
